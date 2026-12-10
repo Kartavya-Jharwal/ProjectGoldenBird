@@ -1,10 +1,10 @@
-# FamilyBizness — agent rules
+# Project GoldenBird — agent rules
 
-Read [`docs/00 - Canonical/Identity.md`](docs/00%20-%20Canonical/Identity.md) before inventing product facts.
+Read [`docs/00 - Canonical/Identity.md`](docs/00%20-%20Canonical/Identity.md) before inventing product facts. Lineage: [`docs/00 - Canonical/Lineage - FamilyBizness Fork.md`](docs/00%20-%20Canonical/Lineage%20-%20FamilyBizness%20Fork.md).
 
 ## What this is
 
-Wealth management for an SFO: estate planning + family-business financial affairs across generations. Form: functional prototype / MVP on a live URL. Audience: patriarchs, family board, CEO/MDs.
+**Project GoldenBird** — bespoke development fork of FamilyBizness. Wealth management for an SFO: estate planning + family-business financial affairs across generations. Form: product/feature line starting from the FamilyBizness browser MVP. Audience: patriarchs, family board, CEO/MDs. Keep donor licence notices and the contribution ledger intact.
 
 ## Do / don’t
 
