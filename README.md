@@ -1,12 +1,13 @@
-# FamilyBizness
+# Project GoldenBird
 
-**A legacy in motion.** An open-source wealth platform for the single-family office: estate planning and family-business financial affairs, kept together across generations.
+**Bespoke fork of FamilyBizness** for full product and feature development. Same donor licence management (AGPL, GPL, MIT notices and the contribution ledger stay in place).
 
-- **Live demo:** [kartavya.tech/FamilyBizness](https://kartavya.tech/FamilyBizness/)
+- **Upstream:** [FamilyBizness](https://github.com/Kartavya-Jharwal/FamilyBizness) · live PoC: [kartavya.tech/FamilyBizness](https://kartavya.tech/FamilyBizness/)
 - **Canonical identity:** [`docs/00 - Canonical/Identity.md`](docs/00%20-%20Canonical/Identity.md)
 - **Demo family:** the hypothetical Smiths, governed by the [Smith Family Constitution](docs/00%20-%20Canonical/Smith%20Family%20-%20Constitution.md)
+- **Lineage:** [`docs/00 - Canonical/Lineage - FamilyBizness Fork.md`](docs/00%20-%20Canonical/Lineage%20-%20FamilyBizness%20Fork.md)
 
-FamilyBizness is a functional proof of concept for patriarchs and matriarchs, family boards, and the chief executives and managing directors of family businesses. It runs entirely in the browser. There is no server, real login or live financial feed, and nothing you enter leaves your device.
+Project GoldenBird starts from the FamilyBizness browser MVP (estate planning and family-business financial affairs for an SFO). This repo is the place to dial in a full bespoke solution. The reference demo still runs in the browser with no server, real login or live financial feed.
 
 ## What you can do in the demo
 
@@ -72,9 +73,9 @@ Remove-Item -Recurse -Force .git
 
 Documentation is plain Markdown under `docs/`. There is no documentation site generator.
 
-## Open source
+## Open source and licences
 
-FamilyBizness is built on open-source projects and stays in the open-source domain, so that other small family offices can fork it, contribute and scale it. It adapts code from Wealthfolio, Ghostfolio, ERPNext, Cal.diy and Dither Kit. Each keeps its own licence (AGPL, GPL and MIT); the [donor ledger](docs/03%20-%20Architecture/Donors%20-%20Frontend%20Contribution%20Ledger.md) and the in-app attribution manifest record what came from where.
+Project GoldenBird inherits FamilyBizness’s open-source foundations and **keeps the same licence management**. Adapted code from Wealthfolio, Ghostfolio, ERPNext, Cal.diy and Dither Kit retains each project’s own licence (AGPL, GPL and MIT). The [donor ledger](docs/03%20-%20Architecture/Donors%20-%20Frontend%20Contribution%20Ledger.md) and the in-app attribution manifest remain the record of what came from where — do not strip notices when shipping or forking further.
 
 Nothing here is legal, tax or investment advice. Estate structuring assumes English law as a baseline and must be confirmed with qualified advisers.
 
