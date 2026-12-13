@@ -1,28 +1,55 @@
 /* Composition only: canonical dimensions + active Wealthfolio component roles. */
 .fo-workspace { font-variant-numeric: tabular-nums lining-nums; }
-.fo-workspace-heading { padding-block-end: var(--space-4); border-bottom: 1px solid var(--border); }
+.fo-workspace-heading { padding-block-end: var(--space-2); border-bottom: 1px solid var(--border); }
 .fo-workspace-heading h1 { font-size: var(--design-workspace-title-size); letter-spacing: var(--design-workspace-title-tracking); line-height: var(--line-height-tight); font-weight: 600; }
 .fo-panel-header { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .fo-panel-action { color: var(--muted-foreground); font-size: var(--font-size-small); text-underline-offset: var(--space-1); }
 .fo-panel-action:hover { color: var(--foreground); text-decoration: underline; }
-.fo-metric { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); }
+.fo-metric { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3); }
 .fo-metric-label { color: var(--muted-foreground); font-size: var(--font-size-small); line-height: var(--line-height-body); }
 .fo-metric-value { font-size: var(--design-metric-size); font-weight: 600; letter-spacing: var(--design-metric-tracking); line-height: var(--line-height-tight); overflow-wrap: anywhere; }
 .fo-metric-detail { font-size: var(--design-chart-label-size); color: var(--muted-foreground); }
 /* Embedded metrics are a quiet ledger, rather than another layer of raised cards. */
 .fo-panel .fo-metric { background: transparent; border-color: var(--border); box-shadow: none; }
-.fo-disclosure { padding: var(--space-4); }
+.fo-disclosure { padding: var(--space-3); }
 .fo-disclosure > summary { color: var(--muted-foreground); }
 .fo-disclosure[open] > summary { color: var(--foreground); }
 .fo-workspace a:focus-visible, .fo-workspace summary:focus-visible { outline: 2px solid var(--ring); outline-offset: var(--space-1); border-radius: var(--control-radius); }
 .fo-workspace .recharts-cartesian-axis-line, .fo-workspace .recharts-cartesian-axis-tick-line { stroke: var(--border); }
 .fo-workspace .recharts-legend-wrapper { font-size: var(--design-chart-label-size); }
-.fo-policy-card { padding: var(--space-5); }
+.fo-policy-card { padding: var(--space-3); }
 .fo-policy-card h3 { font-size: var(--design-metric-size); letter-spacing: var(--design-metric-tracking); }
 .fo-route-tile { padding: var(--space-5); transition: border-color 150ms ease; }
 .fo-route-tile:hover { border-color: var(--muted-foreground); }
 
 .fo-field { border: 1px solid var(--field-border); border-radius: var(--control-radius); background: var(--input-bg); box-shadow: var(--field-shadow); min-height: var(--control-height); }
+.fo-regions { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.fo-region { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); min-height: calc(var(--control-height) * 2); padding: var(--space-4); text-align: start; border: 1px solid var(--border); border-radius: var(--design-radius-card); background: var(--card); color: var(--foreground); }
+.fo-region[aria-pressed="true"] { border-color: var(--foreground); }
+.fo-region:focus-visible { outline: 2px solid var(--ring); outline-offset: var(--space-1); }
+.fo-next { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+.fo-next .fo-next-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.fo-next .fo-next-actions a, .fo-next .fo-next-actions button { min-height: var(--control-height); }
+.fo-callout { border: 1px solid var(--border); border-radius: var(--control-radius); padding: var(--space-2) var(--space-3); background: var(--card); color: var(--foreground); font-size: var(--font-size-small); line-height: var(--line-height-tight); }
+.works-with { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--design-radius-card); background: var(--card); }
+.works-with-eyebrow { color: var(--muted-foreground); font-size: var(--font-size-small); letter-spacing: var(--letter-brand); }
+.works-with h2 { font-size: var(--font-size-h2); font-weight: 600; line-height: var(--line-height-tight); }
+.works-with-lede, .works-with-note { max-width: 42rem; color: var(--muted-foreground); font-size: var(--font-size-small); line-height: var(--line-height-body); }
+.works-with ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.works-with li { display: flex; gap: var(--space-3); min-width: 0; padding: var(--space-4); border: 1px solid var(--border); border-top: var(--space-1) solid var(--color-brass-soft); border-radius: var(--design-radius-card); background: var(--background); }
+.works-with h3 { font-size: var(--font-size-body); font-weight: 600; line-height: var(--line-height-tight); }
+.works-with h3 a { color: inherit; }
+.works-with li p { margin-top: var(--space-2); color: var(--muted-foreground); font-size: var(--font-size-small); line-height: var(--line-height-body); }
+.works-with-mark, .works-with-logo { display: grid; flex: 0 0 var(--space-6); place-items: center; width: var(--space-6); height: var(--space-6); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--color-paper); color: var(--color-ink); font-size: var(--font-size-small); font-weight: 600; }
+.works-with-logo img { height: var(--space-4); width: auto; }
+@media (max-width: 64rem) { .works-with ul { grid-template-columns: 1fr; } }
+.fo-ingest { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.fo-ingest .fo-callout { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-2); min-width: 0; }
+.fo-ingest .fo-callout a { grid-column: 2; }
+.fo-callout[data-tone="warning"] { background: var(--warning-subtle); color: var(--warning-subtle-foreground); border-color: var(--warning-subtle-border); }
+.fo-callout[data-tone="success"] { background: color-mix(in srgb, var(--chart-1) 18%, var(--card)); color: var(--foreground); border-color: var(--chart-1); }
+.fo-callout[data-tone="info"] { background: color-mix(in srgb, var(--chart-5) 18%, var(--card)); color: var(--foreground); border-color: var(--chart-5); }
+.fo-callout a { color: inherit; }
 .fo-editor-sheet { background: var(--sheet-bg); border-color: var(--overlay-border); box-shadow: var(--overlay-shadow); }
 
 .fo-workspace .recharts-cartesian-axis-tick-value { font-size: var(--design-chart-label-size); }

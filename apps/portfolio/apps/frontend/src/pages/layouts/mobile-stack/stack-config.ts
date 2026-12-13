@@ -1,7 +1,7 @@
 import type { StackTab } from "./stack-model";
 
 /** Tab that a link straight to a page outside every tab opens in. */
-export const HOME_TAB = "office/case";
+export const HOME_TAB = "office/home";
 
 /**
  * Paths that stay outside every tab: add-on pages, which run in iframes that
@@ -22,7 +22,7 @@ const UNSTACKED_DESTINATIONS = new Set(["/assistant"]);
  * navigation, each keeping its own stack of screens.
  */
 const OFFICE_ALIASES:Record<string,string[]>={
-  "/office/case":["/"],
+  "/office/home":["/"],
   "/office/finance":["/office/estate"],
   "/office/simulation":["/dashboard","/net-worth","/holdings","/activities","/insights"],
   "/office/business":["/office/governance","/office/philanthropy"],

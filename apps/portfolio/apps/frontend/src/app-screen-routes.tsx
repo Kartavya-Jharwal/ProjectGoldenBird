@@ -18,6 +18,7 @@ const SettingsGroupPage = lazy(() => import("@/features/family-office/settings-g
 const AboutPage = lazy(() => import("@/features/family-office/about-page"));
 const FinancialStatementsPage = lazy(() => import("@/features/family-office/financial-statements-page"));
 const PhilanthropyPage = lazy(() => import("@/features/family-office/philanthropy-page"));
+const RelationshipPage = lazy(() => import("@/features/family-office/relationship-crm-page"));
 const FinanceAddonWorkspaces = lazy(() => import("@/features/family-office/finance-addon-workspaces"));
 const ActivityManagerPage = lazy(() => import("@/pages/activity/activity-manager-page"));
 const ActivityPage = lazy(() => import("@/pages/activity/activity-page"));
@@ -57,6 +58,7 @@ const PortfolioVisual = lazy(() =>
 const ConstitutionPage = lazy(() => import("./features/governance/constitution/constitution-page"));
 const OfficeReviewPage = lazy(() => import("./features/family-office/office-review-workspace"));
 const OfficeReviewWorkspace = lazy(() => import("./features/family-office/office-review-workspace").then(m=>({default:m.OfficeReviewWorkspace})));
+const OfficeTasksPage = lazy(() => import("./features/family-office/operations-page").then(m => ({ default: m.OfficeTasksPage })));
 const OperationsPage = lazy(() => import("./features/family-office/operations-page"));
 const GovernancePage = lazy(() => import("./features/family-office/governance-page"));
 const BusinessPage = lazy(() => import("./features/family-office/business-page"));
@@ -68,7 +70,9 @@ const FamilyConstitutionPage=lazy(()=>import("./features/family-office/family-co
 const OfficeSettingsPage=lazy(()=>import("./features/family-office/office-settings-page"));
 const AdministrationPage=lazy(()=>import("./features/family-office/administration-page"));
 const CasePage = lazy(() => import("./features/family-office/case-page"));
+const OfficeHomePage = lazy(() => import("./features/family-office/office-home-page"));
 const PresentationPage = lazy(() => import("./features/family-office/presentation-page"));
+const NestPage = lazy(() => import("./features/family-office/nest-workspace"));
 
 function useDynamicAddonRoutes() {
   const [dynamicRoutes, setDynamicRoutes] =
@@ -108,14 +112,17 @@ export const AppScreenRoutes = memo(function AppScreenRoutes({
   return (
     <Suspense fallback={<p className="p-6" role="status">Opening workspace…</p>}>
     <Routes location={location}>
-      <Route index element={<Navigate to="/office/case" replace />} />
+      <Route index element={<Navigate to="/office/home" replace />} />
       <Route path="about" element={<AboutPage/>} />
       <Route path="office/statements" element={<FinancialStatementsPage/>} />
       <Route path="office/stochastic" element={<FamilyOfficeShell title="Stochastic Process Lab"><SimulationDonorLab/></FamilyOfficeShell>} />
       <Route path="office/scenarios" element={<FamilyOfficeShell title="Scenario Analysis"><PortfolioVisual/></FamilyOfficeShell>} />
       <Route path="office/admin" element={<Suspense fallback={<p>Opening administration...</p>}><AdministrationPage/></Suspense>} />
+      <Route path="office/home" element={<Suspense fallback={<p className="p-6">Opening home…</p>}><OfficeHomePage /></Suspense>} />
       <Route path="office/case" element={<Suspense fallback={<p className="p-6">Loading family case…</p>}><CasePage /></Suspense>} />
       <Route path="office/philanthropy" element={<PhilanthropyPage />} />
+      <Route path="office/tasks" element={<Suspense fallback={<p>Opening tasks…</p>}><OfficeTasksPage/></Suspense>} />
+      <Route path="office/relationships" element={<Suspense fallback={<p className="p-6">Opening the relationship book…</p>}><RelationshipPage /></Suspense>} />
       <Route path="office/overview" element={<Suspense fallback={<p className="p-6">Loading stewardship studio…</p>}><PresentationPage /></Suspense>} />
       <Route path="office/review" element={<Suspense fallback={<p className="p-6">Opening stewardship review...</p>}><OfficeReviewPage /></Suspense>} />
       <Route path="office/business" element={<Suspense fallback={<p className="p-6">Opening family business...</p>}><BusinessPage /></Suspense>} />
@@ -125,9 +132,17 @@ export const AppScreenRoutes = memo(function AppScreenRoutes({
       <Route path="office/finance" element={<Suspense fallback={<p className="p-6">Loading financials…</p>}><CapitalPage/></Suspense>} />
       <Route path="office/simulation" element={<Suspense fallback={<p className="p-6">Loading scenarios…</p>}><SimulationPage /></Suspense>} />
       <Route path="office/sources" element={<Suspense fallback={<p className="p-6">Loading source register…</p>}><SourcesPage /></Suspense>} />
+      <Route path="office/garden" element={
+        <iframe
+          title="Angan | The Garden"
+          className="block h-[calc(100dvh-5rem)] w-full border-0 md:h-dvh"
+          src="../garden/index.html"
+        />
+      } />
       <Route path="office/constitution" element={<Suspense fallback={<p>Opening family constitution…</p>}><FamilyConstitutionPage/></Suspense>} />
+      <Route path="office/nest" element={<Suspense fallback={<p className="p-6">Opening the Nest…</p>}><NestPage /></Suspense>} />
       <Route path="office/policy" element={<Suspense fallback={<p className="p-6">Loading family policy…</p>}><PolicyPage /></Suspense>} />
-      <Route path="dashboard" element={<Navigate to="/office/case" replace />} />
+      <Route path="dashboard" element={<Navigate to="/office/home" replace />} />
       <Route path="activities" element={<ActivityPage />} />
       <Route path="activities/manage" element={<ActivityManagerPage />} />
       <Route path="holdings" element={<HoldingsPage />} />

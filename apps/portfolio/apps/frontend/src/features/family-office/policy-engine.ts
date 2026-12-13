@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { loadSources, type SourceRecord } from "./source-model";
 
-export const ruleKinds = ["cash-minimum", "equity-maximum", "illiquid-maximum", "distribution-maximum", "reserve-minimum", "excluded-sector", "approval-threshold"] as const;
+export const ruleKinds = ["cash-minimum", "equity-maximum", "illiquid-maximum", "distribution-maximum", "operating-maximum", "fee-maximum", "reserve-minimum", "excluded-sector", "approval-threshold"] as const;
 export type RuleKind = typeof ruleKinds[number];
 export const RuleSchema = z.object({ id:z.string().trim().min(1), sourceId:z.string().trim().min(1), kind:z.enum(ruleKinds), value:z.number().finite().nonnegative(), text:z.string().trim().max(300) }).superRefine((r,c)=>{
-  if (["cash-minimum","equity-maximum","illiquid-maximum","distribution-maximum"].includes(r.kind) && r.value>100) c.addIssue({code:"custom",message:"Percentage must be between 0 and 100"});
+  if (["cash-minimum","equity-maximum","illiquid-maximum","distribution-maximum","operating-maximum","fee-maximum"].includes(r.kind) && r.value>100) c.addIssue({code:"custom",message:"Percentage must be between 0 and 100"});
   if (r.kind === "excluded-sector" && !r.text) c.addIssue({code:"custom",message:"Name the excluded sector"});
   if (r.kind === "approval-threshold" && (!/^\d+$/.test(r.text) || Number(r.text)<1 || Number(r.text)>20)) c.addIssue({code:"custom",message:"Required approvals must be an integer from 1 to 20"});
 });
@@ -14,7 +14,7 @@ export const PolicyDraftSchema = z.object({ currency:z.enum(["GBP","USD","EUR"])
 });
 const ActiveSchema = PolicyDraftSchema.extend({revision:z.number().int().positive(), reviewer:z.string().trim().min(1), activatedAt:z.string().datetime(), sources:z.record(z.string(),z.string())});
 export type EffectivePolicy = z.infer<typeof ActiveSchema>;
-export type PolicyFacts = {currency?:string; cashPercent?:number; equityPercent?:number; illiquidPercent?:number; distributionPercent?:number; reserveAmount?:number; sectors?:string[]; amount?:number; approvalCount?:number};
+export type PolicyFacts = {currency?:string; cashPercent?:number; equityPercent?:number; illiquidPercent?:number; distributionPercent?:number; operatingPercent?:number; feePercent?:number; reserveAmount?:number; sectors?:string[]; amount?:number; approvalCount?:number};
 export type PolicyFinding = {ruleId:string; sourceId:string; kind:RuleKind; status:"pass"|"breach"|"missing"; observed:string; requirement:string};
 export const policyKey = (profile:string)=>`profile:${profile}:office-effective-policy:v1`;
 const fingerprint = (s:SourceRecord)=>JSON.stringify(s);
@@ -52,7 +52,9 @@ export function evaluateRules(policy:EffectivePolicy|null,facts:PolicyFacts,kind
       case "cash-minimum":observed=facts.cashPercent;requirement=`Cash ≥ ${limit}%`;pass=(observed??-Infinity)>=limit;break;
       case "equity-maximum":observed=facts.equityPercent;requirement=`Equities ≤ ${limit}%`;pass=(observed??Infinity)<=limit;break;
       case "illiquid-maximum":observed=facts.illiquidPercent;requirement=`Illiquid assets ≤ ${limit}%`;pass=(observed??Infinity)<=limit;break;
-      case "distribution-maximum":observed=facts.distributionPercent;requirement=`Distributions ≤ ${limit}% of policy capital base`;pass=(observed??Infinity)<=limit;break;
+      case "distribution-maximum":observed=facts.distributionPercent;requirement=`Distributions ≤ ${limit}% of family capital`;pass=(observed??Infinity)<=limit;break;
+      case "operating-maximum":observed=facts.operatingPercent;requirement=`Operating companies ≤ ${limit}% of family capital`;pass=(observed??Infinity)<=limit;break;
+      case "fee-maximum":observed=facts.feePercent;requirement=`Family office costs ≤ ${limit}% of family capital`;pass=(observed??Infinity)<=limit;break;
       case "reserve-minimum":observed=facts.reserveAmount;requirement=`Reserve ≥ ${policy.currency} ${limit}`;pass=(observed??-Infinity)>=limit;break;
       case "approval-threshold":observed=facts.amount;requirement=`Above ${policy.currency} ${limit}: ${r.text} distinct approvals`;pass=observed!==undefined&&(observed<=limit||(facts.approvalCount!==undefined&&facts.approvalCount>=Number(r.text)));break;
     }

@@ -138,6 +138,33 @@
   --color-sea-deep: #1a4f8c;
   --color-brass: hsl(var(--design-light-warning));
   --color-brass-soft: var(--design-chart-dark-3);
+  --garden-background: hsl(var(--design-dark-bg));
+  --garden-surface: hsl(var(--design-dark-bg-raised));
+  --garden-text: hsl(var(--design-light-bg));
+  --garden-muted: hsl(var(--design-dark-text));
+  --garden-gold: #efd18d;
+  --garden-gold-bright: #fff2c8;
+  --garden-gold-shadow: #594019;
+  --garden-hairline: color-mix(in srgb, var(--garden-gold) 37%, transparent);
+  --garden-gutter: clamp(var(--space-4), 5vw, var(--space-8));
+  --garden-leaf: var(--color-gain-on-dark);
+  --garden-route: var(--color-muted-on-dark);
+  --garden-dot: var(--space-2);
+  --garden-network: var(--garden-background);
+  --garden-wire: var(--design-chart-dark-8);
+  --garden-paper: var(--design-chart-dark-6);
+  --garden-case: var(--design-chart-dark-7);
+  --garden-study: var(--design-chart-dark-1);
+  --garden-link: var(--design-chart-dark-5);
+  --garden-rule: var(--design-chart-dark-3);
+  --garden-entry: var(--design-chart-dark-8);
+  --garden-column: clamp(16rem, 29%, 21rem);
+  --garden-min-graph: 22rem;
+  --garden-heading: var(--design-workspace-title-size);
+  --garden-menu: 18rem;
+  --garden-zoom-label: 14rem;
+  --garden-label: .79rem;
+  --garden-panel: 22rem;
   --color-foam: hsl(var(--design-light-bg));
   --color-danger: hsl(var(--design-light-danger));
   --color-gain-on-dark: #c2df93;
@@ -147,6 +174,7 @@
   /* Surfaces / atmosphere */
   --gradient-hero: linear-gradient(155deg, hsl(var(--design-dark-bg)) 0%, hsl(var(--design-dark-bg-raised)) 65%, hsl(var(--design-dark-ui-2)) 100%);
   --gradient-wash: none;
+  --gradient-earth-input: linear-gradient(90deg, var(--design-chart-dark-4), var(--design-chart-dark-3) 55%, var(--design-chart-light-2));
 
   /* Typography */
   --font-display: var(--design-font-sans);
@@ -209,4 +237,50 @@
   --touch-target: 2.75rem;
   --settings-sidebar-width: 15rem;
   --settings-content-width: 48rem;
+}
+
+/* National flag artwork in the display currency picker */
+:root {
+  --flag-white: #fff;
+  --flag-uk-blue: #012169;
+  --flag-uk-red: #c8102e;
+  --flag-india-orange: #ff9933;
+  --flag-india-green: #138808;
+  --flag-india-blue: #000080;
+  --flag-singapore-red: #ef3340;
+}
+
+/* Angan uses Classic outside the office and the active office surface when embedded. */
+:root[data-angan] {
+  --garden-background: var(--office-background, var(--color-paper));
+  --garden-surface: var(--office-surface, hsl(var(--design-light-bg-raised)));
+  --garden-text: var(--office-text, var(--color-ink));
+  --garden-muted: var(--office-muted, var(--color-ink-muted));
+  --garden-hairline: var(--office-border, hsl(var(--design-light-ui-2)));
+  --garden-gold: var(--color-brass);
+  --garden-gold-bright: var(--garden-text);
+  --garden-wire: var(--design-chart-light-5);
+  --garden-paper: var(--design-series-light-4);
+  --garden-case: var(--design-series-light-2);
+  --garden-study: var(--design-series-light-3);
+  --garden-link: var(--design-series-light-1);
+  --garden-rule: var(--design-series-light-6);
+  --garden-entry: var(--design-chart-light-8);
+  --garden-leaf: var(--garden-study);
+  --garden-route: var(--garden-link);
+}
+:root[data-angan=dark] {
+  --garden-background: var(--office-background, hsl(var(--design-dark-bg)));
+  --garden-surface: var(--office-surface, hsl(var(--design-dark-bg-raised)));
+  --garden-text: var(--office-text, var(--color-foam));
+  --garden-muted: var(--office-muted, hsl(var(--design-dark-text)));
+  --garden-hairline: var(--office-border, hsl(var(--design-dark-ui-3)));
+  --garden-gold: var(--color-brass-soft);
+  --garden-wire: var(--design-chart-dark-8);
+  --garden-paper: var(--design-chart-dark-6);
+  --garden-case: var(--design-chart-dark-7);
+  --garden-study: var(--design-chart-dark-1);
+  --garden-link: var(--design-chart-dark-5);
+  --garden-rule: var(--design-chart-dark-3);
+  --garden-entry: var(--design-chart-dark-8);
 }

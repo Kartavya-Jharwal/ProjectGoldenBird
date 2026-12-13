@@ -1,3 +1,4 @@
+import { NavTip } from "./nav-tip";
 import { ReiconGlyph } from "@/components/reicon";
 import Grid from "reicon/icons/Grid";
 import ArrowLeft from "reicon/icons/ArrowLeft";
@@ -103,6 +104,7 @@ export function MobileNavBar({ navigation }: MobileNavBarProps) {
   const renderIcon = useCallback((icon?: ReactNode) => resolveNavigationIcon(icon, "size-6"), []);
 
   const primaryItems = (navigation?.primary ?? []).flatMap(item => [item, ...(item.children ?? [])]);
+  const appRoots = [...(navigation?.primary ?? []), ...(navigation?.secondary ?? [])];
   const secondaryItems = navigation?.secondary ?? [];
   const pinnedAddonItems = navigation?.pinnedAddons ?? [];
   const addonMenuItems = navigation?.addonMenuItems ?? navigation?.addons ?? [];
@@ -110,9 +112,9 @@ export function MobileNavBar({ navigation }: MobileNavBarProps) {
   const overflowPinnedAddonItems = pinnedAddonItems.slice(1);
 
   // Policy and constitution are direct phone tabs, alongside the two capital entry points.
-  const directPaths = new Set(["/office/case", "/office/finance", "/office/policy", "/office/constitution"]);
-  if (isLandscape) directPaths.add("/office/simulation");
-  const visibleItems = primaryItems.filter(item => directPaths.has(item.href));
+  const directPaths = new Set(["/office/home", "/office/garden", "/office/constitution", "/office/finance", "/office/relationships"]);
+  if (isLandscape) directPaths.add("/settings/general");
+  const visibleItems = appRoots.filter(item => directPaths.has(item.href));
   const addonItems = [...directPinnedAddonItems, ...overflowPinnedAddonItems, ...addonMenuItems];
   const standardMenuItems: NavLink[] = [
     ...primaryItems.filter(item => !directPaths.has(item.href)),
@@ -142,7 +144,7 @@ export function MobileNavBar({ navigation }: MobileNavBarProps) {
               const isSearch = item.href === "#search";
 
               return (
-                <Link
+                <NavTip key={item.href} label={item.title}><Link
                   to={item.href}
                   onClick={(e) => {
                     if (isSearch) {
@@ -186,12 +188,12 @@ export function MobileNavBar({ navigation }: MobileNavBarProps) {
                   >
                     {renderIcon(item.icon)}
                   </span>
-                </Link>
+                </Link></NavTip>
               );
             })}
 
             {hasMenu && (
-              <button
+              <NavTip label={t("common:layout.more_options")}><button
                 onClick={() => {
                   triggerHaptic();
                   setProfileView(false);
@@ -218,7 +220,7 @@ export function MobileNavBar({ navigation }: MobileNavBarProps) {
                 >
                   <ReiconGlyph icon={Grid} className="size-6" />
                 </span>
-              </button>
+              </button></NavTip>
             )}
           </nav>
         </LiquidGlass>

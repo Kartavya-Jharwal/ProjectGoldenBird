@@ -18,6 +18,7 @@ import { MobileNavBar } from "./navigation/mobile-navbar";
 import { NavigationModeProvider, useNavigationMode } from "./navigation/navigation-mode-context";
 import { MobileStackProvider } from "./mobile-stack/mobile-stack-provider";
 import { HOME_TAB, OUTSIDE_TAB_PREFIXES, stackTabsFor } from "./mobile-stack/stack-config";
+import { OfficeMotion } from "./office-motion";
 import { PageErrorBoundary } from "./page-error-boundary";
 import { getPageScrollKey } from "./page-scroll-key";
 
@@ -134,7 +135,9 @@ const AppLayoutContent = () => {
                   withMobileNavOffset={shouldUseBottomNavigation}
                 >
                   <PageErrorBoundary>
-                    <AppScreenRoutes />
+                    <OfficeMotion>
+                      <AppScreenRoutes />
+                    </OfficeMotion>
                   </PageErrorBoundary>
                 </PageScrollContainer>
               )}
