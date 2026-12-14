@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kartavya.tech/FamilyBizness/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://kartavya.tech/FamilyBizness/portfolio/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://kartavya.tech/FamilyBizness/report.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://kartavya.tech/FamilyBizness/llms.txt</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://kartavya.tech/FamilyBizness/Fork%20-%20Setup%20Plan.md</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://kartavya.tech/ProjectGoldenBird/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://kartavya.tech/ProjectGoldenBird/portfolio/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kartavya.tech/ProjectGoldenBird/report.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kartavya.tech/ProjectGoldenBird/explain/lore.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kartavya.tech/ProjectGoldenBird/explain/office.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kartavya.tech/ProjectGoldenBird/explain/compare.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kartavya.tech/ProjectGoldenBird/llms.txt</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
 </urlset>

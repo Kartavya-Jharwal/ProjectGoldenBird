@@ -1,13 +1,15 @@
 import { preparedBookClassifications, preparedSecurityClassifications, withPreparedClassifications } from "./allocation-metadata";
 import { financeBookSchema } from "./finance-book-model";
 import { investmentSchema } from "./investment-model";
-import { stewardshipScenario } from "./stewardship-scenario";
+import { goldenBirdOfficeBook, stewardshipScenario } from "./stewardship-scenario";
+import { goldenBirdManagementBook, preparedStatementsMatch } from "./three-statement-model";
 import { officeIpsText,officeIpsRules } from "./office-ips";
 import { activatePolicy } from "./policy-engine";
 import { saveWorkspace,loadWorkspace,workspaceKey } from "@/features/governance/constitution/workspace";
 import { goldenBirdModules } from "./golden-bird-case";
 import { familyOfficeCaseId, familyOfficeConstitution, familyOfficeSources } from "./family-office-constitution";
 import { caseModules, importCase } from "./case-model";
+import { distributionInputSchema } from "./golden-bird-rules";
 import { governanceSchema } from "./governance-model";
 import { capitalSchema, type Capital } from "./operations-capital";
 import { decodeOperations, annualOfficeDiary, shiftDate, type Obligation } from "./operations-model";
@@ -24,18 +26,14 @@ export function officeSourceId(id: string): string {
   return "FO-INSTRUMENTS";
 }
 
-/** Reuse the existing validated GBP numerical scenario; do not combine four balance sheets. */
+/** Promote the Golden Bird holding group as the primary office; keep one reconciled book. */
 export function familyOfficeModules() {
   const base = goldenBirdModules();
-  const neutral = JSON.stringify(base).replace(/GB-[A-Z0-9-]+/g, officeSourceId)
-    .replaceAll("Golden Bird Holdings Ltd", "Family Enterprise Holdings Ltd")
-    .replaceAll("Golden Bird Hospitality Ltd", "Family Enterprise Operations Ltd")
-    .replaceAll("Golden Bird family office", "Family office")
-    .replaceAll("Golden Bird", "Family office");
-  const modules = JSON.parse(neutral) as Omit<ReturnType<typeof goldenBirdModules>, "capital"> & { capital: Capital };
-  modules.case = { ...modules.case, family: "Family stewardship office", business: "Family Enterprise Holdings Ltd",
-    basis: "composite-assignment", sourceAssignments: "Four source constitutions; provenance is recorded in About and repository documentation",
-    description: "One fictional family office, with an operating charter selected from four constitutions. The family, owners, Board and professional team work from the same records: business continuity, orderly ownership liquidity, next-generation stewardship and estate funding.", preparedBy: "Family office" };
+  const primary = JSON.stringify(base).replace(/GB-[A-Z0-9-]+/g, officeSourceId);
+  const modules = JSON.parse(primary) as Omit<ReturnType<typeof goldenBirdModules>, "capital"> & { capital: Capital };
+  modules.case = { ...modules.case, family: "Golden Bird Family Office", business: "Golden Bird Holdings Ltd",
+    basis: "composite-assignment", sourceAssignments: "ProjectGoldenBird Family Constitution; donor provenance is recorded in About and repository documentation",
+    description: "Primary single-family office for Golden Bird Holdings: executable family constitution, capital stewardship, orderly ownership liquidity, next-generation development and estate continuity.", preparedBy: "Golden Bird Family Office" };
   modules.constitutions = { schema: 1, activePackId: familyOfficeConstitution.id, packs: [familyOfficeConstitution] };
   modules.sources = { schema: 1, sources: familyOfficeSources };
   const today = modules.case.asOf;
@@ -58,7 +56,7 @@ export function familyOfficeModules() {
     task("fo-community", "Review apprenticeship and community grant requests", "A1", 28, "FO-LEGACY", "/office/philanthropy", "Diligence and actual approved capacity precede commitments. Do not add incompatible source profit percentages or assume a tax deduction.", "Quarterly"),
   ].map(row => row.id === "gb-board" ? { ...row, due: shiftDate(today, 7) } : row) }));
   modules.governance = governanceSchema.parse({ ...modules.governance,
-    source: "Four-constitution operating charter - FO-GOVERNANCE / FO-VOTES",
+    source: "ProjectGoldenBird Family Constitution - FO-GOVERNANCE / FO-VOTES",
     rules: [...modules.governance.rules,
       { id: "exit-readiness", title: "Sale-or-retain readiness review", responsible: "ceo", accountable: "independent-chair", consulted: "Owners, trustees, valuation and legal advisers", informed: "Family Council and employees through authorised channels", source: "FO-EXIT - preparation only; owner sale authority remains separate", approvers: ["independent-chair", "independent-director"], minimumApprovals: 2, continuityRequired: true },
       { id: "family-employment", title: "Independent family employment assessment", responsible: "ceo", accountable: "independent-director", consulted: "Non-family assessor and Family Council", informed: "Applicant and hiring manager", source: "FO-EMPLOYMENT", approvers: ["independent-director"], minimumApprovals: 1, continuityRequired: false },
@@ -79,8 +77,8 @@ export function familyOfficeModules() {
 
 /** Shared office personas use one existing case store. Earlier unrelated workspaces are untouched. */
 export function ensureFamilyOfficeCase(store: Pick<Storage, "getItem" | "setItem" | "removeItem">) {
-  const marker = `profile:${familyOfficeCaseId}:visual-stewardship:v1`;
-  if (store.getItem(marker)) { ensureAllocationClassifications(store); return; }
+  const marker = `profile:${familyOfficeCaseId}:visual-stewardship:goldenbird:v1`;
+  if (store.getItem(marker)) { ensureAllocationClassifications(store); ensureLinkedStatementBook(store); ensureFamilyPersonsBook(store); ensureTallySourceBook(store); return; }
   const all=familyOfficeModules();
   const before=new Map(caseModules.map(m=>[m.key(familyOfficeCaseId),store.getItem(m.key(familyOfficeCaseId))]));
   const policyKey=`profile:${familyOfficeCaseId}:office-effective-policy:v1`, donorKey=workspaceKey(familyOfficeCaseId);
@@ -95,6 +93,67 @@ export function ensureFamilyOfficeCase(store: Pick<Storage, "getItem" | "setItem
     ensureAllocationClassifications(store);
     store.setItem(marker,"ready");
   } catch(error){for(const [key,value]of before)value===null?store.removeItem(key):store.setItem(key,value);throw error;}
+}
+
+/** Replace only the previous prepared management-accounts demo. Edited books stay. */
+function ensureLinkedStatementBook(store: Pick<Storage,"getItem"|"setItem">) {
+  const marker = `profile:${familyOfficeCaseId}:three-statement-book:v2`;
+  if (store.getItem(marker)) return;
+  const bookModule = caseModules.find(row => row.id === "book")!, distributionModule = caseModules.find(row => row.id === "constitution-distribution")!;
+  const raw = store.getItem(bookModule.key(familyOfficeCaseId));
+  if (!raw) return;
+  try {
+    const book = financeBookSchema.parse(JSON.parse(raw));
+    const oldPrepared = book.source === "Family office management accounts" && book.balances.some(row => row.id === "B-ASSET");
+    const twoEntityPrepared = book.source.startsWith("Three-statement management accounts for Golden Bird Holdings Ltd and Golden Bird Hospitality Ltd.")
+      && book.entities.map(entity => entity.id).sort().join() === "business,holding"
+      && book.balances.find(row => row.id === "H-CASH")?.amount === 4_240_000
+      && book.income.find(row => row.id === "H-PICKUP")?.amount === 918_000;
+    if (!oldPrepared && !twoEntityPrepared) { store.setItem(marker, "kept"); return; }
+    const next = goldenBirdOfficeBook(book.asOf);
+    const distributionRaw = store.getItem(distributionModule.key(familyOfficeCaseId));
+    store.setItem(bookModule.key(familyOfficeCaseId), JSON.stringify(next));
+    if (distributionRaw) {
+      const distribution = distributionInputSchema.parse(JSON.parse(distributionRaw));
+      if (distribution.unrestrictedCash === 4_000_000) store.setItem(distributionModule.key(familyOfficeCaseId), JSON.stringify({ ...distribution, unrestrictedCash: next.balances.find(row => row.id === "H-CASH")!.amount }));
+    }
+    store.setItem(marker, "ready");
+  } catch { /* Keep the saved book available for recovery. */ }
+}
+
+/** Replace the prepared book that had no HUF and no consulting firm. Edited books stay. */
+function ensureFamilyPersonsBook(store: Pick<Storage,"getItem"|"setItem">) {
+  const marker = `profile:${familyOfficeCaseId}:three-statement-book:v3`;
+  if (store.getItem(marker)) return;
+  const bookModule = caseModules.find(row => row.id === "book")!;
+  const raw = store.getItem(bookModule.key(familyOfficeCaseId));
+  if (!raw) return;
+  try {
+    const book = financeBookSchema.parse(JSON.parse(raw));
+    const preparedWithoutFamilyPersons = book.source.startsWith("Consolidated family-office statements for Golden Bird Holdings Ltd.")
+      && !book.entities.some(entity => entity.id === "huf")
+      && book.balances.find(row => row.id === "H-CASH")?.amount === 4_240_000
+      && book.income.find(row => row.id === "H-PICKUP")?.amount === 918_000;
+    if (!preparedWithoutFamilyPersons) { store.setItem(marker, "kept"); return; }
+    store.setItem(bookModule.key(familyOfficeCaseId), JSON.stringify(goldenBirdOfficeBook(book.asOf)));
+    store.setItem(marker, "ready");
+  } catch { /* Keep the saved book available for recovery. */ }
+}
+
+/** Rewrite the prepared source line once the books are all Tally. Edited books stay. */
+function ensureTallySourceBook(store: Pick<Storage, "getItem" | "setItem">) {
+  const marker = `profile:${familyOfficeCaseId}:three-statement-book:v4`;
+  if (store.getItem(marker)) return;
+  const bookModule = caseModules.find(row => row.id === "book")!;
+  const raw = store.getItem(bookModule.key(familyOfficeCaseId));
+  if (!raw) return;
+  try {
+    const book = financeBookSchema.parse(JSON.parse(raw));
+    const next = goldenBirdManagementBook(book.asOf).source;
+    if (book.source === next || !preparedStatementsMatch(book)) { store.setItem(marker, "kept"); return; }
+    store.setItem(bookModule.key(familyOfficeCaseId), JSON.stringify({ ...book, source: next }));
+    store.setItem(marker, "ready");
+  } catch { /* Keep the saved book available for recovery. */ }
 }
 
 /** Upgrade metadata only; no balance, weight, amount or user classification is replaced. */

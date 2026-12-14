@@ -22,6 +22,8 @@ export const preparedBookClassifications: Record<string,AllocationMetadata> = {
  "H-LISTED": {platform:"Meridian Investment Platform",provider:"Allocated by registered security",accountType:"Family brokerage",source},
  "H-PRIVATE": preparedSecurityClassifications.PRIVATE,
  "H-SUB": {platform:"Family Enterprise Register",provider:"Not an ETF",accountType:"Operating-company ownership",geography:[geo("Europe","United Kingdom",90),geo("Asia Pacific","Other Asia Pacific",10,"Other markets")],source},
+ "H-PROP": {platform:"Family Enterprise Register",provider:"Not an ETF",accountType:"Operating-company ownership",geography:uk,source},
+ "H-SOL": {platform:"Family Enterprise Register",provider:"Not an ETF",accountType:"Operating-company ownership",geography:uk,source},
  "H-DEBT": {platform:"Albion Private Bank",provider:"Not an ETF",accountType:"Holding-company debt",geography:uk,source},
 };
 export function withPreparedClassifications<T extends { id:string; allocation?:AllocationMetadata }>(rows:T[],defaults:Record<string,AllocationMetadata>):T[]{return rows.map(row=>defaults[row.id]?{...row,allocation:{...structuredClone(defaults[row.id]),...structuredClone(row.allocation??{})}}:row);}

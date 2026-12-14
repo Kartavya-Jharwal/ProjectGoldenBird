@@ -43,21 +43,37 @@ function Cartesian({ data = [], children, kind }: Loose & { data?: object[]; kin
   const nodes = parts(children), series = nodes.filter(n => [Area, Line, Bar].includes(n.type as typeof Area));
   const x = nodes.find(n => n.type === XAxis)?.props as Axis | undefined, y = nodes.find(n => n.type === YAxis)?.props as Axis | undefined;
   const category = x?.dataKey ? x : y, valueAxis = x?.dataKey ? y : x;
-  const config: ChartConfig = Object.fromEntries(series.map((s, i) => [String(s.props.dataKey), { label: String(s.props.name ?? s.props.dataKey), color: colorOf(s.props.stroke ?? s.props.fill, i) }]));
+  const config: ChartConfig = Object.fromEntries(series.map((s, i) => {
+    const key = String(s.props.dataKey);
+    const quiet = s.props.tooltipType === "none" || s.props.hideTooltip === true;
+    return [key, {
+      label: String(s.props.name ?? s.props.dataKey),
+      color: colorOf(s.props.stroke ?? s.props.fill, i),
+      hideTooltip: quiet,
+      hideLegend: quiet || !s.props.name,
+    }];
+  }));
+  const legendConfig: ChartConfig = Object.fromEntries(Object.entries(config).filter(([, entry]) => !entry.hideLegend && !entry.hideTooltip));
   const root = kind === "bar" ? D.BarChart : kind === "line" ? D.LineChart : D.AreaChart;
   const Root = root, legend = nodes.some(n => n.type === Legend), tip = nodes.find(n => n.type === Tooltip)?.props as Tip | undefined;
   const revision = useThemeRevision(), rows = data as Record<string, unknown>[];
-  const left = Math.max(pixels("--space-7"), Number(valueAxis?.width) || 0), edge = dimension("--design-chart-edge-space");
-  return <div className="office-dither-chart flex h-full min-w-0 flex-col" data-dither-chart={kind} role="figure" aria-label={Object.values(config).map(s => s.label).join(", ")}>
-    <div className="min-h-0 flex-1"><Root key={revision} data={data} config={config} animate={false} bloom="off" margins={{ left, right: edge, top: edge, bottom: pixels("--space-7") }} stackType={series.some(s => s.props.stackId) ? "stacked" : "default"}>
+  // Y is always the left value axis in the dither bridge; honor its width so long tick labels clear the plot.
+  const left = Math.max(pixels("--space-7"), Number(y?.width) || Number(valueAxis?.width) || 0);
+  const edge = dimension("--design-chart-edge-space");
+  // Keep x-axis labels clear of the plot and the in-flow BlockLegend.
+  const bottom = Math.max(pixels("--space-8"), edge + pixels("--space-6"));
+  const tickGap = Number(category?.minTickGap) || dimension("--design-chart-tick-gap") || 120;
+  const maxTicks = Math.min(rows.length || 1, Math.max(3, Math.min(6, Math.floor(520 / Math.max(tickGap, 96)))));
+  return <div className="office-dither-chart flex h-full min-w-0 flex-col" data-dither-chart={kind} role="figure" aria-label={Object.values(legendConfig).map(s => s.label).join(", ") || Object.values(config).map(s => s.label).join(", ")}>
+    <div className="min-h-0 flex-1"><Root key={revision} data={data} config={config} animate={false} bloom="off" margins={{ left, right: Math.max(edge, 16), top: Math.max(edge, 16), bottom }} stackType={series.some(s => s.props.stackId) ? "stacked" : "default"}>
       {nodes.some(n => n.type === CartesianGrid) && <D.Grid />}
-      {category && <D.XAxis dataKey={category.dataKey} tickFormatter={category.tickFormatter} maxTicks={Math.min(rows.length || 1, 5)} />}
-      {valueAxis && <D.YAxis tickFormatter={valueAxis.tickFormatter} />}
+      {category && <D.XAxis dataKey={category.dataKey} tickFormatter={category.tickFormatter} maxTicks={maxTicks} tickMargin={12} />}
+      {valueAxis && <D.YAxis tickFormatter={valueAxis.tickFormatter} tickMargin={10} />}
       {tip && <D.Tooltip labelKey={category?.dataKey} valueFormatter={(v, key) => tip.formatter ? readable(tip.formatter(v, config[key]?.label ?? key)) : Array.isArray(v) ? v.map(n => n.toLocaleString("en-GB")).join(" – ") : v.toLocaleString("en-GB")} />}
       {series.map(s => { const Part = s.type === Line ? D.Line : s.type === Bar ? D.Bar : D.Area; return <Part key={String(s.props.dataKey)} dataKey={String(s.props.dataKey)} variant={s.type === Bar ? "hatched" : "gradient"} />; })}
     </Root></div>
-    {legend && <D.BlockLegend config={config} className="mt-2 shrink-0" />}
-    <DataTable data={rows} config={config} labelKey={category?.dataKey} />
+    {legend && <D.BlockLegend config={legendConfig} className="mt-3 shrink-0 gap-x-5 gap-y-2 border-t border-border/60 pt-2" />}
+    <DataTable data={rows} config={legendConfig} labelKey={category?.dataKey} />
   </div>;
 }
 export function AreaChart(props: Loose & { data?: object[] }) { return <Cartesian {...props} kind="area" />; }

@@ -17,11 +17,11 @@ it("reads the same book AUM through donor accounts, holdings, allocations, scope
   expect(demoHoldings().reduce((sum, row) => sum + row.marketValue.base, 0)).toBeCloseTo(wealth.grossAum);
   expect(demoAllocations().totalValue).toBeCloseTo(wealth.grossAum);
   expect(demoNetWorth().netWorth).toBeCloseTo(wealth.fairValue);
-  expect(demoNetWorth().liabilities.total).toBe(1000000);
+  expect(demoNetWorth().liabilities.total).toBe(1040000);
   expect(demoHoldings().every(row => row.costBasis === null && row.totalGain === null)).toBe(true);
   const mandate = await invoke<ReturnType<typeof demoCurrentValuation>>("get_current_valuation", { filter: { type: "portfolio", portfolioId: "pf-long-term" } });
   expect(mandate.summary.totalValueBase).toBe(8000000);
-  expect(demoCurrentValuation().summary.cashBalanceBase).toBe(4800000);
+  expect(demoCurrentValuation().summary.cashBalanceBase).toBe(5432000);
   expect(demoHoldings().every(row => Math.abs(row.marketValue.local * Number(row.fxRate) - row.marketValue.base) < .01)).toBe(true);
   expect(demoHoldings().some(row => row.localCurrency === "USD")).toBe(true);
   expect(demoHoldings().some(row => row.localCurrency === "EUR")).toBe(true);
@@ -62,10 +62,10 @@ it("does not hide an invalid saved book behind unrelated donor fixtures", () => 
 
 it("reads reported owner income and cash activities without inventing per-security income or prior-period transactions", async () => {
   const income = await invoke<import("@/lib/types").IncomeSummary[]>("get_income_summary", { filter: { type: "all" } });
-  expect(income.find(row => row.period === "ALL")?.totalIncome).toBe(600000);
+  expect(income.find(row => row.period === "ALL")?.totalIncome).toBe(1320000);
   expect(income.find(row => row.period === "ALL")?.byAsset).toEqual({});
   const rows = await invoke<{ data: { id: string; date: Date; amount: string; activityType: string }[] }>("search_activities", {});
-  expect(rows.data).toHaveLength(2);
+  expect(rows.data).toHaveLength(6);
   expect(rows.data.every(row => row.id.startsWith("book-movement-") && row.date.toISOString().slice(0,10) === "2026-11-05")).toBe(true);
-  expect(rows.data.find(row => row.activityType === "WITHDRAWAL")?.amount).toBe("200000");
+  expect(rows.data.find(row => row.id === "book-movement-H-DIST")?.amount).toBe("200000");
 });

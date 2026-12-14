@@ -1,3 +1,4 @@
+import { loadRates } from "./features/family-office/display-money";
 import { isTauri, getPlatform } from "@/adapters";
 import React from "react";
 import { StartupBoundary } from "@/components/startup-boundary";
@@ -11,6 +12,8 @@ import { installLinuxUndoRedo } from "./linux-undo-redo";
 // Initialize i18next before the app renders. The active language is applied
 // from the stored user setting by the settings provider.
 import "./i18n/i18n";
+
+if (!isTauri) void loadRates();
 
 if (isAddonDevModeEnabled) {
   void import("./addons/addons-dev-mode");

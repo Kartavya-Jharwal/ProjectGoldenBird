@@ -17,7 +17,7 @@ const sections = [
 
 export default function BusinessPage() {
   const [params] = useSearchParams();
-  const selected = params.get("tab");
+  const selected = params.get("tab") ?? (params.get("perspective") === "birdhouse" ? "operations" : null);
   if (selected === "constitution") return <Navigate to="/office/constitution" replace />;
   if (selected === "financials") return <Navigate to="/office/finance" replace />;
   const tab = sections.some(([value]) => value === selected) ? selected! : "governance";

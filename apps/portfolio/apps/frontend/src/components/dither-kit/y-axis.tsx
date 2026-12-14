@@ -15,7 +15,7 @@ export function YAxis({
   if (!ctx.ready) return null
 
   return (
-    <g className="fill-current text-(length:--design-chart-label-size) text-muted-foreground">
+    <g className="office-chart-tick fill-current text-(length:--design-chart-label-size)">
       {ctx.y.ticks(tickCount).map((t) => (
         <text
           key={t}

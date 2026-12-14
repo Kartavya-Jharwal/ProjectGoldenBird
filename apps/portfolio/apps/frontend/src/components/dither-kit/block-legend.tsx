@@ -37,21 +37,23 @@ export function BlockLegend({
         className
       )}
     >
-      {Object.entries(config).map(([name, entry]) => {
+      {Object.entries(config)
+        .filter(([, entry]) => !entry.hideLegend && !entry.hideTooltip)
+        .map(([name, entry]) => {
         const seed = seedOfColor(entry.color)
         const value = values?.[name]
         return (
           <li
             key={name}
-            className="flex items-center gap-1.5 text-(length:--design-chart-label-size) text-muted-foreground"
+            className="office-chart-legend-item flex max-w-full items-center gap-1.5 text-(length:--design-chart-label-size) text-foreground"
           >
             <span
-              className="size-2 rounded-[1px]"
+              className="size-2 shrink-0 rounded-[1px]"
               style={{ backgroundColor: rgb(seed.fill) }}
             />
-            <span>{entry.label ?? name}</span>
+            <span className="min-w-0 break-words">{entry.label ?? name}</span>
             {value !== undefined ? (
-              <span className="text-foreground">{valueFormatter(value)}</span>
+              <span className="shrink-0 font-medium text-foreground">{valueFormatter(value)}</span>
             ) : null}
           </li>
         )

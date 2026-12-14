@@ -14,7 +14,7 @@ const portfolioDir = join(root, "apps", "portfolio");
 
 const basePath = (
   process.env.BASE_PATH ??
-  (process.env.GITHUB_PAGES === "1" ? "/FamilyBizness" : "")
+  (process.env.GITHUB_PAGES === "1" ? "/ProjectGoldenBird" : "")
 ).replace(/\/$/, "");
 
 async function walk(dir: string): Promise<string[]> {
@@ -52,6 +52,7 @@ async function main() {
   await cp(join(root, "assets"), join(distDir, "assets"), { recursive: true });
   await mkdir(join(distDir, "tokens"), { recursive: true });
   await cp(tokensSrc, join(distDir, "tokens", "tokens.css"));
+  await cp(join(root, "packages", "tokens", "fonts.css"), join(distDir, "tokens", "fonts.css"));
 
   try {
     await cp(publicDir, distDir, { recursive: true });
@@ -81,7 +82,7 @@ async function main() {
   await writeFile(join(distDir, ".nojekyll"), "");
   const revision = process.env.GITHUB_SHA ?? process.env.MVP_REVISION ?? "local-build";
   await writeFile(join(distDir, "release.json"), JSON.stringify({
-    schema: 1, product: "FamilyBizness", release: "MVP", revision,
+    schema: 1, product: "ProjectGoldenBird", release: "GoldenBird-Pass1", revision,
     builtAt: new Date().toISOString(), basePath: basePath || "/",
   }, null, 2));
   console.log(`Built dist/ (BASE_PATH=${basePath || "/"})`);

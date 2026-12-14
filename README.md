@@ -1,26 +1,22 @@
-# Project GoldenBird
+# ProjectGoldenBird
 
-**Bespoke fork of FamilyBizness** for full product and feature development. Same donor licence management (AGPL, GPL, MIT notices and the contribution ledger stay in place).
+**A modern family heirloom.** An AGPLv3 single-family office platform for business-owning families, uniting **The Gift** (with **Pehchaan**), **the Garden (Angaan)**, **the Counting House**, **the Nest**, **the Seal** and **the Commons**.
 
-- **Upstream:** [FamilyBizness](https://github.com/Kartavya-Jharwal/FamilyBizness) · live PoC: [kartavya.tech/FamilyBizness](https://kartavya.tech/FamilyBizness/)
+- **Vision & status line:** [`docs/00 - Canonical/Vision - ProjectGoldenBird.md`](docs/00%20-%20Canonical/Vision%20-%20ProjectGoldenBird.md)
 - **Canonical identity:** [`docs/00 - Canonical/Identity.md`](docs/00%20-%20Canonical/Identity.md)
-- **Demo family:** the hypothetical Smiths, governed by the [Smith Family Constitution](docs/00%20-%20Canonical/Smith%20Family%20-%20Constitution.md)
-- **Lineage:** [`docs/00 - Canonical/Lineage - FamilyBizness Fork.md`](docs/00%20-%20Canonical/Lineage%20-%20FamilyBizness%20Fork.md)
+- **Fork lineage:** [`docs/00 - Canonical/Lineage - FamilyBizness Fork.md`](docs/00%20-%20Canonical/Lineage%20-%20FamilyBizness%20Fork.md)
+- **Upstream PoC:** [FamilyBizness](https://github.com/Kartavya-Jharwal/FamilyBizness)
 
-Project GoldenBird starts from the FamilyBizness browser MVP (estate planning and family-business financial affairs for an SFO). This repo is the place to dial in a full bespoke solution. The reference demo still runs in the browser with no server, real login or live financial feed.
+Families inherit assets, not context. ProjectGoldenBird is built for micro single-family offices — too complex for spreadsheets and informal governance, too sovereign to dissolve into a multi-family office — carried to them by a trusted caretaker at a family milestone.
 
-## What you can do in the demo
+## Inside the workspace
 
-1. **Arrive.** The landing page tells the family story. On first visit it asks once whose family office this is: enter your surname or continue with the Smith demo.
-2. **Sign in by role.** Pick a visitor profile (head of family, board member, business leader, adviser). Menus adapt to the role.
-3. **Stewardship overview.** Net worth, a line graph of spending, liquidity, meetings and the family's policy signals on one cover page.
-4. **Charter and policy.** Read the Smith Family Constitution article by article, alongside the investment policy statement summary.
-5. **Goals.** Multi-generational goals with owners, dates and measures.
-6. **Financials and models.** Balance sheet, income and cash flow; allocations, X-ray look-through and a stochastic scenario lab, with previews of how external data sources would connect.
-7. **Settings.** Change the family surname and appearance, reset records, or **wipe and restart the demo**, which clears this site's local and session storage.
-8. **Fork it.** Copy the [setup plan prompt](apps/web/public/Fork%20-%20Setup%20Plan.md) from the landing page into your own AI assistant to fork the repository and set it up privately for your own family.
-
-A short walkthrough is in [Script - Product Demo](docs/07%20-%20Submission/Script%20-%20Product%20Demo.md).
+1. **The Gift (`/`).** The landing page presents the Golden Bird rationale, the four movements (the Occasion, the Object & Seal, the Monorepo in the Beak, and Pehchaan), the architecture of the heirloom and The Commons.
+2. **Role-based entry (`/login.html` → `/portfolio/?choose-profile=1#/office/home`).** Sign in as Family Patriarch, Family Board, Managing Director, Associate or Legal Counsel. Menus adapt to standing around the shared Golden Bird office.
+3. **The Counting House.** Stewardship overview, consolidated capital, financial sheets, allocation, risk X-ray, FIRE projections, stochastic process lab and Monte Carlo scenarios.
+4. **Constitution as code.** Executable Golden Bird Family Constitution, natural-language IPS compiler, revision tracking and the `please fix` legality repair workflow.
+5. **Calendar, tasks and goals.** Family Council meetings, Board papers, accountable responsibilities and multi-generational milestones.
+6. **Settings.** Role switching, appearance, accessibility, portable JSON export/import and office reset.
 
 ## Quick start
 
@@ -30,59 +26,38 @@ Requires [Bun](https://bun.sh).
 bun install
 bun install --cwd apps/portfolio
 bun run dev       # landing shell only: http://localhost:3000
-bun run build     # landing and portfolio into dist/
+bun run build     # landing and Counting House into dist/
 bun run preview   # combined preview: http://localhost:4173
 ```
-
-## Deploying
-
-The live site is served by GitHub Pages from the `gh-pages` branch, which holds only the built `dist/`. Pushing to `main` does not deploy.
-
-```powershell
-$env:GITHUB_PAGES = '1'   # base path /FamilyBizness
-bun run build
-cd dist
-git init -b gh-pages; git add -A; git commit -m "Deploy"
-git push -f https://github.com/Kartavya-Jharwal/FamilyBizness.git gh-pages
-Remove-Item -Recurse -Force .git
-```
-
-`dist/release.json` records when and from what each build was made. Any other static host works: upload `dist/` and set `BASE_PATH` to match the hosting path.
 
 ## Layout
 
 | Path | Role |
 |------|------|
-| `apps/web` | Brand-first landing, family story, welcome screen, fork prompt, and search files (`robots.txt`, `sitemap.xml`, `llms.txt`) |
-| `apps/portfolio` | The family office workspace, adapted from open-source portfolio software and built with Bun and Vite |
-| `packages/tokens` | Design tokens: the only home for colours, fonts and spacing |
-| `assets/` | Landing imagery, favicons and the sharing card image |
+| `apps/web` | Public landing (The Gift), platform methods and search metadata (`robots.txt`, `sitemap.xml`, `llms.txt`) |
+| `apps/portfolio` | The Counting House — Golden Bird single-family office workspace built with Bun and Vite |
+| `packages/tokens` | Design tokens: the single source of truth for colours, fonts and spacing |
+| `assets/` | Landing imagery, favicons and sharing card assets |
 | `upstream/` | Origins and attribution for donor-derived foundations |
-| `docs/` | Markdown documentation in numbered folders |
+| `docs/` | Plain Markdown documentation in numbered folders |
 | `donor/contenders/` | Local contender clones, never committed |
-| `ci/` | Build, preview and local verification scripts |
+| `ci/` | Build, preview and verification scripts |
 
 ## Documentation
 
-- [Identity](docs/00%20-%20Canonical/Identity.md) and [Smith Family Constitution](docs/00%20-%20Canonical/Smith%20Family%20-%20Constitution.md)
-- [Architecture](docs/03%20-%20Architecture/Architecture.md), [Trace](docs/03%20-%20Architecture/Trace.md) and [Release - MVP](docs/03%20-%20Architecture/Release%20-%20MVP.md)
+- [Vision - ProjectGoldenBird](docs/00%20-%20Canonical/Vision%20-%20ProjectGoldenBird.md) and [Identity](docs/00%20-%20Canonical/Identity.md)
+- [Golden Bird - English Law Case](docs/00%20-%20Canonical/Golden%20Bird%20-%20English%20Law%20Case.md) and [Constitution Source](docs/00%20-%20Canonical/Golden%20Bird%20-%20Constitution%20Source.md)
+- [Architecture](docs/03%20-%20Architecture/Architecture.md), [Trace](docs/03%20-%20Architecture/Trace.md) and [Donors - Frontend Contribution Ledger](docs/03%20-%20Architecture/Donors%20-%20Frontend%20Contribution%20Ledger.md)
 - [Design](docs/04%20-%20Design/Design.md) and [Landing imagery](docs/04%20-%20Design/Assets%20-%20Landing%20Imagery.md)
-- [Pillars](docs/05%20-%20Requirements/Pillars.md), [Auth Flow](docs/05%20-%20Requirements/Auth%20Flow.md) and [MVP Feature Scope](docs/05%20-%20Requirements/Product%20Requirements%20-%20MVP%20Feature%20Scope.md)
-- [Submission pack](docs/07%20-%20Submission/README.md), including the project sign-off report and demo script
+- [Pillars](docs/05%20-%20Requirements/Pillars.md) and [Auth Flow](docs/05%20-%20Requirements/Auth%20Flow.md)
 - [Literature and references](docs/01%20-%20Notes/Literature%20-%20References.md)
-
-Documentation is plain Markdown under `docs/`. There is no documentation site generator.
 
 ## Open source and licences
 
-Project GoldenBird inherits FamilyBizness’s open-source foundations and **keeps the same licence management**. Adapted code from Wealthfolio, Ghostfolio, ERPNext, Cal.diy and Dither Kit retains each project’s own licence (AGPL, GPL and MIT). The [donor ledger](docs/03%20-%20Architecture/Donors%20-%20Frontend%20Contribution%20Ledger.md) and the in-app attribution manifest remain the record of what came from where — do not strip notices when shipping or forking further.
+ProjectGoldenBird is AGPLv3 and **keeps the same donor licence management** inherited from FamilyBizness. Adapted code from Wealthfolio, Ghostfolio, ERPNext, Cal.diy and Dither Kit retains each project's own licence (AGPL, GPL and MIT). The [donor ledger](docs/03%20-%20Architecture/Donors%20-%20Frontend%20Contribution%20Ledger.md) and the in-app attribution manifest record what came from where — preserve all notices when shipping or forking further.
 
-Nothing here is legal, tax or investment advice. Estate structuring assumes English law as a baseline and must be confirmed with qualified advisers.
-
-## Team
-
-Kartavya Jharwal, Abdul Rafay Malik, Dalet Sandoval, Michael Stone and Sonia Vasnani.
+Analysis is structured for adviser review and does not constitute regulated investment, tax or legal advice.
 
 ## For coding agents
 
-Read [`AGENTS.md`](AGENTS.md) (or [`CLAUDE.md`](CLAUDE.md)) before changing anything.
+Read [`AGENTS.md`](AGENTS.md) and [`docs/00 - Canonical/Vision - ProjectGoldenBird.md`](docs/00%20-%20Canonical/Vision%20-%20ProjectGoldenBird.md) before changing anything.

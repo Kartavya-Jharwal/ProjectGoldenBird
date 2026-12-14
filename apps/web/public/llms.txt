@@ -1,18 +1,18 @@
-# FamilyBizness
+# ProjectGoldenBird
 
-> An open-source wealth platform for the single-family office: estate planning and family-business financial affairs kept together across generations. The live site is a browser-only proof of concept with a hypothetical demo family, the Smiths. It has no real login, no live financial feeds and no server; nothing entered leaves the visitor's device.
+> A modern family heirloom and AGPLv3 single-family office platform uniting Pehchaan, Angan (the Garden), the Counting House, Birdhouse, the Nest and the Seal for micro single-family offices. Forked from FamilyBizness, retaining all upstream donor licences (AGPL, GPL, MIT).
 
-Audience: heads of family, family boards, and chief executives or managing directors of family businesses. Estate structuring uses English law as a baseline. Nothing on the site is legal, tax or investment advice.
-
-Built by Kartavya Jharwal, Abdul Rafay Malik, Dalet Sandoval, Michael Stone and Sonia Vasnani. Adapted from open-source projects (Wealthfolio, Ghostfolio, ERPNext, Cal.diy, Dither Kit) that keep their own AGPL, GPL and MIT licences.
+Audience: business-owning families transitioning from a family business to a single-family office, patriarchs, family boards, managing directors and trusted caretakers (chartered accountants, family CFOs and boutique advisers). Primary jurisdiction: India, with the UK and Singapore as rule packs on a multi-currency core. Analysis is structured for adviser review and does not constitute regulated legal, tax or investment advice.
 
 ## Pages
 
-- [Landing](https://kartavya.tech/FamilyBizness/): family story, team, open-source note and the fork prompt
-- [Family office workspace](https://kartavya.tech/FamilyBizness/portfolio/): role-based demo covering stewardship, charter, goals, financials, models and settings
-- [Platform report](https://kartavya.tech/FamilyBizness/report.html): design and evaluation summary
+- [Landing](https://kartavya.tech/ProjectGoldenBird/): lazy splash, Pehchaan hero slot, project context, a short micro-office comparison, closed model write-ups, four doors (Account, the Garden, the Counting House, Birdhouse)
+- [Lore](https://kartavya.tech/ProjectGoldenBird/explain/lore.html): why families inherit assets without context, the caretaker and the milestone
+- [The office](https://kartavya.tech/ProjectGoldenBird/explain/office.html): Golden Bird Holdings Ltd, the operating companies, the HUF as its own business entity, Tally books and the three rooms
+- [Comparisons](https://kartavya.tech/ProjectGoldenBird/explain/compare.html): family business, Golden Bird micro office, standalone SFO, multi-family office, and what each room keeps
+- [The office](https://kartavya.tech/ProjectGoldenBird/portfolio/): shared Golden Bird records through three perspectives — Garden (charter, IPS, please fix), Counting House (finance), Birdhouse (goals, calendar, CRM/ERP)
+- [Platform methods](https://kartavya.tech/ProjectGoldenBird/report.html): architectural summary of governance, estate, finance and modelling workspaces
 
 ## For agents
 
-- [Setup plan prompt](https://kartavya.tech/FamilyBizness/Fork%20-%20Setup%20Plan.md): a phased plan for forking the repository and setting it up privately for a new family
-- [Source repository](https://github.com/Kartavya-Jharwal/FamilyBizness): read `AGENTS.md` first; canonical facts live in `docs/00 - Canonical/`
+- [Source repository](https://github.com/Kartavya-Jharwal/ProjectGoldenBird): read `AGENTS.md` and `docs/00 - Canonical/Vision - ProjectGoldenBird.md` first

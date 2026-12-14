@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" class="garden-curriculum">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/assets/seo/favicon.svg" type="image/svg+xml">
+    <meta name="robots" content="noindex">
+    <title>Nirmana — Curriculum</title>
+    <meta name="description" content="The Autodidact’s Design Codex: a self-directed roadmap at the art and science of design — Nirmana.">
+    <link rel="stylesheet" href="/tokens/tokens.css">
+  <link rel="stylesheet" href="/tokens/fonts.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <a href="#content" class="skip-link">Skip to main content</a>
+    <div class="progress-container" aria-hidden="true">
+        <div id="progressBar" class="progress-bar"></div>
+    </div>
+
+    <div class="reading-frame">
+        <nav id="sidebar" class="sidebar" aria-label="In this document">
+            <div class="sidebar-header">
+                <h2 class="sidebar-title">In this document</h2>
+                <button type="button" id="closeSidebar" class="close-btn" aria-label="Close table of contents">&times;</button>
+            </div>
+            <div class="sidebar-content">
+                <p class="lib-detail-label">About this outline</p>
+                <p class="sidebar-hint" id="sidebarHint">A study guide, not a sprint. Use the <strong>map</strong> above the text for the nine phases, or filter this list. Reference: <a href="Library.html" class="lib-inline-link" target="_blank" rel="noopener">Library mock</a>.</p>
+                <div class="lib-stamp" aria-hidden="true">Return<br>often</div>
+                <ul id="navList" class="nav-list nav-list--library">
+                </ul>
+            </div>
+        </nav>
+
+        <div class="reading-column">
+            <a class="garden-back" href="/portfolio/?perspective=garden#/office/constitution">&larr; The Garden</a>
+
+            <header class="header">
+                <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open table of contents" title="Table of contents (M)">Contents</button>
+                <div class="header-content">
+                    <p class="section-kicker">Curriculum</p>
+                    <h1 class="main-title">The Autodidact&rsquo;s Design Codex</h1>
+                    <p class="subtitle">From zero to self-directed mastery</p>
+                    <p class="reading-strap" id="readingStrap">A reader&rsquo;s guide to <em>design as a subject</em> &mdash; one long conquest, not a single assignment. Keep it open, absorb a little at a time, and use the map when you return.</p>
+                    <svg class="lib-scribble" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M0,5 Q50,10 100,2"></path>
+                    </svg>
+                    <p class="tagline" id="headerTagline"><em>A roadmap for the stranger who finds this. Written one step ahead, not from above. Not a syllabus. Not a course. A map drawn by someone who has walked some of this territory and is still walking.</em></p>
+                </div>
+            </header>
+
+            <!-- Browse pattern adapted from course/Library.html (sheet toolbar + filter row) -->
+            <nav class="doc-toolbar" id="docToolbar" aria-label="Browse and reference">
+                <div class="filter-group" id="docFilterGroup" role="tablist" aria-label="Table of contents filter">
+                    <button type="button" class="filter-opt active" data-filter="all" id="filterAll" role="tab" aria-selected="true">All</button>
+                    <button type="button" class="filter-opt" data-filter="1" id="filterParts" role="tab" aria-selected="false">Parts</button>
+                    <button type="button" class="filter-opt" data-filter="2" id="filterSections" role="tab" aria-selected="false">Sections</button>
+                </div>
+                <button type="button" class="filter-opt filter-opt--map" id="jumpToMap" title="Jump to the nine-phase map">The map</button>
+                <a class="lib-shelf-link" href="Library.html" target="_blank" rel="noopener noreferrer" title="Visual reference: Library.html (academic supply mock)">Reference shelf</a>
+            </nav>
+
+            <div id="journeyMount" class="journey-mount" hidden></div>
+
+            <p class="resume-row" id="resumeRow" hidden>
+                <button type="button" class="resume-reading" id="resumeReading" aria-label="Scroll to the section you last read">Resume where you left off</button>
+            </p>
+
+            <main id="content" class="content reading-body" data-reading-root tabindex="-1">
+            </main>
+
+            <footer class="footer">
+                <p class="footer-brand">Nirmana &mdash; the art and science of design</p>
+                <p class="footer-note">A living reader&rsquo;s guide &middot; The Autodidact&rsquo;s Design Codex</p>
+            </footer>
+        </div>
+    </div>
+
+    <button type="button" id="backToTop" class="back-to-top" title="Back to top" aria-label="Back to top">↑</button>
+
+    <div id="loading" class="loading" aria-live="polite" aria-busy="true">
+        <div class="spinner"></div>
+        <p>Loading&hellip;</p>
+    </div>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden aria-hidden="true"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
+

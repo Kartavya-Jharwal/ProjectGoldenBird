@@ -5,21 +5,17 @@ export default function AboutSettingsPage() {
   return (
     <div className="space-y-6">
       <SettingsHeader
-        heading="About FamilyBizness"
-        text="Local prototype with fictional sample data."
+        heading="About ProjectGoldenBird"
+        text="The Counting House — Golden Bird single-family office workspace."
       />
       <Card>
         <CardHeader>
-          <CardTitle>Combined portfolio prototype</CardTitle>
+          <CardTitle>Open-source foundations</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4 text-sm">
           <p>
-            Portfolio workflows and analysis tools share one application, one
-            sample-data source and one theme system.
-          </p>
-          <p>
-            The assistant is scripted. Sample figures illustrate the interface;
-            no market-data service or AI model is connected.
+            Portfolio workflows, constitution as code and financial analysis share one
+            single-family office application and one canonical token system under AGPLv3.
           </p>
           <Link to="/open-source" className="underline underline-offset-4">
             Open-source licenses and attribution

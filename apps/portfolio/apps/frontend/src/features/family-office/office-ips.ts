@@ -6,8 +6,11 @@ export const officeIpsText = `# Family investment policy
 Cash must be at least 10% of the investment portfolio.
 Public equities must not exceed 65% of the investment portfolio.
 Illiquid investments must not exceed 25% of the investment portfolio.
+Operating companies must not exceed 60% of family capital.
 ## Stewardship mandate
 Maintain a liquid succession reserve of GBP 800,000.
+Family distributions must not exceed 2% of family capital.
+Family office costs must not exceed 0.6% of family capital.
 Do not invest in controversial weapons.
 Commitments above GBP 250,000 require two independent approvals.
 Target a 5% annual net return within a 12% annual volatility limit.
@@ -19,6 +22,7 @@ export function officeIpsRules(content = officeIpsText): ExecutableRule[] {
         throw new Error(`IPS parser did not compile ${asset ?? field}`); return gate.threshold; };
     const money = (pattern: RegExp) => { const found = content.match(pattern); if (!found)
         throw new Error("State the reserve and approval limits in GBP."); return Number(found[1].replaceAll(",", "")); };
+    const percent = (pattern: RegExp, label: string) => { const found = content.match(pattern); if (!found) throw new Error(`State the ${label} limit as a percentage.`); return Number(found[1]); };
     const sector = content.match(/Do not invest in ([^\n.]+)\./i)?.[1];
     if (!sector)
         throw new Error("State the excluded sector: Do not invest in [sector].");
@@ -31,7 +35,10 @@ export function officeIpsRules(content = officeIpsText): ExecutableRule[] {
         { id: "IPS-CASH", sourceId: officeIpsSource.id, kind: "cash-minimum", value: find("assetExposurePercent", "Cash & equivalents"), text: "Keep cash available" },
         { id: "IPS-EQUITY", sourceId: officeIpsSource.id, kind: "equity-maximum", value: find("assetExposurePercent", "Public equities"), text: "Limit listed-equity risk" },
         { id: "IPS-PRIVATE", sourceId: officeIpsSource.id, kind: "illiquid-maximum", value: find("illiquidPercent"), text: "Protect liquidity" },
+        { id: "IPS-OPERATING", sourceId: officeIpsSource.id, kind: "operating-maximum", value: percent(/[Oo]perating companies must not exceed ([\d.]+)%/, "operating-company"), text: "Cap operating-company concentration" },
         { id: "IPS-RESERVE", sourceId: officeIpsSource.id, kind: "reserve-minimum", value: money(/reserve of GBP ([\d,]+)/i), text: "Succession reserve" },
+        { id: "IPS-DIST", sourceId: officeIpsSource.id, kind: "distribution-maximum", value: percent(/[Dd]istributions must not exceed ([\d.]+)%/, "distribution"), text: "Limit family distributions" },
+        { id: "IPS-FEES", sourceId: officeIpsSource.id, kind: "fee-maximum", value: percent(/[Ff]amily office costs must not exceed ([\d.]+)%/, "office-cost"), text: "Limit the cost of the office" },
         { id: "IPS-VALUES", sourceId: officeIpsSource.id, kind: "excluded-sector", value: 0, text: sector },
         { id: "IPS-APPROVAL", sourceId: officeIpsSource.id, kind: "approval-threshold", value: money(/above GBP ([\d,]+)/i), text: String(count) },
     ];

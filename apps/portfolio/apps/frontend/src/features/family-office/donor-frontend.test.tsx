@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, cleanup } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { ErpTaskFields, ErpTaskList } from "./erpnext-task-workspace";
+import { CalOfficeDirectory } from "./office-stewardship-panels";
 import { CalWeekAgenda, meetingConflictIds } from "./cal-calendar-frontend";
 import { decodeOperations, initialOperations, sampleFamilyMeetings, scheduleOccurrences } from "./operations-model";
 
@@ -44,6 +45,16 @@ it("opens the existing scheduler editor with the selected half-hour cell", () =>
   render(<CalWeekAgenda rows={[]} week="2026-11-02" view="Week" renderEvent={row => <span>{row.title}</span>} onSelectSlot={select}/>);
   fireEvent.click(screen.getByRole("button", { name: "Schedule meeting 2026-11-05 10:30" }));
   expect(select).toHaveBeenCalledWith("2026-11-05", "10:30");
+});
+
+it("books a directory person and names the linked milestone on the task list", () => {
+  const book = vi.fn();
+  const row = { ...initialOperations("2026-11-03").obligations[0], goalId: "goal-distribution" };
+  render(<><CalOfficeDirectory people={[{ id: "ceo", name: "Jordan Blake", role: "Operating CEO", relationship: "Non-family executive", generation: 3 }]} rows={[]} onBook={book} /><ErpTaskList rows={[row]} today="2026-11-03" goals={[{ id: "goal-distribution", title: "Keep the dividend inside the cash waterfall" }]} onEdit={vi.fn()} onBulkStatus={vi.fn(() => true)} /></>);
+  expect(screen.getByRole("heading", { name: "Hospitality operators" })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Book a meeting" }));
+  expect(book).toHaveBeenCalledWith("ceo");
+  expect(screen.getByText("Keep the dividend inside the cash waterfall")).toBeInTheDocument();
 });
 
 it("projects the same Task records into the donor project summary and drilldown", () => {

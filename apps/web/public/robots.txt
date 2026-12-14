@@ -1,8 +1,8 @@
 User-agent: *
-Allow: /FamilyBizness/
-Disallow: /FamilyBizness/login.html
-Disallow: /FamilyBizness/splash.html
-Disallow: /FamilyBizness/verify.html
-Disallow: /FamilyBizness/legacy.html
+Allow: /ProjectGoldenBird/
+Disallow: /ProjectGoldenBird/login.html
+Disallow: /ProjectGoldenBird/splash.html
+Disallow: /ProjectGoldenBird/verify.html
+Disallow: /ProjectGoldenBird/legacy.html
 
-Sitemap: https://kartavya.tech/FamilyBizness/sitemap.xml
+Sitemap: https://kartavya.tech/ProjectGoldenBird/sitemap.xml

@@ -1,6 +1,6 @@
 # MVP Feature Scope
 
-FamilyBizness is a browser-local functional MVP for governance, estate planning, investment oversight and the day-to-day family office. [Identity](../00%20-%20Canonical/Identity.md) owns product facts. The [release acceptance matrix](Release%20-%20MVP%20Acceptance%20Matrix.md) owns verification status; [Integration](../03%20-%20Architecture/Integration%20-%20Family%20Office%20Workspaces.md) owns current routes/data boundaries.
+ProjectGoldenBird is a browser-local functional MVP for governance, estate planning, investment oversight and the day-to-day family office. [Identity](../00%20-%20Canonical/Identity.md) owns product facts. The [release acceptance matrix](Release%20-%20MVP%20Acceptance%20Matrix.md) owns verification status; [Integration](../03%20-%20Architecture/Integration%20-%20Family%20Office%20Workspaces.md) owns current routes/data boundaries.
 
 ## Completed product surface
 
@@ -39,3 +39,7 @@ The selected operating model and conflict resolutions are owned by the [Smith Fa
 Daily screens lead with computed AUM/liquidity, cash runway, visible DCF/multiple/sensitivity and allocation/Monte Carlo outputs. The existing financial records are populated. Natural-language IPS instructions compile to numeric rules and are reviewed in one Administration panel. Council meetings use donated calendar week/agenda controls and a side-panel scheduler; business work uses ERP task masks. Navigation appears once; occasional configuration and method/source detail are secondary. SFO terminology refers to assets under stewardship and consolidated family capital.
 
 For this revision, verification is explicitly limited to these user priorities and the shared profile-command entry. The previous broad smoke suite is not rerun by the deployment workflow.
+
+## Birdhouse
+
+Staff manage people and companies, save filtered views, assign diligence, request decisions and trace capital and supplier commitments through the [shared office records](../03%20-%20Architecture/Integration%20-%20Family%20Office%20Workspaces.md#relationship-book-and-spending).

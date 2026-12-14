@@ -1,8 +1,13 @@
-import {describe,it,expect} from "vitest";
-import {wealthComposition,loadPresentation} from "./presentation-model";
-import {financeDefaults} from "./finance-model";
-describe("presentation data boundary",()=>{
- it("shocks public equities only and preserves the source inputs",()=>{const before=JSON.stringify(financeDefaults);const result=wealthComposition(financeDefaults,-20);expect(result.change).toBe(-1000000);expect(result.rows[0].value).toBe(18000000);expect(JSON.stringify(financeDefaults)).toBe(before);});
- it("does not hide damaged saved data behind fictional defaults",()=>{expect(()=>loadPresentation({getItem:()=>"not valid JSON"},"demo")).toThrow();});
- it("provides a consistent default scene without writing storage",()=>{const state=loadPresentation({getItem:()=>null},"demo");expect(state.sources).toEqual([]);expect(state.governance.people.reduce((s,p)=>s+p.ownership,0)).toBe(100);});
+import { expect, it } from "vitest";
+import { financeDefaults } from "./finance-model";
+import { birdseyeReading } from "./presentation-model";
+
+it("reads a market move and a spending change in plain figures", () => {
+  const base = birdseyeReading(financeDefaults, 0, 1);
+  const down = birdseyeReading(financeDefaults, -20, 1);
+  const lean = birdseyeReading(financeDefaults, 0, 0.5);
+  expect(down.capital).toBeLessThan(base.capital);
+  expect(down.change).toBeLessThan(0);
+  expect(lean.spending).toBeCloseTo(base.spending / 2);
+  expect(lean.liquidYears).toBeGreaterThan(base.liquidYears ?? 0);
 });

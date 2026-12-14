@@ -1,19 +1,15 @@
----
-description: FamilyBizness monorepo conventions — folders, canonical facts, tokens, contenders
-globs:
-alwaysApply: true
----
+# ProjectGoldenBird rules
 
-# FamilyBizness rules
-
-- Canonical identity: `docs/00 - Canonical/Identity.md` — link, don’t duplicate.
+- Canonical identity & vision: `docs/00 - Canonical/Identity.md` and `docs/00 - Canonical/Vision - ProjectGoldenBird.md` — link, don’t duplicate.
+- Status line: the vision's status note is the only place separating what runs from what is pretotype. Write all other product prose in the present tense of the vision.
+- Primary office: **Golden Bird Family Office** (`Golden Bird Holdings Ltd`), no landing surname chooser or custom-fork pitch.
 - Tokens: only `packages/tokens/tokens.css` — never hardcode colours/fonts/spacing from memory.
 - Folders: numbered function names (`01 - Notes/`, …); one home per topic; `Subject - Description.ext` Title Case; no version numbers in filenames.
 - New non-obvious folder → one-line README.
 - Keep Trace, Architecture, Design.md current.
-- `donor/` contender clones: never commit (except README placeholders). Prefer contender → static UI → integrate over greenfield full app.
-- Don’t build full auth / portfolio engines / financial models unless asked.
+- `donor/` contender clones: never commit (except README placeholders). Preserve all AGPL/GPL/MIT donor licences and the contribution ledger.
+- Don’t build full auth / real external feeds unless asked.
 - Release blockers: poor text contrast; overlapping chart labels — render and verify before shipping.
-- Preview app: `apps/web` Bun static → `dist/` → `gh-pages` branch → https://kartavya.tech/FamilyBizness/ (`main` does not deploy). Brand-first hero; pillars after first viewport.
+- Static app: `apps/web` + `apps/portfolio` → Bun build → `dist/`. Brand-first hero (**The Gift**); Counting House layers after first viewport.
 - Docs: plain Markdown only. MkDocs is retired — never add it.
 - SEO/agent files (`robots.txt`, `sitemap.xml`, `llms.txt`, OG cards, JSON-LD): see `AGENTS.md`.

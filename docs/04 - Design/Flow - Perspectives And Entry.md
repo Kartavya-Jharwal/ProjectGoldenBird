@@ -30,4 +30,4 @@ flowchart TD
 | Finance | The Counting House | Capital, portfolio, statements, stochastic lab, wealth modelling | Goals calendar as primary home |
 | CRM–ERP | Birdhouse | People, goals, calendar, ERP tasks and ownership | A second constitution store |
 
-One navigation tree feeds search and role guards. After login, Home offers each perspective as its own office, and the rail lists only that office's pages. Records are shared.
+One navigation tree feeds the sidebar, search and role guards. After login, Home offers each perspective as its own office. The sidebar shows the full nested tree. Records are shared.

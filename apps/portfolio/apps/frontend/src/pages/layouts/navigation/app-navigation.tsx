@@ -51,9 +51,11 @@ export interface NavigationProps {
 export type OfficeRole = "Associate"|"Managing Director"|"Family Patriarch"|"Family Board"|"Legal Counsel";
 export const allRoles:OfficeRole[]=["Associate","Managing Director","Family Patriarch","Family Board","Legal Counsel"];
 const leaders:OfficeRole[]=["Managing Director","Family Patriarch"];
+/** Roles that open The Garden (knowledge tree, charter, IPS, review). Includes Family Board. */
+const gardenLeaders:OfficeRole[]=[...leaders,"Family Board"];
 const staff:OfficeRole[]=[...leaders,"Associate"];
 const investments:OfficeRole[]=[...staff,"Legal Counsel"];
-export function currentRole():OfficeRole { const id=localStorage.getItem("familybizness:selected-demo-profile");return ({"office-role-0":"Family Patriarch","office-role-1":"Family Board","office-role-2":"Managing Director","office-role-4":"Associate","office-role-5":"Legal Counsel"} as Record<string,OfficeRole>)[id??""]??"Managing Director"; }
+export function currentRole():OfficeRole { const id=localStorage.getItem("familybizness:selected-demo-profile");return ({"office-role-0":"Family Patriarch","office-role-1":"Family Board","office-role-2":"Managing Director","office-role-3":"Managing Director","office-role-4":"Associate","office-role-5":"Legal Counsel"} as Record<string,OfficeRole>)[id??""]??"Managing Director"; }
 const navigationIcons: Record<string, IconFunction> = {
   "Home": Home,
   "Stewardship": ChartPie,
@@ -108,50 +110,35 @@ export function readOfficePerspective(): OfficePerspective | null {
 }
 export const officeNavigation:NavigationProps={primary:[
  page("Home","/office/home",allRoles),
- {...page("The Garden","/office/garden",leaders),children:[
-  page("Angan","/office/garden",leaders),
-  page("Charter & adoption","/office/constitution",leaders),
-  page("please fix","/office/constitution?tab=fix",leaders),
-  page("Investment Policy Statement","/office/policy",leaders),
-  page("Review & sign-off","/office/review",leaders),
-  page("Governance & Succession","/office/business",leaders),
-  page("Estate Planning","/office/business?tab=estate",leaders),
+ {...page("The Garden","/office/garden",gardenLeaders),children:[
+  page("Knowledge tree","/office/garden",gardenLeaders),
+  page("Family archive","/office/garden/archive",gardenLeaders),
+  page("The Family Business Field","/office/garden/volumes",gardenLeaders),
+  page("Curriculum","/office/garden/curriculum",gardenLeaders),
+  page("Bibliography","/office/garden/bibliography",gardenLeaders),
+  page("Charter & adoption","/office/constitution",gardenLeaders),
+  page("please fix","/office/constitution?tab=fix",gardenLeaders),
+  page("Investment Policy Statement","/office/policy",gardenLeaders),
+  page("Review & sign-off","/office/review",gardenLeaders),
+  page("Governance & Succession","/office/business",gardenLeaders),
+  page("Estate Planning","/office/business?tab=estate",gardenLeaders),
   page("The Nest","/office/nest",staff),
-  page("Family Goals","/goals",[...leaders,"Family Board"]),
  ]},
  {...page("The Counting House","/office/finance",[...staff,"Family Board"]),children:[
-  page("Stewardship","/office/case"),
+  page("Stewardship","/office/overview"),
   {...page("Capital and Liquidity","/office/finance",[...staff,"Family Board"]),children:[page("Overview","/office/finance",[...staff,"Family Board"]),page("Budget and Expenditure","/spending/budget"),page("Investment Fees","/office/fees"),page("Trading Analytics","/office/trading"),page("Financial Statements","/office/statements")]},
   {...page("Portfolio and Scenario","/office/simulation",investments),children:[page("Portfolio","/office/simulation?tab=portfolio",investments),page("Stochastic Process Lab","/office/stochastic",investments),page("Scenario Analysis","/office/scenarios",investments),page("Allocations","/office/simulation?tab=allocation",investments),page("Family FIRE","/office/simulation?tab=fire",investments),page("X-ray and Risk","/office/simulation?tab=xray",investments)]},
  ]},
  {...page("Birdhouse","/office/relationships",allRoles),children:[
   page("Relationship book","/office/relationships",allRoles),
+  page("Family Goals","/goals",gardenLeaders),
   page("Calendar","/office",staff),
   page("Tasks & ownership","/office/tasks",staff),
-  page("Capital requests","/office/philanthropy",staff),
+  page("Capital requests","/office/philanthropy",[...staff,"Family Board"]),
  ]},
 ],secondary:[{...page("Golden Bird config","/settings/general",staff),children:settingsNavigation},page("About","/about",staff)]};
 export function filterNavigation(items:NavLink[],role=currentRole(),depth=0):NavLink[]{return items.flatMap(item=>{const children=item.children?filterNavigation(item.children,role,depth+1):undefined;const allowed=!item.allowedRoles||item.allowedRoles.includes(role);return allowed||children?.length?[{...item,depth,href:allowed?item.href:children![0].href,children}]:[];});}
 export function flattenNavigation(items:NavLink[]):NavLink[]{return Array.from(new Map(items.flatMap(item=>[item,...flattenNavigation(item.children??[])]).map(item=>[item.href,item])).values());}
-export type OfficeSilo = "home" | "garden" | "counting-house" | "birdhouse" | "config";
-const siloLabels: Record<OfficeSilo, string> = { home: "Home", garden: "The Garden", "counting-house": "The Counting House", birdhouse: "Birdhouse", config: "Golden Bird config" };
-export function siloLabel(silo: OfficeSilo) { return siloLabels[silo]; }
-export function siloForPath(pathname: string, search = ""): OfficeSilo {
-  const path = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
-  const lens = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search).get("perspective");
-  if (path === "/office/business" && lens === "birdhouse") return "birdhouse";
-  if (path.startsWith("/settings") || path === "/about" || path === "/office/admin") return "config";
-  if (path === "/" || path === "/office/home") return "home";
-  if (path === "/office" || path === "/office/tasks" || path === "/office/philanthropy" || path.startsWith("/office/relationships")) return "birdhouse";
-  if (path.startsWith("/goals")) return "garden";
-  if (["/office/garden", "/office/constitution", "/office/policy", "/office/review", "/office/nest", "/office/sources", "/governance/constitution", "/office/governance"].some(prefix => path === prefix || path.startsWith(`${prefix}/`))) return "garden";
-  if (path === "/office/business") return "garden";
-  if (["/office/finance", "/office/fees", "/office/trading", "/office/statements", "/office/simulation", "/office/stochastic", "/office/scenarios", "/office/case", "/office/estate"].some(prefix => path === prefix || path.startsWith(`${prefix}/`)) || ["/spending", "/holdings", "/insights", "/activities"].some(prefix => path === prefix || path.startsWith(`${prefix}/`)) || path === "/dashboard" || path === "/net-worth") return "counting-house";
-  return "home";
-}
-function asRail(items: NavLink[], depth = 0): NavLink[] {
-  return items.map(item => ({ ...item, depth, children: item.children ? asRail(item.children, depth + 1) : undefined }));
-}
 export function catalogNavigation(role = currentRole()): NavigationProps {
   return { primary: filterNavigation(officeNavigation.primary, role), secondary: filterNavigation(officeNavigation.secondary ?? [], role), addons: [], pinnedAddons: [], addonMenuItems: [] };
 }
@@ -159,21 +146,38 @@ export function officeApps(role = currentRole()): NavLink[] {
   const catalog = catalogNavigation(role);
   return [...catalog.primary.filter(item => item.href !== "/office/home"), ...(catalog.secondary ?? []).filter(item => item.title === "Golden Bird config")];
 }
-export function railNavigation(pathname: string, search = "", role = currentRole()): NavigationProps {
-  const catalog = catalogNavigation(role);
-  const home = catalog.primary.find(item => item.href === "/office/home") ?? page("Home", "/office/home", allRoles);
-  const silo = siloForPath(pathname, search);
-  const section = (title: string) => catalog.primary.find(item => item.title === title);
-  if (silo === "home") return { primary: asRail([home, ...officeApps(role).map(item => ({ ...item, children: undefined }))]), secondary: [] };
-  if (silo === "config") {
-    const config = catalog.secondary?.find(item => item.title === "Golden Bird config");
-    const about = catalog.secondary?.find(item => item.title === "About");
-    return { primary: asRail([home, ...(config?.children ?? []), ...(about ? [about] : [])]), secondary: [] };
-  }
-  const node = section(siloLabel(silo));
-  return { primary: asRail([home, ...(node?.children ?? [])]), secondary: [] };
+/** Which house a path belongs to — used to soft-land denied deep links inside that house. */
+export function houseForPath(path: string): OfficePerspective | null {
+  const bare = path.split("?")[0] || "/";
+  if (bare === "/" || bare === "/office/home") return null;
+  if (bare.startsWith("/settings") || bare === "/about") return null;
+  if (
+    ["/office/garden", "/office/constitution", "/office/policy", "/office/review", "/office/nest", "/office/sources", "/governance/constitution", "/office/business", "/office/case"].some(
+      prefix => bare === prefix || bare.startsWith(`${prefix}/`),
+    )
+  ) return "garden";
+  if (bare === "/office" || bare.startsWith("/office/relationships") || bare === "/office/tasks" || bare === "/office/philanthropy" || bare.startsWith("/goals")) return "birdhouse";
+  if (
+    bare.startsWith("/office/") ||
+    ["/holdings", "/insights", "/activities", "/spending", "/accounts", "/import", "/income", "/net-worth", "/dashboard"].some(
+      prefix => bare === prefix || bare.startsWith(`${prefix}/`),
+    )
+  ) return "counting-house";
+  return null;
 }
-export function routeAllowed(path:string,role=currentRole()){if(path==="/office")return staff.includes(role);if(path==="/"||path==="/office/home")return true;if(path==="/settings")return settingsNavigation.some(item=>item.allowedRoles?.includes(role));if(["/office/sources","/governance/constitution","/office/governance","/office/estate"].some(x=>path===x||path.startsWith(x+"/")))return leaders.includes(role);const matches=flattenNavigation([...officeNavigation.primary,...officeNavigation.secondary??[]]).filter(item=>path===item.href.split("?")[0]||path.startsWith(item.href.split("?")[0]+"/"));if(matches.length){const longest=Math.max(...matches.map(item=>item.href.split("?")[0].length));return matches.some(item=>item.href.split("?")[0].length===longest&&item.allowedRoles?.includes(role));}return role==="Managing Director"||role==="Family Patriarch"||(role==="Associate"&&!path.includes("constitution")&&!path.startsWith("/goals"))||(role==="Legal Counsel"&&["/holdings","/insights","/activities"].some(x=>path.startsWith(x)));}
+/** First page this role may open in a house (nav remaps parent hrefs when the default door is denied). */
+export function houseEntryPath(house: OfficePerspective, role = currentRole()): string {
+  const title = house === "garden" ? "The Garden" : house === "counting-house" ? "The Counting House" : "Birdhouse";
+  return officeApps(role).find(row => row.title === title)?.href ?? "/office/home";
+}
+/** Keep an allowed path; otherwise soft-land on the house entry or home. */
+export function resolveEntryPath(path: string, role = currentRole()): string {
+  const bare = (path.split("?")[0] || "/office/home");
+  if (routeAllowed(bare, role)) return path.startsWith("#") ? path.slice(1) || "/office/home" : path || "/office/home";
+  const house = houseForPath(bare);
+  return house ? houseEntryPath(house, role) : "/office/home";
+}
+export function routeAllowed(path:string,role=currentRole()){if(path==="/office")return staff.includes(role);if(path==="/"||path==="/office/home")return true;if(path==="/settings")return settingsNavigation.some(item=>item.allowedRoles?.includes(role));if(["/office/governance","/office/estate"].some(x=>path===x||path.startsWith(x+"/")))return gardenLeaders.includes(role);if(["/office/sources","/governance/constitution","/office/case"].some(x=>path===x||path.startsWith(x+"/")))return leaders.includes(role);const matches=flattenNavigation([...officeNavigation.primary,...officeNavigation.secondary??[]]).filter(item=>path===item.href.split("?")[0]||path.startsWith(item.href.split("?")[0]+"/"));if(matches.length){const longest=Math.max(...matches.map(item=>item.href.split("?")[0].length));return matches.some(item=>item.href.split("?")[0].length===longest&&item.allowedRoles?.includes(role));}return role==="Managing Director"||role==="Family Patriarch"||(role==="Associate"&&!path.includes("constitution")&&!path.startsWith("/goals"))||(role==="Legal Counsel"&&["/holdings","/insights","/activities"].some(x=>path.startsWith(x)));}
 export function useNavigation():NavigationProps{
   readOfficePerspective();
   return catalogNavigation();

@@ -48,7 +48,7 @@ export function Legend({
             onFocus={() => chart.setFocusDataKey(name)}
             onBlur={() => chart.setFocusDataKey(null)}
             className={cn(
-              "flex items-center gap-1.5 text-(length:--design-chart-label-size) text-muted-foreground transition-opacity",
+              "office-chart-legend-item flex max-w-full items-center gap-1.5 text-(length:--design-chart-label-size) text-foreground transition-opacity",
               isClickable &&
                 "pointer-events-auto cursor-pointer hover:text-foreground",
               dimmed && "opacity-40"

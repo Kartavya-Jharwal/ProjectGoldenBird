@@ -1,37 +1,28 @@
 # Identity
 
-> **Canonical file.** Load-bearing product facts live here only. Other docs link here; they do not redefine these facts.
+> **Canonical file.** Load-bearing product facts live here only. Other docs link here; they do not redefine these facts. Vision and pretotype boundary: [Vision - ProjectGoldenBird](Vision%20-%20ProjectGoldenBird.md).
 
 ## Product
 
 | Fact | Value |
 |------|--------|
-| Project | **Project GoldenBird** |
+| Project | **ProjectGoldenBird** (working title and internal codename; the final public name will be an abstract syllable). |
 | Internal Code Name | **goldenbird** |
-| Upstream | Forked from [FamilyBizness](https://github.com/Kartavya-Jharwal/FamilyBizness) for bespoke product and feature development. Donor licences and attribution stay as shipped. |
-| Display Name | Browser-local surname (`FAMILY_NAME`, default `Smith`) followed by **Family Office**. Editable in Settings → General and the landing/Stewardship header. |
-| One-liner | Wealth management platform for a single-family office (SFO) to plan the estate and run the financial affairs of a family business, optimising returns for current and future generations. |
-| Target segment | Families operating with single-family-office needs below the conventional **US$500 million AUM** threshold commonly associated with a fully staffed institutional SFO. This is market positioning, not a statement of the Smith family's wealth. |
-| Form | Bespoke development line forked from the FamilyBizness MVP: branded entry shell and integrated planning/portfolio workspaces. FamilyBizness deployment status remains in that repo’s [MVP release record](https://github.com/Kartavya-Jharwal/FamilyBizness/blob/main/docs/03%20-%20Architecture/Release%20-%20MVP.md). |
-| Legal baseline | English law (estate & wealth structuring). |
-
-## Smith Family — Hypothetical Reference Family
-
-The reference family is the **Smith family**. Its fictional founding story follows a line of smiths whose business served a royal palace over many years and held a Royal Warrant of Appointment. The palace, founding ancestor, trade specialism, warrant holder and dates remain unspecified; this is a hypothetical family narrative, not a claim about a real warrant or royal endorsement.
-
-The family accumulated wealth through generations of business ownership while continuing to live modestly. It is an established family enterprise rather than a business empire. Industrial change and, more recently, the digital age have increased the complexity of managing the business and the family's financial affairs.
-
-The family's guiding values are craftsmanship, continuity, modest living, stewardship and personal responsibility. Modernisation should preserve that heritage and help successive generations care for the business and its wealth.
-
-The intended operating model is a private, dedicated family wealth management platform at a scale smaller than a traditional staffed SFO. The family wants to coordinate its growing business, estate planning and intergenerational affairs while retaining its own identity and personal oversight, rather than joining an MFO. SFO capabilities describe the scope of the platform, not an assumption of institutional staffing or empire-scale assets.
-
-This reference identity is distinct from the browser-local display-name customisation described above. No wealth amount, palace name, founding date or additional genealogy has been established.
+| Display Name | **Golden Bird Family Office** (`ProjectGoldenBird`). Opinionated primary office; no landing surname chooser. |
+| Layers | The Gift (with Pehchaan), the Garden (Angan), the Counting House, **Birdhouse** (CRM and ERP), the Nest, the Seal, the Commons. Defined in [Vision - ProjectGoldenBird](Vision%20-%20ProjectGoldenBird.md). |
+| Perspectives | Three linked lenses on one office: **the Garden** (family knowledge and document archive, charter, estate planning, business history, stories, goals, milestones, legal reasoning, IPS and review), **the Counting House** (finance and wealth), **Birdhouse** (people, organisations, opportunities, calendar, delegated work, suppliers and approvals). They share records; they are not three apps. |
+| Primary jurisdiction | India, with the UK and Singapore as rule packs on a multi-currency core. The inherited Golden Bird holding case uses the England and Wales GBP adaptation ([Golden Bird - English Law Case](Golden%20Bird%20-%20English%20Law%20Case.md)). |
+| Licence | AGPLv3; upstream donor licences and attribution stay intact. |
+| Upstream | Forked from [FamilyBizness](https://github.com/Kartavya-Jharwal/FamilyBizness) for bespoke product and feature development ([Lineage](Lineage%20-%20FamilyBizness%20Fork.md)). |
+| One-liner | A modern family heirloom and single-family office platform for business-owning families to preserve wealth, governance, relationships, knowledge and wisdom across generations. |
+| Target segment | Upper-middle-class business-owning families forming their first micro single-family office. They have outgrown informal group chats, fall below a provider's asset minimum or prefer independence, and work with trusted accountants, family CFOs and boutique advisers. |
 
 ## Audience
 
-- Patriarchs
-- Family board members
-- CEO / Managing Directors
+- Patriarchs and matriarchs
+- Family boards and Council members
+- Managing Directors and CEOs of family businesses
+- Caretakers (chartered accountants, family CFOs, boutique family-office advisers)
 
 ## Pillars
 
@@ -44,16 +35,18 @@ Mandated capabilities (detail → [`../05 - Requirements/Pillars.md`](../05%20-%
 5. Financial modelling & analytics  
 6. SFO / MFO operating model  
 
-## Family office and constitution
+## Primary office and constitution
 
-The application is one prepared family-office experience. Its operating charter is the [Smith Family Constitution](Smith%20Family%20-%20Constitution.md): one Smith family policy for the family enterprise. Supplied constitutions were synthesised into that policy. Visiting families use this prepared office.
+The application opens into **Golden Bird Family Office** (`Golden Bird Holdings Ltd` and `Golden Bird Hospitality Ltd`), governed by the **ProjectGoldenBird Family Constitution** with executable policy rules, natural-language IPS compilation, revision history and the `please fix` legality repair workflow.
 
-## Cold-visit flow
+## Entry flow
 
-The main public landing presents the family brand, founding legacy, current and next generations, photo slots and six tailored office capabilities. Its single “Let’s log in” action opens visitor-profile selection inside Portfolio, including on returning visits. Patriarch, family board and professional profiles enter the same prepared office and saved records. Add profile adds a visitor. Existing earlier workspaces remain recoverable as a secondary option. Current contract: [Entry and profile flow](../05%20-%20Requirements/Auth%20Flow.md).
+The public page opens with a lazy splash, then a **Pehchaan** (पहचान) hero slot, then project context. Longer write-ups open as models. Four doors follow: **Account** (role entry), **the Garden**, **the Counting House**, and **Birdhouse**. There is no landing surname chooser or custom-fork prompt. Current contract: [Entry and profile flow](../05%20-%20Requirements/Auth%20Flow.md).
 
 ## Link-outs
 
+- Vision & status line → [`Vision - ProjectGoldenBird.md`](Vision%20-%20ProjectGoldenBird.md)
+- Fork lineage → [`Lineage - FamilyBizness Fork.md`](Lineage%20-%20FamilyBizness%20Fork.md)
 - Architecture → [`../03 - Architecture/Architecture.md`](../03%20-%20Architecture/Architecture.md)
 - Design tokens → [`../../packages/tokens/tokens.css`](../../packages/tokens/tokens.css)
 - Constitution → platform trace → [`../03 - Architecture/Trace.md`](../03%20-%20Architecture/Trace.md)

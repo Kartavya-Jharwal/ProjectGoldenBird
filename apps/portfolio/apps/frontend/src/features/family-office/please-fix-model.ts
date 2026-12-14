@@ -12,7 +12,7 @@ function findingFor(store:Pick<Storage,"getItem">,profile:string,sourceId:string
  const source=loadSources(store,profile).sources.find(row=>row.id===sourceId);
  if(!source)throw Error("Select a saved constitution clause.");
  const pack=activeConstitution(store,profile);
- return {id:`sources-legality-${source.id}`,title:`Constitution legality: ${source.section}`,detail:JSON.stringify({clause:source.excerpt,interpretation:source.interpretation,constitutionId:pack?.id,revision:pack?.revision}),status:"needs-review",source:source.id,sourceRoute:"/governance/constitution",asOf:pack?.adoptedAt};
+ return {id:`sources-legality-${source.id}`,title:`Constitution legality: ${source.section}`,detail:JSON.stringify({clause:source.excerpt,interpretation:source.interpretation,constitutionId:pack?.id,revision:pack?.revision}),status:"needs-review",source:source.id,sourceRoute:"/office/constitution",asOf:pack?.adoptedAt};
 }
 export function sendPleaseFix(store:Store,profile:string,persona:string|null,sourceId:string,owner:RepairOwner,context:string){
  if(repairRole(persona)!=="patriarch")throw Error("The Patriarch sends a please fix request.");

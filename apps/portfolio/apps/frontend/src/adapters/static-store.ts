@@ -328,7 +328,7 @@ export function demoIncomeSummary(accountIds: string[]): IncomeSummary[] {
   const prepared = readPreparedOfficePortfolio();
   if (prepared) {
     const fullScope = prepared.accounts.every(account => accountIds.includes(account.id));
-    const source = fullScope ? prepared.book.income.filter(row => prepared.book.wealthOwnerIds.includes(row.entity) && row.kind === "income") : [];
+    const source = fullScope ? prepared.book.income.filter(row => prepared.book.wealthOwnerIds.includes(row.entity) && row.kind === "income" && !row.elimination) : [];
     const total = source.reduce((sum, row) => sum + row.amount * prepared.book.fx.find(rate => rate.currency === row.currency)!.average, 0);
     const sourceYear = Number(prepared.asOf.slice(0, 4)), year = new Date().getUTCFullYear();
     return ["ALL", "YTD", "LAST_YEAR", "TWO_YEARS_AGO"].map((period): IncomeSummary => {

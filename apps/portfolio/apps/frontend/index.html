@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <!-- Addon sandboxes use srcdoc. Blocking all frame navigations here prevents
          addon code from turning its opaque iframe into a network request. -->
-    <meta http-equiv="Content-Security-Policy" content="frame-src 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="frame-src 'self'" />
     <link rel="icon" type="image/svg+xml" href="/brand-mark.svg" />
     <meta
       name="viewport"
@@ -13,29 +13,38 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <title>Smith Family Office</title>
-    <meta name="description" content="The FamilyBizness workspace: stewardship, family charter, goals, financials and scenario models for a single-family office. Browser-only demo with the hypothetical Smith family." />
-    <link rel="canonical" href="https://kartavya.tech/FamilyBizness/portfolio/" />
+    <title>Golden Bird Family Office — ProjectGoldenBird</title>
+    <meta name="description" content="ProjectGoldenBird Counting House: stewardship, executable family constitution, goals, financials and scenario models for a single-family office." />
+    <link rel="canonical" href="https://kartavya.tech/ProjectGoldenBird/portfolio/" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="FamilyBizness" />
-    <meta property="og:url" content="https://kartavya.tech/FamilyBizness/portfolio/" />
-    <meta property="og:title" content="FamilyBizness — Family office workspace" />
-    <meta property="og:description" content="Stewardship, charter, goals, financials and scenario models for a single-family office, in an open-source browser demo." />
-    <meta property="og:image" content="https://kartavya.tech/FamilyBizness/assets/seo/open-graph.png" />
+    <meta property="og:site_name" content="ProjectGoldenBird" />
+    <meta property="og:url" content="https://kartavya.tech/ProjectGoldenBird/portfolio/" />
+    <meta property="og:title" content="ProjectGoldenBird — The Counting House" />
+    <meta property="og:description" content="Stewardship, executable constitution, goals, financials and scenario models for the Golden Bird single-family office." />
+    <meta property="og:image" content="https://kartavya.tech/ProjectGoldenBird/assets/seo/open-graph.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://kartavya.tech/FamilyBizness/assets/seo/open-graph.png" />
+    <meta name="twitter:image" content="https://kartavya.tech/ProjectGoldenBird/assets/seo/open-graph.png" />
     <!-- Splash styles live in an external file on purpose: an inline <style>
          here makes Tauri nonce the CSP style-src at runtime, which disables
          'unsafe-inline' and breaks runtime-injected styles (NumberFlow, sonner,
          addon CSS) in packaged builds. See public/splash.css. -->
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <!-- Same loaders as packages/tokens/fonts.css — HTML links avoid Vite/PostCSS
+         "@import must precede all other statements" when fonts sit mid-bundle. -->
+    <link rel="stylesheet" href="https://use.typekit.net/men5csl.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/linden-hill@5.3.0/index.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap" />
     <link rel="stylesheet" href="/splash.css" />
   </head>
 
   <body class="overflow-x-hidden font-mono">
     <script>
-      try { document.title = (localStorage.getItem("familybizness:family-name")?.trim().slice(0, 60) || "Smith") + " Family Office"; } catch {}
+      try { document.title = "Golden Bird Family Office"; } catch {}
       // Apply cached theme before first paint to prevent flash on login screen
       (function () {
         try {

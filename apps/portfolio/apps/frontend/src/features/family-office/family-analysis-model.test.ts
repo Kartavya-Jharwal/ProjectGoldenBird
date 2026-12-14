@@ -22,7 +22,7 @@ it("uses accessible treasury/listed capital and excludes private/business wealth
  expect(weights.reduce((n,w)=>n+w,0)).toBeCloseTo(1,10);
  investment.securities.forEach((security,i)=>{if(!security.liquid)expect(weights[i]).toBe(0);});
  expect(result.capital).toBe(fairValueWealth(book).liquidAssets);
- expect(weights[investment.securities.findIndex(s=>s.kind==="cash")]*result.capital).toBeCloseTo(4800000,6);
+  expect(weights[investment.securities.findIndex(s=>s.kind==="cash")]*result.capital).toBeCloseTo(5432000,6);
  expect(result.target).toBe(investment.spend/.04+investment.reserve);
  expect(result.drawRate).toBeCloseTo(investment.spend/result.capital,10);
  expect(result.capital).toBeLessThan(fairValueWealth(book).grossAum);

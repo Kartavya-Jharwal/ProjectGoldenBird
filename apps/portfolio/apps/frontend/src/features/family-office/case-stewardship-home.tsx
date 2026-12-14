@@ -39,7 +39,7 @@ export function CaseStewardshipHome({profile}:{profile:string}) {
       <div className="max-w-sm"><label htmlFor="case-responsibility-owner" className="text-sm">View responsibilities for</label><select id="case-responsibility-owner" className="mt-1 w-full rounded-md border bg-background p-2" value={owner} onChange={e=>setOwner(e.target.value)}><option value="All">Everyone</option>{owners.map(name=><option key={name}>{name}</option>)}</select></div>
       {!open.length&&<p className="text-sm text-muted-foreground">{saved.operations.status==="saved"?"No open responsibilities for this view.":"Create responsibilities in the office calendar to populate this queue."}</p>}
       {open.slice(0,8).map(row=><Link to={row.sourceRoute||"/office"} key={row.id} className="block rounded-md border p-3 hover:bg-muted"><h3 className="font-medium">{row.title}</h3><p className="mt-1 text-sm text-muted-foreground">{row.due<today?"Overdue · ":""}{row.due} · {row.owner} · {row.entity}</p><p className="mt-1 break-words text-xs text-muted-foreground">{row.source}</p></Link>)}
-      <div className="flex flex-wrap gap-4"><Link className="text-sm underline" to="/office">Open calendar and full action queue</Link><Link className="text-sm underline" to="/office/review">Stewardship findings and source review</Link></div>
+      <div className="flex flex-wrap gap-4"><Link className="text-sm underline" to="/office">Birdhouse · calendar and action queue</Link><Link className="text-sm underline" to="/office/finance">Counting House · capital</Link><Link className="text-sm underline" to="/office/constitution">Garden · charter</Link><Link className="text-sm underline" to="/office/review">Garden · review &amp; sign-off</Link></div>
     </CardContent></Card>
   </section>;
 }

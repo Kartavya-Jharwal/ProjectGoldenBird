@@ -28,6 +28,39 @@ export function relationshipRegionForRole(role: string): RelationshipRegionId {
   return "work";
 }
 
+/** Birdhouse tabs each role can open. Budget stays with operators and the board. */
+export const birdhouseSections = [
+  "People",
+  "Companies",
+  "Map",
+  "Pipeline",
+  "Inbox",
+  "Work",
+  "Contracts",
+  "Files",
+  "Members",
+  "Budget",
+] as const;
+export type BirdhouseSection = (typeof birdhouseSections)[number];
+
+export function birdhouseSectionsForRole(role: string): BirdhouseSection[] {
+  if (role === "Family Patriarch")
+    return ["People", "Companies", "Map", "Inbox", "Members", "Work"];
+  if (role === "Family Board")
+    return ["People", "Companies", "Map", "Pipeline", "Inbox", "Members", "Budget"];
+  if (role === "Legal Counsel")
+    return ["People", "Companies", "Map", "Inbox", "Contracts", "Files", "Members"];
+  if (role === "Associate")
+    return ["People", "Companies", "Map", "Pipeline", "Inbox", "Work", "Contracts", "Files", "Members"];
+  return [...birdhouseSections];
+}
+
+export function defaultBirdhouseSection(role: string): BirdhouseSection {
+  if (role === "Legal Counsel") return "Inbox";
+  if (role === "Family Board") return "Members";
+  return "People";
+}
+
 export interface CrmParty {
   id: string;
   name: string;

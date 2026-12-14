@@ -109,8 +109,20 @@
 
 /* The entry fills the viewport. Five roles share one row on a wide screen. */
 .profile-entry { display: flex; flex-direction: column; gap: var(--space-6); box-sizing: border-box; width: 100%; max-width: none; min-height: 100dvh; padding: var(--space-6); }
+.profile-entry a:focus-visible,
+.profile-entry summary:focus-visible,
+.profile-entry input:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: var(--space-1);
+}
+/* DitherButton clears outline; keep a high-contrast keyboard ring. */
+.profile-entry button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--foreground);
+}
 .profile-role-carousel { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); width: 100%; }
 .profile-role-carousel > article { min-height: calc(var(--touch-target) * 4); }
+.profile-role-carousel button { min-height: var(--touch-target); }
 @media (max-width: 64rem) { .profile-role-carousel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .profile-role-carousel { grid-template-columns: 1fr; } }
 .profile-entry-header { display: flex; align-items: flex-start; gap: var(--space-4); }

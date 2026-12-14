@@ -129,13 +129,23 @@
         {
           "path": "erpnext/workspace_sidebar/projects.json",
           "sha256": "2f615f682cf5a8482a111316d6972915eb469fae3013b6717123210cf9ca5ef6"
+        },
+        {
+          "path": "erpnext/projects/doctype/project/project.py",
+          "sha256": "3e31c6c9d7079bfe7ca49dc3ffb54b85beff5618b78b0e76e56c96036732caf0"
+        },
+        {
+          "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+          "sha256": "4d7ec2c4805670f9dc601b75e94a5ef4b5a655df16eff570c3e9983f69450753"
         }
       ],
       "hostFiles": [
         "src/features/family-office/erpnext-frontend.ts",
         "src/features/family-office/erpnext-task-workspace.tsx",
         "src/features/family-office/erpnext-ownership-register.tsx",
-        "src/features/family-office/donor-workspaces.css"
+        "src/features/family-office/donor-workspaces.css",
+        "src/features/family-office/birdhouse-records.ts",
+        "src/features/family-office/birdhouse-purchasing.ts"
       ]
     },
     {
@@ -430,12 +440,36 @@
         "src/components/dither-chart-mask.tsx"
       ],
       "notice": "dither-kit/NOTICE.txt"
+    },
+    {
+      "id": "twenty",
+      "name": "Twenty CRM",
+      "upstream": "https://github.com/twentyhq/twenty",
+      "revision": "00e21fb892d3ef7196114067bff77fcf4d26df43",
+      "license": "AGPL-3.0",
+      "kind": "Adapted record ordering",
+      "visible": "Filtered record range selection and opportunity board ordering",
+      "sourceFiles": [
+        {
+          "path": "packages/twenty-front/src/modules/object-record/utils/computeNewPositionOfDraggedRecord.ts",
+          "sha256": "5da3b22cf25de6efca9ad331450c69e9509669b572630e68e3040d41006a38de"
+        },
+        {
+          "path": "packages/twenty-front/src/modules/object-record/record-selection/utils/getRecordIdsBetween.ts",
+          "sha256": "b20cc3283ba6cbf8a0eca2feab54a7e204c3669c71cfc613ad16282d245e29ef"
+        }
+      ],
+      "hostFiles": [
+        "src/features/family-office/twenty-position.ts",
+        "src/features/family-office/relationship-crm-page.tsx"
+      ]
     }
   ],
   "distributedLicenseFingerprints": {
     "portfolio/LICENSE": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e",
     "ghostfolio/LICENSE": "93d1cebd66c75ccba84725a118a4a2d9f27e5b26c5a5fb1f469285db4de46231",
     "calendar/LICENSE": "79129e9260f65a7b1ade5f855c5a07fd1e660c433f010f1c9cd62ee971663ad3",
-    "financial-reporting/LICENSE": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+    "financial-reporting/LICENSE": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
+    "twenty/LICENSE": "caece25ff05e7058a8fd98c34313757ed48d5e9304e0aeb7875d4b11de77bc01"
   }
 }

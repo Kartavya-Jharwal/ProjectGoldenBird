@@ -6,7 +6,7 @@
     "packages/tokens"
   ],
   "scripts": {
-    "dev": "bun run ci/dev-web.ts",
+    "dev": "ci/dev-web.ts",
     "build": "bun run ci/build-web.ts",
     "preview": "bun run ci/preview-web.ts",
     "donor:smoke": "bun run --cwd apps/portfolio donor:smoke",

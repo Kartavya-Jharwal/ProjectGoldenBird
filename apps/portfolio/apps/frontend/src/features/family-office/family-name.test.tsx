@@ -4,13 +4,13 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { FamilyNameField, setFamilyName } from "./family-name";
 
 const key = "familybizness:family-name";
-beforeEach(() => { localStorage.clear(); setFamilyName("Smith"); });
+beforeEach(() => { localStorage.clear(); setFamilyName("Golden Bird"); });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); });
 
 it("preserves spaces while typing a multiword surname and persists the complete name", async () => {
   const user = userEvent.setup();
   render(<FamilyNameField />);
-  const field = screen.getByLabelText("Family surname");
+  const field = screen.getByLabelText("Office name");
   await user.clear(field);
   await user.type(field, "Van der Meer");
   expect(field).toHaveValue("Van der Meer");
@@ -23,7 +23,7 @@ it("keeps editing usable and reports session-only state when storage rejects wri
   const user = userEvent.setup();
   vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new DOMException("Storage denied", "SecurityError"); });
   render(<FamilyNameField />);
-  const field = screen.getByLabelText("Family surname");
+  const field = screen.getByLabelText("Office name");
   await user.clear(field);
   await user.type(field, "Private Family");
   expect(field).toHaveValue("Private Family");
@@ -35,9 +35,9 @@ it("keeps editing usable and reports session-only state when storage rejects wri
 it("synchronizes the field and document title on cross-tab changes and storage clearing", () => {
   render(<FamilyNameField />);
   act(() => window.dispatchEvent(new StorageEvent("storage", { key, newValue: "Cross Tab" })));
-  expect(screen.getByLabelText("Family surname")).toHaveValue("Cross Tab");
+  expect(screen.getByLabelText("Office name")).toHaveValue("Cross Tab");
   expect(document.title).toBe("Cross Tab Family Office");
   act(() => window.dispatchEvent(new StorageEvent("storage", { key: null, newValue: null })));
-  expect(screen.getByLabelText("Family surname")).toHaveValue("Smith");
-  expect(document.title).toBe("Smith Family Office");
+  expect(screen.getByLabelText("Office name")).toHaveValue("Golden Bird");
+  expect(document.title).toBe("Golden Bird Family Office");
 });

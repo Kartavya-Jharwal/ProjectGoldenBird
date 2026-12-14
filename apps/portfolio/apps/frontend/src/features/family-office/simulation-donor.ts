@@ -11,7 +11,7 @@ export const modelNames = { gbm: "Geometric Brownian motion", ou: "Ornstein-Uhle
 export type Model = keyof typeof modelNames;
 export interface Parameters { model: Model; seed: string; paths: number; steps: number; years: number; initial: number; drift: number; volatility: number; reversion: number; longRun: number }
 export interface Run { parameters: Parameters; time: number[]; examples: number[][]; p10: number[]; median: number[]; p90: number[]; terminal: number[]; summary: { mean: number; p10: number; median: number; p90: number }; histogram: { centers: number[]; counts: number[] }; paths: number[][] }
-export const defaults: Parameters = { model: "gbm", seed: "familybizness-demo-01", paths: 500, steps: 120, years: 5, initial: 100, drift: 0.05, volatility: 0.2, reversion: 1.5, longRun: 100 };
+export const defaults: Parameters = { model: "gbm", seed: "familybizness-demo-01", paths: 600, steps: 144, years: 8, initial: 100, drift: 0.065, volatility: 0.28, reversion: 1.8, longRun: 105 };
 
 export function validate(p: Parameters): void {
   if (!(p.model in modelNames)) throw new Error("Choose a supported model.");

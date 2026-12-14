@@ -1,14 +1,34 @@
 /* Composition only: canonical dimensions + active Wealthfolio component roles. */
 .fo-workspace { font-variant-numeric: tabular-nums lining-nums; }
+/* The Garden charter and long write-ups stay on Linden Hill. */
+.fo-workspace[data-office="garden"],
+.fo-workspace[data-office="garden"] :where(p, li, h1, h2, h3, h4, summary, label, button, input, textarea, select, a, td, th) {
+  font-family: var(--font-garden, var(--design-font-garden));
+}
 .fo-workspace-heading { padding-block-end: var(--space-2); border-bottom: 1px solid var(--border); }
+.fo-workspace-title-block { display: grid; gap: var(--space-1); }
+.fo-lens-eyebrow { color: var(--muted-foreground); font-size: var(--font-size-small); letter-spacing: var(--letter-brand); text-transform: uppercase; }
 .fo-workspace-heading h1 { font-size: var(--design-workspace-title-size); letter-spacing: var(--design-workspace-title-tracking); line-height: var(--line-height-tight); font-weight: 600; }
+.fo-workspace[data-office="counting-house"] .fo-workspace-heading { border-bottom-color: color-mix(in srgb, var(--chart-1) 35%, var(--border)); }
+.fo-counting-intro { display: grid; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--border); border-left: var(--space-1) solid var(--chart-1); border-radius: var(--design-radius-card); background: color-mix(in srgb, var(--chart-1) 8%, var(--card)); }
+.fo-counting-intro h2 { font-size: var(--font-size-h2); font-weight: 600; line-height: var(--line-height-tight); }
+.fo-counting-intro p { max-width: 46rem; color: color-mix(in srgb, var(--foreground) 72%, var(--muted-foreground)); font-size: var(--font-size-small); line-height: var(--line-height-body); }
+.fo-currency-desk { display: grid; gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--design-radius-card); background: var(--card); }
+@media (min-width: 64rem) { .fo-currency-desk { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.fo-currency-desk h2 { font-size: var(--font-size-body); font-weight: 600; }
+.fo-currency-desk-copy p { margin-top: var(--space-2); color: var(--muted-foreground); font-size: var(--font-size-small); line-height: var(--line-height-body); }
+.fo-currency-desk-label { color: var(--muted-foreground); font-size: var(--font-size-small); margin-bottom: var(--space-2); }
+.fo-currency-desk ul { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.fo-currency-desk li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); font-size: var(--font-size-small); }
+.fo-currency-desk li strong { font-variant-numeric: tabular-nums; }
+.fo-currency-desk li small { color: var(--muted-foreground); }
 .fo-panel-header { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .fo-panel-action { color: var(--muted-foreground); font-size: var(--font-size-small); text-underline-offset: var(--space-1); }
 .fo-panel-action:hover { color: var(--foreground); text-decoration: underline; }
 .fo-metric { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3); }
-.fo-metric-label { color: var(--muted-foreground); font-size: var(--font-size-small); line-height: var(--line-height-body); }
+.fo-metric-label { color: color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground)); font-size: var(--font-size-small); line-height: var(--line-height-body); }
 .fo-metric-value { font-size: var(--design-metric-size); font-weight: 600; letter-spacing: var(--design-metric-tracking); line-height: var(--line-height-tight); overflow-wrap: anywhere; }
-.fo-metric-detail { font-size: var(--design-chart-label-size); color: var(--muted-foreground); }
+.fo-metric-detail { font-size: var(--design-chart-label-size); color: color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground)); }
 /* Embedded metrics are a quiet ledger, rather than another layer of raised cards. */
 .fo-panel .fo-metric { background: transparent; border-color: var(--border); box-shadow: none; }
 .fo-disclosure { padding: var(--space-3); }
@@ -16,7 +36,54 @@
 .fo-disclosure[open] > summary { color: var(--foreground); }
 .fo-workspace a:focus-visible, .fo-workspace summary:focus-visible { outline: 2px solid var(--ring); outline-offset: var(--space-1); border-radius: var(--control-radius); }
 .fo-workspace .recharts-cartesian-axis-line, .fo-workspace .recharts-cartesian-axis-tick-line { stroke: var(--border); }
-.fo-workspace .recharts-legend-wrapper { font-size: var(--design-chart-label-size); }
+.fo-workspace .recharts-legend-wrapper { font-size: var(--design-chart-label-size); color: var(--foreground); }
+.fo-workspace .recharts-text, .fo-workspace .recharts-cartesian-axis-tick-value { fill: color-mix(in srgb, var(--foreground) 88%, var(--muted-foreground)); }
+.fo-workspace .recharts-default-legend .recharts-legend-item-text { color: var(--foreground) !important; }
+/* Dither chart ticks must clear the contrast release gate (muted-only ticks fail on light themes). */
+.fo-workspace .office-chart-tick,
+.office-dither-chart .office-chart-tick {
+  color: color-mix(in srgb, var(--foreground) 92%, var(--muted-foreground));
+  fill: color-mix(in srgb, var(--foreground) 92%, var(--muted-foreground));
+}
+.fo-workspace .office-dither-chart { min-width: 0; }
+.office-dither-chart .office-chart-legend-item {
+  color: var(--foreground);
+  gap: var(--space-2);
+  line-height: var(--line-height-tight);
+}
+.office-dither-chart .office-chart-tooltip {
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border-color: var(--border);
+  box-shadow: var(--popup-shadow);
+  line-height: var(--line-height-tight);
+}
+.office-dither-chart .office-chart-tooltip-heading,
+.office-dither-chart .office-chart-tooltip-label {
+  color: color-mix(in srgb, var(--popover-foreground) 92%, var(--muted-foreground));
+}
+.fo-workspace .text-muted-foreground,
+.fo-panel .text-muted-foreground {
+  color: color-mix(in srgb, var(--foreground) 72%, var(--muted-foreground));
+}
+.fo-currency-desk-copy p,
+.fo-currency-desk-label,
+.fo-currency-desk li small {
+  color: color-mix(in srgb, var(--foreground) 72%, var(--muted-foreground));
+}
+.fo-constitution-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; }
+.fo-constitution-links a { color: var(--foreground); text-underline-offset: var(--space-1); }
+.fo-garden-frame { display: block; width: 100%; min-height: min(70dvh, 42rem); height: calc(100dvh - 12rem); border: 1px solid var(--border); border-radius: var(--card-radius); background: var(--card); }
+.fo-role-denied { display: grid; gap: var(--space-3); max-width: 36rem; padding: var(--space-6); }
+.fo-role-denied h1 { font-size: var(--font-size-h2); font-weight: 600; line-height: var(--line-height-tight); color: var(--foreground); }
+.fo-role-denied p { color: color-mix(in srgb, var(--foreground) 72%, var(--muted-foreground)); font-size: var(--font-size-small); line-height: var(--line-height-body); }
+.fo-role-denied a { color: var(--foreground); font-weight: 500; text-decoration: underline; text-underline-offset: var(--space-1); }
+.fo-role-denied a:focus-visible,
+.fo-role-denied button:focus-visible {
+  outline: 2px solid var(--ring, var(--foreground));
+  outline-offset: var(--space-1);
+  border-radius: var(--control-radius);
+}
 .fo-policy-card { padding: var(--space-3); }
 .fo-policy-card h3 { font-size: var(--design-metric-size); letter-spacing: var(--design-metric-tracking); }
 .fo-route-tile { padding: var(--space-5); transition: border-color 150ms ease; }

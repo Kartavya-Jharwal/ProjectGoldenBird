@@ -1,3 +1,4 @@
+import { confirmAction } from "@/components/confirm-action";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button, Card, CardContent, CardHeader, CardTitle } from "@fb/ui";
@@ -59,17 +60,17 @@ export default function ConstitutionPage() {
       <p className="text-muted-foreground">Local demo valuations as of {ipsFacts.asOf}. Supported: public equity, fixed-income and cash exposure percentages, plus private illiquid exposure. Denominator: total remaining fixture position value across all local accounts. Enforced operations: account creation/deletion and fixture reset. Currency, balance, archival, active-state and tracking-mode edits require review. Activity/trade/holding changes are unsupported and rejected while an IPS is active; historical trades do not recompute these fixtures.</p>
       <label className="flex items-start gap-2"><input type="checkbox" checked={reviewed} onChange={(event) => setReviewed(event.target.checked)} /><span>I reviewed this saved revision, its extracted clauses, all-account scope and fixture denominator for local IPS enforcement.</span></label>
       <div className="flex flex-wrap gap-2"><Button disabled={!reviewed || dirty || record.revision === 0} onClick={() => { try { if (selectedProfileId()) profileScope(); setActiveIps(activateIps(localStorage, profile, record, ipsFacts.currency, reviewed)); setIpsError(""); setError(""); setMessage("Saved revision activated as the local IPS. Draft edits do not replace it."); } catch (e) { setError(e instanceof Error ? e.message : "IPS activation failed."); } }}>Activate saved revision as IPS</Button>
-      {activeIps && <Button variant="outline" onClick={() => { if (!window.confirm("Deactivate local IPS enforcement? This does not change the saved document.")) return; try { if (selectedProfileId()) profileScope(); localStorage.removeItem(ipsKey(profile)); setActiveIps(null); setMessage("Local IPS deactivated explicitly."); } catch { setError("IPS deactivation failed."); } }}>Deactivate IPS</Button>}</div>
+      {activeIps && <Button variant="outline" onClick={async () => { if (!await confirmAction("Deactivate local IPS enforcement? This does not change the saved document.", "Deactivate IPS")) return; try { if (selectedProfileId()) profileScope(); localStorage.removeItem(ipsKey(profile)); setActiveIps(null); setMessage("Local IPS deactivated explicitly."); } catch { setError("IPS deactivation failed."); } }}>Deactivate IPS</Button>}</div>
       {ipsFindings.map((finding) => <p key={finding.gateId} className="rounded-md border p-3">Revision {finding.revision}, line {finding.sourceLine}: {finding.clause}<br /><strong>{finding.status === "not_configured" ? "Needs review — unavailable" : finding.status}</strong> · {finding.message}</p>)}
     </CardContent></Card>
     <div className="flex flex-wrap gap-2">
-      <Button variant="outline" onClick={() => {
-        if (record.content !== INITIAL_DOCUMENT && !window.confirm("Replace the on-screen draft with the fictional working example? Saved and active revisions stay unchanged until you explicitly save or activate.")) return;
+      <Button variant="outline" onClick={async () => {
+        if (record.content !== INITIAL_DOCUMENT && !await confirmAction("Replace the on-screen draft with the fictional working example? Saved and active revisions stay unchanged until you explicitly save or activate.", "Load example")) return;
         setRecord({ ...record, content: WORKING_POLICY_EXAMPLE });
         setError(""); setMessage("Working example loaded as an unsaved draft: four supported limits and two fenced optional review examples. Nothing was activated.");
       }}>Load working example</Button>
       <Button onClick={save} disabled={!dirty}>Save locally</Button>
-      <Button variant="outline" onClick={() => { if (!dirty || window.confirm("Discard unsaved changes and load the saved revision?")) reload(); }}>Reload saved</Button>
+      <Button variant="outline" onClick={async () => { if (!dirty || await confirmAction("Discard unsaved changes and load the saved revision?", "Discard changes")) reload(); }}>Reload saved</Button>
       <Button variant="outline" onClick={() => downloadText("constitution-draft.md", record.content, "text/markdown")}>Export Markdown</Button>
       <Button variant="outline" onClick={() => downloadText("constitution-draft.json", JSON.stringify(compileSnapshot(record), null, 2), "application/json")}>Export JSON</Button>
     </div>
@@ -85,7 +86,7 @@ export default function ConstitutionPage() {
             if (!/\.(md|markdown|txt)$/i.test(file.name)) throw new Error("Only verified Markdown or plain text is supported; PDF/Word extraction is not connected.");
             if (file.size > MAX_DOCUMENT_LENGTH * 4) throw new Error("The text file is too large.");
             const text = await file.text();
-            if (importMode === "replace" && !window.confirm("Replace the current draft with the selected text?")) return;
+            if (importMode === "replace" && !await confirmAction("Replace the current draft with the selected text?", "Replace draft")) return;
             const current = currentRecord.current;
             setRecord({ ...current, content: importText(current.content, text, importMode) }); setError(""); setMessage("Text imported into the draft; review before saving.");
           } catch (e) { setError(e instanceof Error ? e.message : "Import failed."); }

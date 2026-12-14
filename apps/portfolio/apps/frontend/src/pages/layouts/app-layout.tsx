@@ -105,6 +105,7 @@ const AppLayoutContent = () => {
           ...(titleBarNudge ? { ["--titlebar-nudge" as string]: titleBarNudge } : {}),
         }}
       >
+        <a className="office-skip-link" href="#main">Skip to content</a>
         <svg aria-hidden="true" width="0" height="0" className="pointer-events-none absolute"><defs><DitherChartMask id="host-chart-dither" variant="dotted" objectSpace /></defs></svg>
         {/* Mobile sync loading indicator */}
         {shouldUseMobileNavigation && <MobileLoadingIndicator />}
@@ -120,7 +121,7 @@ const AppLayoutContent = () => {
               shouldUseMobileNavigation ? "overscroll-contain" : undefined,
             )}
           >
-            <main className="relative flex min-h-0 w-full max-w-full flex-1 flex-col overflow-x-hidden">
+            <main id="main" tabIndex={-1} className="relative flex min-h-0 w-full max-w-full flex-1 flex-col overflow-x-hidden">
               {hasWindowDragRegion && (
                 <div
                   data-tauri-drag-region="true"

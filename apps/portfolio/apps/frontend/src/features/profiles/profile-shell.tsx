@@ -12,6 +12,7 @@ import { isOfficePersona } from "./profile-workspace";
 import { ProfileAvatar } from "./profile-avatar";
 import { hasSeenOfficeEntry, localRoleProfiles, readLocalProfileState, selectedLocalPersona, sourceExampleProfileId } from "./local-engine";
 import { onboardingKey, relationshipKey, relationshipRegions, roleRelationshipBrief, seedRelationshipBook } from "@/features/family-office/relationship-crm-model";
+import { currentRole, houseEntryPath, resolveEntryPath, type OfficePerspective } from "@/pages/layouts/navigation/app-navigation";
 
 const selected = selectedLocalPersona();
 try { const session = readLocalProfileState().session; if (session) installProfileSession(session); } catch { /* Recovery stays inside profile entry. */ }
@@ -19,28 +20,42 @@ try { const session = readLocalProfileState().session; if (session) installProfi
 function ColdVisit({ profileId, roleName, onDone }: { profileId: string; roleName: string; onDone: () => void }) {
   const [step, setStep] = useState(0);
   const steps = [
-    { kicker: "Start from the whole picture", body: roleRelationshipBrief[roleName] ?? "This role enters the same office.", detail: `${familyTitle()} opens on a bird's-eye view. Family capital, the largest exposure, and one spending change sit on that page. The path model and the formula lab are one click under it.` },
-    { kicker: "Then three rooms", body: "People, work, and records.", detail: "The relationship book keeps ten subjects inside these rooms. Open one room at a time." },
-    { kicker: "One review is already open", body: "KYC and the conflict review are waiting for sign-off.", detail: "They lead the relationship book and appear again on Review & sign-off. This visit ends on the bird's-eye view." },
+    { kicker: "Start from the financial picture", body: roleRelationshipBrief[roleName] ?? "This role enters the same office.", detail: `${familyTitle()} opens on the bird's-eye financial overview. Family capital, the largest exposure, and one spending change sit on that page. The three houses sit under it in the left navigation.` },
+    { kicker: "The offices stay on the left", body: "The Garden, the Counting House, and Birdhouse.", detail: "The left navigation keeps each house in its own section with its pages expanded. The Garden holds charter, curriculum and review. The Counting House holds capital and scenarios. Birdhouse holds people, calendar and work. Your role opens only the pages it may use." },
+    { kicker: "One review is already open", body: "KYC and the conflict review are waiting for sign-off.", detail: "They lead the relationship book and appear again on Review & sign-off. This visit ends on the financial overview." },
   ];
   const current = steps[step];
-  return <main data-profile={profileId} className="profile-entry profile-visit text-foreground">
+  return <main id="main" tabIndex={-1} data-profile={profileId} className="profile-entry profile-visit text-foreground">
+    <a className="office-skip-link" href="#main">Skip to content</a>
     <header className="profile-entry-header"><div className="profile-entry-copy"><p>First visit · {roleName} · Step {step + 1} of {steps.length}</p><h1 className="text-3xl font-semibold">{current.kicker}</h1></div></header>
-    <div className="profile-visit-progress" aria-label={`Step ${step + 1} of ${steps.length}`}>{steps.map((_, index) => <span key={index} data-state={index < step ? "done" : index === step ? "current" : "ahead"} />)}</div>
+    <div className="profile-visit-progress" role="status" aria-label={`Step ${step + 1} of ${steps.length}`}>{steps.map((_, index) => <span key={index} data-state={index < step ? "done" : index === step ? "current" : "ahead"} aria-hidden="true" />)}</div>
     <div className="profile-visit-stage">
       <section className="profile-visit-board"><h2 className="text-xl font-semibold">{current.body}</h2><p>{current.detail}</p></section>
-      {step === 0 && <section className="profile-visit-board" aria-label="Bird's-eye preview"><p>What the landing shows</p><p><strong>Family capital</strong> across the business and the investments.</p><p><strong>The largest exposure</strong> is the operating business.</p><p><strong>Try a change</strong> before opening the 500-path model.</p></section>}
-      {step === 1 && <ul className="profile-visit-rooms" aria-label="Relationship rooms">{relationshipRegions.map(room => <li key={room.id} className="profile-visit-room"><strong>{room.title}</strong><span>{room.detail}</span></li>)}</ul>}
+      {step === 0 && <section className="profile-visit-board" aria-label="Financial overview preview"><p>What the landing shows</p><p><strong>Family capital</strong> across the business and the investments.</p><p><strong>The largest exposure</strong> is the operating business.</p><p><strong>Try a change</strong> before opening the 500-path model.</p></section>}
+      {step === 1 && <ul className="profile-visit-rooms" aria-label="Office sections"><li className="profile-visit-room"><strong>The Garden</strong><span>Knowledge tree, curriculum, charter, IPS, review, Nest.</span></li><li className="profile-visit-room"><strong>The Counting House</strong><span>Capital, statements, portfolio and scenarios.</span></li><li className="profile-visit-room"><strong>Birdhouse</strong><span>Relationships, calendar, tasks.</span></li></ul>}
       {step === 2 && <section className="profile-visit-board" aria-label="Open review"><p>Open for sign-off</p><h2 className="text-xl font-semibold">KYC and conflict review</h2><p>Northbridge and Croft & Hale are recorded. The review is open. It is not a completed filing.</p></section>}
     </div>
-    <div className="profile-visit-actions">{step > 0 && <Button variant="outline" onClick={() => setStep(step - 1)}>Back</Button>}{step < steps.length - 1 ? <Button onClick={() => setStep(step + 1)}>Continue</Button> : <Button onClick={onDone}>Open the bird's-eye view</Button>}</div>
+    <div className="profile-visit-actions">{step > 0 && <Button variant="outline" onClick={() => setStep(step - 1)}>Back</Button>}{step < steps.length - 1 ? <Button onClick={() => setStep(step + 1)}>Continue</Button> : <Button onClick={onDone}>Open the financial overview</Button>}</div>
   </main>;
 }
 
 /** Profile entry and management use the host's local command engine. */
 function officeEntryPath() {
-  if (window.location.hash.startsWith("#/office/relationships")) return "/office/relationships";
-  return window.location.hash === "#/office/garden" ? "/office/garden" : "/office/home";
+  const role = currentRole();
+  const hash = window.location.hash;
+  if (hash.startsWith("#/office/relationships")) return resolveEntryPath("/office/relationships", role);
+  if (hash.startsWith("#/office/garden") || hash.startsWith("#/office/constitution")) return resolveEntryPath("/office/garden", role);
+  if (hash.startsWith("#/office/finance") || hash.startsWith("#/office/statements")) return resolveEntryPath("/office/finance", role);
+  if (hash.startsWith("#/office/simulation")) return resolveEntryPath("/office/simulation", role);
+  if (hash.startsWith("#/office/stochastic")) return resolveEntryPath("/office/stochastic", role);
+  const perspective = new URLSearchParams(window.location.search).get("perspective")
+    ?? (() => { try { return sessionStorage.getItem("goldenbird:perspective"); } catch { return null; } })();
+  // House doors respect ACL — Legal Counsel Counting House soft-lands on portfolio; Associate Garden on the Nest.
+  if (perspective === "counting-house" || perspective === "garden" || perspective === "birdhouse") {
+    return houseEntryPath(perspective as OfficePerspective, role);
+  }
+  // Hero Account entry and first visits land on the bird's-eye financial overview.
+  return "/office/home";
 }
 
 export function ProfileShell({ children }: { children: ReactNode }) {
@@ -93,9 +108,10 @@ export function ProfileShell({ children }: { children: ReactNode }) {
     <DitherButton aria-label={`Open ${row.name}`} color="green" variant="dotted" bloom="off" className={buttonVariants({ variant: "outline", className: "mt-auto" })} disabled={saving || row.lockEnabled} onClick={() => void selectProfile(row.id)}>Open profile</DitherButton>
     {row.lockEnabled && <p className="text-xs text-muted-foreground">Open this protected profile in its original host.</p>}
   </article>;
-  if (choosing) return <main className="profile-entry relative isolate text-foreground">
+  if (choosing) return <main id="main" tabIndex={-1} className="profile-entry relative isolate text-foreground">
+    <a className="office-skip-link" href="#main">Skip to content</a>
     <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-64 overflow-hidden" aria-hidden="true"><DitherGradient from="green" direction="down" opacity={0.1} className="size-full" /></div>
-    <header className="profile-entry-header"><div className="profile-entry-mark"><ReiconGlyph icon={Users} className="profile-entry-glyph"/></div><div className="profile-entry-copy"><p className="text-sm text-muted-foreground">{familyTitle()}</p><h1 className="text-3xl font-semibold">Account</h1><p className="text-sm text-muted-foreground">Enter the office as a role. The Garden, the Counting House and Birdhouse share one record set.</p></div></header>
+    <header className="profile-entry-header"><div className="profile-entry-mark"><ReiconGlyph icon={Users} className="profile-entry-glyph"/></div><div className="profile-entry-copy"><p className="text-sm text-muted-foreground">{familyTitle()}</p><h1 className="text-3xl font-semibold">Account</h1><p className="text-sm text-muted-foreground">Enter as a role. The Garden, the Counting House and Birdhouse share one record set — pick a standing, then open a house door.</p></div></header>
     {error && <p role="alert" className="rounded-md border p-3 text-sm text-destructive">{error}</p>}
     <div className="profile-role-carousel" role="list" aria-label="Office roles">{profiles.filter(row => isOfficePersona(row.id)).map(tile)}</div>
     <details className="rounded-lg border p-4" open={editing !== null || undefined}>

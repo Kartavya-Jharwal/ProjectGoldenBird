@@ -272,7 +272,9 @@ export function usePolarController({
       tooltipLeft,
       heading: (i) => radar?.axes[i]?.label ?? null,
       itemsAt: (i) =>
-        configKeys.map((name) => {
+        configKeys
+          .filter((name) => !config[name]?.hideTooltip)
+          .map((name) => {
           const raw = data[i]?.[name]
           return {
             name,

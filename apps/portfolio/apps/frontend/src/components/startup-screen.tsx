@@ -20,10 +20,10 @@ export function StartupScreen({ profile, message, error, children }: StartupScre
   const label =
     message ??
     (error
-      ? t("profiles.startupFailed", { defaultValue: "Couldn’t open FamilyBizness" })
+      ? t("profiles.startupFailed", { defaultValue: "Couldn’t open Golden Bird Family Office" })
       : identity
         ? t("profiles.openingProfile", { name: identity.name, defaultValue: "Opening {{name}}…" })
-        : t("profiles.opening", { defaultValue: "Opening FamilyBizness…" }));
+        : t("profiles.opening", { defaultValue: "Opening Golden Bird Family Office…" }));
   return (
     <main
       className={
@@ -48,7 +48,7 @@ export function StartupScreen({ profile, message, error, children }: StartupScre
       ) : (
         <img
           src={`${import.meta.env.BASE_URL}brand-mark.svg`}
-          alt="FamilyBizness"
+          alt="Golden Bird Family Office"
           className={`size-20 object-contain ${error ? "" : "splash-logo-pulse"}`}
         />
       )}

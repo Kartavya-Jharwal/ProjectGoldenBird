@@ -7,7 +7,7 @@ import { FamilyOfficeShell } from "./family-office-shell";
 import { loadSources, parseSourcePack, SourcePackSchema, SourceSchema, sourceKey, sourceMarkdown, type SourceRecord } from "./source-model";
 
 const blank = (): SourceRecord => ({ id: "", assignment: "", section: "", excerpt: "", interpretation: "", target: "governance", parameter: "", basis: "source-principle", status: "draft", reviewer: "" });
-const destinations = { governance: "/office/governance", constitution: "/office/business?tab=constitution", estate: "/office/estate", finance: "/office/finance", simulation: "/office/simulation", operations: "/office" };
+const destinations = { governance: "/office/business", constitution: "/office/business?tab=constitution", estate: "/office/business?tab=estate", finance: "/office/finance", simulation: "/office/simulation", operations: "/office" };
 const inputClass = "w-full min-w-0 rounded-md border bg-background p-2 text-foreground";
 
 export function SourcesWorkspace() {
@@ -31,7 +31,7 @@ export function SourcesWorkspace() {
       <p>1. Record source excerpts here. Record synthetic parameters as modelling assumptions.</p>
       <p>2. Populate people, ownership and responsibilities in Governance; financial snapshots and valuation assumptions in Financials.</p>
       <p>3. Review estate event assumptions, investment constraints and capital-use settings in their owning modules. Import/export controls use each module's validated schema.</p>
-      <p>4. Bind reviewed excerpts to actual constraints in <Link className="underline" to="/office/policy">Executable family policy</Link>, review and activate the revision. The policy checks dependent planning actions and becomes invalid if a source changes. The separate <Link className="underline" to="/governance/constitution">portfolio-account IPS</Link> controls legacy account changes.</p>
+      <p>4. Bind reviewed excerpts to actual constraints in <Link className="underline" to="/office/policy">Executable family policy</Link>, review and activate the revision. The policy checks dependent planning actions and becomes invalid if a source changes. The separate <Link className="underline" to="/office/constitution">family constitution & IPS</Link> controls reviewed investment constraints.</p>
       <p>5. Run scenarios, resolve warnings, export the board report and source register. Review source units, dates and family/entity identities before presenting the combined case.</p>
       <p>{sources.filter(s=>s.status === "reviewed").length} of {sources.length} source mappings reviewed. {sources.length === 0 ? "Assignment 1 material is pending; no linkage is claimed." : "Review status records your team's local review only."}</p>
     </CardContent></Card>

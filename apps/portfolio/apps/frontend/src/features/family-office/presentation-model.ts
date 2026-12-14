@@ -26,3 +26,13 @@ export function wealthComposition(input: FinanceInput, publicEquityShock: number
   const total=rows.reduce((sum,row)=>sum+row.value,0);
   return {rows,total,change:total-f.aum,concentration:total>0?f.familyBusiness/total*100:0};
 }
+
+/** Plain reading of one market move and one spending change. The path model stays one click down. */
+export function birdseyeReading(input: FinanceInput, publicEquityShock: number, spendFactor: number) {
+  if (!Number.isFinite(spendFactor) || spendFactor <= 0 || spendFactor > 3) throw new Error("Invalid spending factor");
+  const base = financials(input);
+  const wealth = wealthComposition(input, publicEquityShock);
+  const spending = base.uses * spendFactor;
+  const liquid = input.equities * (1 + publicEquityShock / 100) + input.bonds + input.cash;
+  return { currency: input.currency, capital: wealth.total, change: wealth.change, concentration: wealth.concentration, spending, liquidYears: spending > 0 ? liquid / spending : null };
+}

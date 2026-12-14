@@ -1,6 +1,6 @@
 # Architecture
 
-Reference-family presentation and default surname follow [Canonical Identity](../00%20-%20Canonical/Identity.md#smith-family--hypothetical-reference-family). Landing, supporting pages and workspace naming share that default; browser-local surname overrides remain supported.
+The entry and office name follow [Identity](../00%20-%20Canonical/Identity.md). [Workspace integration](Integration%20-%20Family%20Office%20Workspaces.md) describes how Birdhouse shares office data and financial decisions.
 
 ## Landing release verification
 
@@ -13,6 +13,10 @@ Product identity and legal baseline: [Identity](../00%20-%20Canonical/Identity.m
 ## Application and delivery
 
 `apps/web` is the brand-first static entry and guide. `apps/portfolio` is the existing donor-derived React host for all functional workspaces. Bun packages both into root `dist/`, with Portfolio under `/portfolio/` and the configured project base path. GitHub Pages serves the static artifact. Donor servers, authentication providers and Git metadata are not runtime dependencies.
+
+Angan routes live under `/office/garden`. Embedded links update the office route with the selected section, query and fragment. The tree interpolates existing nodes and edges through shared branch points. Each link follows the common ancestor of its endpoints. At full focus the renderer draws shared segments once and weights them by visible link count. Angan uses one browser graph for the archive, curriculum and bibliography. The office reading room stores annotations by resource ID under `goldenbird:garden:note:<id>` in browser storage. Network, Threads and Tree share the same node and edge arrays. The embedded map reads theme values from the office and indexes the same graph nodes by collection. Search preserves direct neighbours around matching resources. The data lake view shows the network. The warehouse view groups the same records by constitution article, preserving their identities and cross-links. The archive filters by primary and related articles. Both views draw the same edge list on one canvas. Record history lives in browser storage under `goldenbird:garden:history:<id>`.
+
+The Garden door opens the profile-gated Portfolio route `/office/garden`. The iframe and standalone tab share the browser profile and static files under `apps/web/src/garden/`. The [Nirmana contribution record](Donors%20-%20Frontend%20Contribution%20Ledger.md#nirmana-in-the-garden) tracks the extracted source.
 
 Visitor-profile selection for the prepared office lives inside Portfolio. Legacy login/splash/verification URLs redirect to that host. The main family workspace is the single KPI/action home; Family business, Portfolio, Calendar, constitution tools and stewardship reviews are working sections. The optional studio remains an advanced presentation, not another required dashboard.
 
@@ -104,3 +108,5 @@ The current navigation and role contract supersedes older tab/dropdown descripti
 
 
 Navigation SVGs now come from pinned direct `reicon/icons/*` imports through `components/reicon.tsx`; rendering uses the package's DOM-free `toSvg` API, with bundled trusted markup only. No CDN dependency or runtime fetch is introduced. [Navigation glyphs](../design/navigation-and-settings.md#navigation-glyphs).
+
+The web office requests [Frankfurter reference rates](https://frankfurter.dev/) during startup. Only GBP and quote currency codes leave the browser. `display-money.ts` validates both rates together, stores the last usable quote and display preference locally, and remembers the check in tab session storage. A failed check leaves cached rates available or falls back to GBP. Routing, slider changes and currency switches use the in-memory snapshot.

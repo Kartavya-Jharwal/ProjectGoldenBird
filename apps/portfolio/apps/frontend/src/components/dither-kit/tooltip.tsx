@@ -68,28 +68,30 @@ export function Tooltip({
             mass: 0.6,
           }}
           className={cn(
-            "pointer-events-none absolute z-10 rounded-md border px-2 py-1 shadow-sm",
+            "office-chart-tooltip pointer-events-none absolute z-10 min-w-[9.5rem] max-w-[18rem] rounded-md border px-3 py-2 shadow-md",
             VARIANT[variant]
           )}
         >
           {heading && (
-            <div className="mb-0.5 text-(length:--design-chart-label-size) text-muted-foreground">
+            <div className="office-chart-tooltip-heading mb-1 text-(length:--design-chart-label-size) font-medium text-popover-foreground">
               {heading}
             </div>
           )}
-          <div className="flex flex-col gap-0.5">
+          <div className="flex flex-col gap-1">
             {items.map((item) => (
               <div
                 key={item.name}
-                className="flex items-center gap-1.5 text-(length:--design-chart-label-size) text-popover-foreground tabular-nums"
-                style={{ opacity: item.dimmed ? 0.4 : 1 }}
+                className="flex items-baseline gap-2 text-(length:--design-chart-label-size) text-popover-foreground tabular-nums"
+                style={{ opacity: item.dimmed ? 0.45 : 1 }}
               >
                 <span
-                  className="size-2 rounded-[1px]"
+                  className="mt-1 size-2 shrink-0 rounded-[1px]"
                   style={{ backgroundColor: rgb(item.seed.fill) }}
                 />
-                <span className="text-muted-foreground">{item.label}</span>
-                <span className="ml-auto pl-2 text-foreground">
+                <span className="office-chart-tooltip-label min-w-0 flex-1 break-words text-popover-foreground/85">
+                  {item.label}
+                </span>
+                <span className="shrink-0 pl-1 font-medium text-foreground">
                   {valueFormatter
                     ? valueFormatter(item.range ?? item.value, item.name)
                     : item.value.toLocaleString()}

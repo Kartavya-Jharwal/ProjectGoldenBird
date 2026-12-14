@@ -1,0 +1,1 @@
+Repo-local agent skills (Matt Pocock pack) and lockfile at repo root (`skills-lock.json`). Machine-local stacks (tstack, gstack, pstack) are documented in `AGENTS.md`.

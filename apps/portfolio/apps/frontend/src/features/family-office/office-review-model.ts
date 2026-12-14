@@ -6,7 +6,7 @@ import { readEffectivePolicy } from "./policy-engine";
 import { dateOnly, decodeOperations, operationsKey, type Obligation } from "./operations-model";
 
 export const sourceDisplayStates = ["sample-loaded", "disconnected", "consent-required", "failed"] as const;
-export const sourceProviders = ["Accounting source", "ERPNext", "Xero", "QuickBooks", "HMRC", "Trading source", "Trading 212"] as const;
+export const sourceProviders = ["Tally", "Zoho Books", "Accounting source", "ERPNext", "Xero", "QuickBooks", "HMRC", "Trading source", "Trading 212"] as const;
 const score = z.number().int().min(1).max(5).optional();
 export const reviewMetadataSchema = z.object({
   findingId: z.string().min(1).max(200), owner: z.string().max(200), evidence: z.string().max(4000),

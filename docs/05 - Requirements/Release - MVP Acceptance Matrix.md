@@ -90,3 +90,9 @@ Public closure: the [successful Pages deployment and public acceptance journey](
 ## Four-constitution offer revision
 
 The [Smith Family Constitution](../00%20-%20Canonical/Smith%20Family%20-%20Constitution.md) supersedes the earlier primary independent-family/constitution-authoring flow. G1–G3 now include the Calcot sale-or-retain preparation rule and dependent continuity actions. C1–C3 use one selected charter with all four source documents and explicit conflict resolutions. O1–O3 include mentoring, management-entry assessment, liquidity review, papers/minutes and material-news protocols in the shared operations register. D1 uses shared office personas while preserving earlier profiles separately. Community requests remain drafts until actual diligence, capacity and approval are recorded. The current release record owns fresh execution and publication evidence for this revision.
+
+## Birdhouse journeys
+
+- Edit a contact, open the linked opportunity and verify the relationship survives reload and case restore.
+- Complete diligence with evidence, record a distinct decision and verify the commitment appears once in Finance with cash paid unchanged.
+- Request a purchase within a company forecast, approve from a different role and reject duplicate and excess invoices.

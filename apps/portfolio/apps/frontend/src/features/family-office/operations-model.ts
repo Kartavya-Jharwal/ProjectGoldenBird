@@ -6,8 +6,15 @@ export interface Obligation {
   schedule?: { frequency: "Daily" | "Weekly" | "Monthly" | "Quarterly" | "Annual"; until: string };
   seriesId?: string;
   workflowId?: string;
+  partyId?: string;
+  opportunityId?: string;
+  agreementId?: string;
+  dependsOn?: string[];
+
   task?: { project: string; priority: "Low" | "Medium" | "High" | "Urgent"; progress: number; startDate: string };
   meeting?: { start: string; end: string; timeZone: string; attendees: string[]; location: string; agenda: string };
+  /** Stewardship milestone id. The finance book remains the source of the figures. */
+  goalId?: string;
 }
 export interface OperationsData { version: 1; obligations: Obligation[] }
 export const operationsKey = (profile: string) => `familybizness:operations:${profile}:1`;
@@ -31,14 +38,14 @@ export function monday(date: string): string {
 export function initialOperations(today = dateOnly()): OperationsData {
   const base = { status: "Open" as const, notes: "", evidence: "", scenario: false };
   return { version: 1, obligations: [
-    { ...base, id: "board", title: "Quarterly family-board review", due: shiftDate(today, 2), owner: "Family chair", entity: "Family", category: "Governance", source: "Illustrative quarterly review — replace with selected RACI", sourceRoute: "/governance/constitution", recurrence: "Quarterly; next occurrence requires manual creation" },
+    { ...base, id: "board", title: "Quarterly family-board review", due: shiftDate(today, 2), owner: "Family chair", entity: "Family", category: "Governance", source: "Illustrative quarterly review — replace with selected RACI", sourceRoute: "/office/constitution", recurrence: "Quarterly; next occurrence requires manual creation" },
     { ...base, id: "reports", title: "Reconcile entity financial reports", due: shiftDate(today, -2), owner: "Finance lead", entity: "Operating business", category: "Reporting", source: "Illustrative reporting cadence; not a statutory deadline", sourceRoute: "/office/finance", recurrence: "Monthly; manual renewal" },
-    { ...base, id: "policy", title: "Review constitution and investment policy", due: shiftDate(today, 4), owner: "Investment committee", entity: "Family", category: "Policy", source: "Illustrative review — no actual clause supplied", sourceRoute: "/governance/constitution", recurrence: "Annual; manual renewal" },
-    { ...base, id: "liquidity", title: "Succession liquidity exercise", due: shiftDate(today, 5), owner: "Finance lead", entity: "Family", category: "Succession", source: "Fictional planning exercise; not a real succession event", sourceRoute: "/office/estate", recurrence: "One-off", scenario: true },
+    { ...base, id: "policy", title: "Review constitution and investment policy", due: shiftDate(today, 4), owner: "Investment committee", entity: "Family", category: "Policy", source: "Illustrative review — no actual clause supplied", sourceRoute: "/office/constitution", recurrence: "Annual; manual renewal" },
+    { ...base, id: "liquidity", title: "Succession liquidity exercise", due: shiftDate(today, 5), owner: "Finance lead", entity: "Family", category: "Succession", source: "Fictional planning exercise; not a real succession event", sourceRoute: "/office/business", recurrence: "One-off", scenario: true },
   ] };
 }
 export function sampleFamilyMeetings(today = dateOnly()): Obligation[] {
- const base = { status: "Open" as const, notes: "", evidence: "", scenario: false, entity: "Family", category: "Family meeting", source: "Fictional family meeting", sourceRoute: "/office/governance", recurrence: "One-off" };
+ const base = { status: "Open" as const, notes: "", evidence: "", scenario: false, entity: "Family", category: "Family meeting", source: "Fictional family meeting", sourceRoute: "/office/business", recurrence: "One-off" };
  return [
   {...base,id:"family-council-meeting",title:"Family council meeting",due:shiftDate(today,2),owner:"Family chair",meeting:{start:"10:00",end:"11:30",timeZone:"Europe/London",attendees:["founder","successor","steward"],location:"Family office boardroom",agenda:"Review family priorities, constitution actions and succession responsibilities."}},
   {...base,id:"next-generation-meeting",title:"Next-generation planning conversation",due:shiftDate(today,3),owner:"Managing director",meeting:{start:"14:00",end:"15:00",timeZone:"Europe/London",attendees:["successor","steward"],location:"Family office",agenda:"Discuss stewardship responsibilities and the next family-business review."}},
@@ -63,7 +70,7 @@ export function annualOfficeDiary(today = dateOnly()): Obligation[] {
    id: `office-diary-${date.getUTCFullYear()}-${date.getUTCMonth()+1}-${i}`,
    title, due: `${date.getUTCFullYear()}-${String(date.getUTCMonth()+1).padStart(2,"0")}-${String(3+i*3).padStart(2,"0")}`,
    owner, entity: "Family", category: i === 2 ? "Compliance preparation" : "Stewardship",
-   status: "Open", source: "Illustrative SFO diary; dates require adviser confirmation", sourceRoute: "/office/governance",
+   status: "Open", source: "Illustrative SFO diary; dates require adviser confirmation", sourceRoute: "/office/business",
    recurrence: "Illustrative monthly review", notes: agenda, evidence: "", scenario: false,
    meeting: {start:"10:00", end:"11:00", timeZone:"Europe/London", attendees:["founder","successor","steward"], location:"Family office", agenda}
   }));
@@ -86,7 +93,10 @@ export function validateObligation(row: Obligation): string | null {
   }
   if (row.schedule && (!["Daily", "Weekly", "Monthly", "Quarterly", "Annual"].includes(row.schedule.frequency) || !validDate(row.schedule.until) || row.schedule.until < row.due || row.schedule.until > shiftDate(row.due, 3660))) return "Recurrence needs a supported frequency and an end date within ten years after its anchor.";
   if (row.seriesId !== undefined && (typeof row.seriesId !== "string" || !row.seriesId.trim())) return "Series ID is invalid.";
+  if ([row.partyId, row.opportunityId, row.agreementId].some(id => id !== undefined && (typeof id !== "string" || !id.trim() || id.length > 200))) return "Invalid office reference.";
+  if (row.dependsOn !== undefined && (!Array.isArray(row.dependsOn) || row.dependsOn.some(id => typeof id !== "string" || id === row.id))) return "Invalid task dependency.";
   if (row.workflowId !== undefined && typeof row.workflowId !== "string") return "Workflow identity is invalid.";
+  if (row.goalId !== undefined && (typeof row.goalId !== "string" || !row.goalId.trim() || row.goalId.length > 80)) return "Choose a saved milestone.";
   return null;
 }
 export function occurrenceDate(anchor: string, frequency: NonNullable<Obligation["schedule"]>["frequency"], index: number): string {
@@ -123,9 +133,25 @@ export function decodeOperations(value: string): OperationsData {
   const ids = new Set<string>();
   for (const row of data.obligations) {
     if (!row || typeof row !== "object" || ["id", "title", "due", "owner", "entity", "category", "status", "source", "sourceRoute", "recurrence", "notes", "evidence"].some(key => typeof row[key] !== "string") || typeof row.scenario !== "boolean" || !["Open", "Complete", "Cancelled"].includes(row.status) || validateObligation(row) || ids.has(row.id) || !row.id) throw new Error("Invalid or duplicate obligation record.");
-    if (row.sourceRoute && !["/office", "/office/governance", "/office/finance", "/office/estate", "/office/simulation", "/office/sources", "/governance/constitution", "/activities", "/office/review", "/office/philanthropy"].includes(row.sourceRoute)) throw new Error("Source links must point to a supported workspace.");
+    if (row.sourceRoute && !["/office/relationships", "/office", "/office/business", "/office/governance", "/office/finance", "/office/estate", "/office/simulation", "/office/sources", "/office/constitution", "/governance/constitution", "/activities", "/office/review", "/office/philanthropy", "/office/home", "/office/overview", "/office/tasks"].includes(row.sourceRoute)) throw new Error("Source links must point to a supported workspace.");
     ids.add(row.id);
   }
+  const byId = new Map<string,Obligation>(data.obligations.map(row=>[row.id,row]));
+  const checked = new Set<string>();
+  function visit(row:Obligation, chain:Set<string>) {
+    if (chain.has(row.id)) throw Error("Circular task dependency.");
+    if (checked.has(row.id)) return;
+    chain.add(row.id);
+    for (const id of row.dependsOn ?? []) {
+      const prior=byId.get(id);
+      if (!prior || prior.meeting) throw Error("A prerequisite task is missing.");
+      if (row.status==="Complete" && prior.status!=="Complete") throw Error("Complete prerequisite tasks first.");
+      visit(prior,chain);
+    }
+    chain.delete(row.id);
+    checked.add(row.id);
+  }
+  for (const row of byId.values()) visit(row,new Set());
   return data as OperationsData;
 }
 // Adapted week filtering/order from Cal.diy BookingCalendarView, MIT; see public/open-source/calendar/NOTICE.md.
@@ -139,5 +165,5 @@ export function operationsMetrics(rows: Obligation[], today: string) {
 }
 export function boardReport(rows: Obligation[], today: string): string {
   const metrics = operationsMetrics(rows, today);
-  return `# Family Office — Operations Review\n\nGenerated ${today}. Local prototype records; sample and scenario sources remain labelled.\n\nOpen: ${metrics.open}; overdue: ${metrics.overdue}; complete: ${metrics.complete}; scenario exercises: ${metrics.scenarios}.\n\n` + rows.map(row => `## ${row.title.replace(/[\r\n]/g, " ")}\n- Owner: ${row.owner}\n- Entity: ${row.entity}\n- Due: ${row.due} ${row.meeting ? `${row.meeting.start} - ${row.meeting.end} ${row.meeting.timeZone}` : "(all-day date)"}\n- Status: ${row.status}${row.scenario ? " — SCENARIO ONLY" : ""}\n- Source: ${row.source}\n- Linked workspace: ${row.sourceRoute || "None"}\n- Recurrence: ${row.recurrence}\n- Completion evidence: ${row.evidence || "Not supplied"}\n- Meeting participants: ${row.meeting?.attendees.join(", ") || "Not a meeting"}\n- Location: ${row.meeting?.location || "None"}\n- Agenda: ${row.meeting?.agenda || "None"}\n- Notes: ${row.notes || "None"}\n`).join("\n");
+  return `# Family Office — Operations Review\n\nGenerated ${today}. Local prototype records; sample and scenario sources remain labelled.\n\nOpen: ${metrics.open}; overdue: ${metrics.overdue}; complete: ${metrics.complete}; scenario exercises: ${metrics.scenarios}.\n\n` + rows.map(row => `## ${row.title.replace(/[\r\n]/g, " ")}\n- Owner: ${row.owner}\n- Entity: ${row.entity}\n- Due: ${row.due} ${row.meeting ? `${row.meeting.start} - ${row.meeting.end} ${row.meeting.timeZone}` : "(all-day date)"}\n- Status: ${row.status}${row.scenario ? " — SCENARIO ONLY" : ""}\n- Source: ${row.source}\n- Linked workspace: ${row.sourceRoute || "None"}\n- Recurrence: ${row.recurrence}\n- Completion evidence: ${row.evidence || "Not supplied"}\n- Meeting participants: ${row.meeting?.attendees.join(", ") || "Not a meeting"}\n- Location: ${row.meeting?.location || "None"}\n- Agenda: ${row.meeting?.agenda || "None"}\n- Milestone: ${row.goalId || "None"}\n- Notes: ${row.notes || "None"}\n`).join("\n");
 }

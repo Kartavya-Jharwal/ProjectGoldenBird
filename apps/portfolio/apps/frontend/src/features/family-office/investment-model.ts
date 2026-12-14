@@ -18,12 +18,12 @@ export const investmentSchema = z.object({generationShares:z.array(z.object({gen
 export type InvestmentInput=z.infer<typeof investmentSchema>;
 export function bindInvestmentPolicy(p:InvestmentInput,policy:EffectivePolicy|null){const next={...p,excludedSectors:[...p.excludedSectors]};for(const rule of policy?.rules??[]){if(rule.kind==="cash-minimum")next.cashMin=Math.max(next.cashMin,rule.value);if(rule.kind==="equity-maximum")next.equityMax=Math.min(next.equityMax,rule.value);if(rule.kind==="illiquid-maximum")next.illiquidMax=Math.min(next.illiquidMax,rule.value);if(rule.kind==="excluded-sector")next.excludedSectors.push(rule.text);}return next;}
 export const investmentDefaults:InvestmentInput={generationShares:[{generation:1,share:100},{generation:2,share:0},{generation:3,share:0}],events:[],source:"Fictional securities and forward assumptions; replace source clauses and dated market inputs",currency:"GBP",securities:[
-  {id:"EQ-GLOBAL",name:"Global equity fund",sector:"Diversified equities",currency:"GBP",kind:"equity",expected:7,volatility:18,min:0,max:70,current:45,fee:.25,taxRate:20,liquid:true,saleHaircut:0},
-  {id:"EQ-ENERGY",name:"Energy equity basket",sector:"Fossil energy",currency:"USD",kind:"equity",expected:8,volatility:25,min:0,max:20,current:10,fee:.3,taxRate:20,liquid:true,saleHaircut:0},
-  {id:"BOND",name:"Investment-grade bonds",sector:"Fixed income",currency:"GBP",kind:"bond",expected:4,volatility:6,min:0,max:80,current:25,fee:.15,taxRate:20,liquid:true,saleHaircut:0},
-  {id:"CASH",name:"Treasury cash",sector:"Cash",currency:"GBP",kind:"cash",expected:2,volatility:0,min:0,max:100,current:10,fee:0,taxRate:20,liquid:true,saleHaircut:0},
-  {id:"PRIVATE",name:"Private property vehicle",sector:"Real estate",currency:"GBP",kind:"private",expected:6,volatility:12,min:0,max:25,current:10,fee:1,taxRate:20,liquid:false,saleHaircut:20},
-],correlation:[[1,.65,.15,0,.4],[.65,1,.1,0,.3],[.15,.1,1,0,.1],[0,0,0,1,0],[.4,.3,.1,0,1]],excludedSectors:[],cashMin:10,equityMax:70,illiquidMax:25,riskMax:12,target:5,seed:"family-office-correlated-01",years:30,paths:500,initial:10000000,spend:250000,inflation:2.5,reserve:1000000,eventYear:20,eventCost:1000000,allowPrivateSale:false};
+  {id:"EQ-GLOBAL",name:"Global equity fund",sector:"Diversified equities",currency:"GBP",kind:"equity",expected:7.2,volatility:19,min:0,max:70,current:45,fee:.25,taxRate:20,liquid:true,saleHaircut:0},
+  {id:"EQ-ENERGY",name:"Energy equity basket",sector:"Fossil energy",currency:"USD",kind:"equity",expected:8.5,volatility:28,min:0,max:20,current:10,fee:.3,taxRate:20,liquid:true,saleHaircut:0},
+  {id:"BOND",name:"Investment-grade bonds",sector:"Fixed income",currency:"EUR",kind:"bond",expected:3.8,volatility:7,min:0,max:80,current:25,fee:.15,taxRate:20,liquid:true,saleHaircut:0},
+  {id:"CASH",name:"Treasury cash",sector:"Cash",currency:"GBP",kind:"cash",expected:2.2,volatility:0.4,min:0,max:100,current:10,fee:0,taxRate:20,liquid:true,saleHaircut:0},
+  {id:"PRIVATE",name:"Private property vehicle",sector:"Real estate",currency:"GBP",kind:"private",expected:6.2,volatility:13,min:0,max:25,current:10,fee:1,taxRate:20,liquid:false,saleHaircut:20},
+],correlation:[[1,.65,.15,0,.4],[.65,1,.1,0,.3],[.15,.1,1,0,.1],[0,0,0,1,0],[.4,.3,.1,0,1]],excludedSectors:[],cashMin:10,equityMax:70,illiquidMax:25,riskMax:14,target:5.5,seed:"family-office-correlated-01",years:35,paths:600,initial:10000000,spend:320000,inflation:2.6,reserve:1100000,eventYear:18,eventCost:1250000,allowPrivateSale:false};
 
 /** PSD Cholesky permits exact zero eigenvalues, rejecting inconsistent singular rows. */
 export function validateCorrelation(a:number[][],n:number) {

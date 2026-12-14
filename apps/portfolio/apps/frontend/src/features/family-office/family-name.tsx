@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const key = "familybizness:family-name";
-const normalize = (value: string | null) => value?.trim().slice(0, 60) || "Smith";
+const normalize = (value: string | null) => value?.trim().slice(0, 60) || "Golden Bird";
 let saved = true;
 export let FAMILY_NAME = (() => {
   try { return normalize(localStorage.getItem(key)); }
-  catch { saved = false; return "Smith"; }
+  catch { saved = false; return "Golden Bird"; }
 })();
 const listeners = new Set<() => void>();
 const subscribe = (listener: () => void) => {
@@ -40,8 +40,8 @@ export function FamilyNameField() {
   const editing = useRef(false);
   useEffect(() => { if (!editing.current) setDraft(name); }, [name]);
   return <label className="family-form-row">
-    <span>Family surname</span>
-    <input aria-label="Family surname" maxLength={60} value={draft}
+    <span>Office name</span>
+    <input aria-label="Office name" maxLength={60} value={draft}
       onFocus={() => { editing.current = true; }}
       onChange={event => { setDraft(event.target.value); setFamilyName(event.target.value); }}
       onBlur={() => { editing.current = false; setDraft(FAMILY_NAME); }} />

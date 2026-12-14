@@ -1,5 +1,5 @@
 import {FamilyOfficeShell} from "@/features/family-office/family-office-shell";
-import { routeAllowed } from "@/pages/layouts/navigation/app-navigation";
+import { resolveEntryPath, routeAllowed } from "@/pages/layouts/navigation/app-navigation";
 import { useLocation } from "react-router-dom";
 import { lazy, memo, Suspense, useEffect, useState } from "react";
 import { Navigate, Route, Routes, type Location } from "react-router-dom";
@@ -60,7 +60,6 @@ const OfficeReviewPage = lazy(() => import("./features/family-office/office-revi
 const OfficeReviewWorkspace = lazy(() => import("./features/family-office/office-review-workspace").then(m=>({default:m.OfficeReviewWorkspace})));
 const OfficeTasksPage = lazy(() => import("./features/family-office/operations-page").then(m => ({ default: m.OfficeTasksPage })));
 const OperationsPage = lazy(() => import("./features/family-office/operations-page"));
-const GovernancePage = lazy(() => import("./features/family-office/governance-page"));
 const BusinessPage = lazy(() => import("./features/family-office/business-page"));
 const SimulationPage = lazy(() => import("./features/family-office/portfolio-visual"));
 const SourcesPage = lazy(() => import("./features/family-office/sources-page"));
@@ -107,7 +106,26 @@ export const AppScreenRoutes = memo(function AppScreenRoutes({
 }: AppScreenRoutesProps) {
   const dynamicRoutes = useDynamicAddonRoutes();
   const currentLocation=useLocation();
-  if(!routeAllowed((location?.pathname??currentLocation.pathname)))return <main className="p-6"><h1>Page unavailable for this role</h1><a href="#/goals">Family Goals</a></main>;
+  const pathname = location?.pathname ?? currentLocation.pathname;
+  if (!routeAllowed(pathname)) {
+    const fallback = resolveEntryPath(pathname + (location?.search ?? currentLocation.search));
+    const fallbackBare = fallback.split("?")[0];
+    // Soft-land inside the same house when the door or deep link exceeds this role (e.g. Legal Counsel → portfolio).
+    if (fallbackBare !== pathname) return <Navigate to={fallback} replace />;
+    return (
+      <section className="fo-role-denied" aria-labelledby="role-denied-title">
+        <h1 id="role-denied-title">That door isn&apos;t open for this role</h1>
+        <p>
+          Stay with the houses your standing allows, or switch role from Account. From the bird&apos;s-eye view you can enter The Garden, the Counting House, or Birdhouse when your role may open them.
+        </p>
+        <p className="fo-role-denied-actions">
+          <a href="#/office/home">Return to office home</a>
+          {" · "}
+          <a href="?choose-profile#/office/home">Switch role in Account</a>
+        </p>
+      </section>
+    );
+  }
 
   return (
     <Suspense fallback={<p className="p-6" role="status">Opening workspace…</p>}>
@@ -119,7 +137,7 @@ export const AppScreenRoutes = memo(function AppScreenRoutes({
       <Route path="office/scenarios" element={<FamilyOfficeShell title="Scenario Analysis"><PortfolioVisual/></FamilyOfficeShell>} />
       <Route path="office/admin" element={<Suspense fallback={<p>Opening administration...</p>}><AdministrationPage/></Suspense>} />
       <Route path="office/home" element={<Suspense fallback={<p className="p-6">Opening home…</p>}><OfficeHomePage /></Suspense>} />
-      <Route path="office/case" element={<Suspense fallback={<p className="p-6">Loading family case…</p>}><CasePage /></Suspense>} />
+      <Route path="office/case" element={<Suspense fallback={<p className="p-6">Opening stewardship…</p>}><CasePage /></Suspense>} />
       <Route path="office/philanthropy" element={<PhilanthropyPage />} />
       <Route path="office/tasks" element={<Suspense fallback={<p>Opening tasks…</p>}><OfficeTasksPage/></Suspense>} />
       <Route path="office/relationships" element={<Suspense fallback={<p className="p-6">Opening the relationship book…</p>}><RelationshipPage /></Suspense>} />
@@ -127,18 +145,15 @@ export const AppScreenRoutes = memo(function AppScreenRoutes({
       <Route path="office/review" element={<Suspense fallback={<p className="p-6">Opening stewardship review...</p>}><OfficeReviewPage /></Suspense>} />
       <Route path="office/business" element={<Suspense fallback={<p className="p-6">Opening family business...</p>}><BusinessPage /></Suspense>} />
       <Route path="office" element={<Suspense fallback={<p className="p-6">Loading family office…</p>}><OperationsPage /></Suspense>} />
-      <Route path="office/governance" element={<Suspense fallback={<p className="p-6">Loading governance…</p>}><GovernancePage /></Suspense>} />
-      <Route path="office/estate" element={<Suspense fallback={<p className="p-6">Loading estate scenario…</p>}><Navigate to="/office/business?tab=estate" replace /></Suspense>} />
+      <Route path="office/governance" element={<Navigate to="/office/business" replace />} />
+      <Route path="office/estate" element={<Navigate to="/office/business?tab=estate" replace />} />
       <Route path="office/finance" element={<Suspense fallback={<p className="p-6">Loading financials…</p>}><CapitalPage/></Suspense>} />
       <Route path="office/simulation" element={<Suspense fallback={<p className="p-6">Loading scenarios…</p>}><SimulationPage /></Suspense>} />
       <Route path="office/sources" element={<Suspense fallback={<p className="p-6">Loading source register…</p>}><SourcesPage /></Suspense>} />
-      <Route path="office/garden" element={
-        <iframe
-          title="Angan | The Garden"
-          className="block h-[calc(100dvh-5rem)] w-full border-0 md:h-dvh"
-          src="../garden/index.html"
-        />
-      } />
+      {["index", "archive", "volumes", "curriculum", "bibliography", "record"].map(page => (
+        <Route key={page} path={page === "index" ? "office/garden" : "office/garden/" + page}
+          element={<GardenFrame page={page} />} />
+      ))}
       <Route path="office/constitution" element={<Suspense fallback={<p>Opening family constitution…</p>}><FamilyConstitutionPage/></Suspense>} />
       <Route path="office/nest" element={<Suspense fallback={<p className="p-6">Opening the Nest…</p>}><NestPage /></Suspense>} />
       <Route path="office/policy" element={<Suspense fallback={<p className="p-6">Loading family policy…</p>}><PolicyPage /></Suspense>} />
@@ -216,3 +231,28 @@ export const AppScreenRoutes = memo(function AppScreenRoutes({
     </Suspense>
   );
 });
+
+
+function GardenFrame({page}: {page: string}) {
+  const {search, hash} = useLocation();
+  const titles: Record<string, string> = {
+    index: "Angan · Knowledge tree",
+    archive: "Family archive",
+    volumes: "The Family Business Field",
+    curriculum: "Curriculum",
+    bibliography: "Bibliography",
+    record: "Garden record",
+  };
+  return (
+    <FamilyOfficeShell title={titles[page] ?? "The Garden"}>
+      <p className="text-sm text-muted-foreground">
+        Angan is the Garden&apos;s knowledge tree. Charter, IPS and review stay in the office shell; this frame holds the archive pages.
+      </p>
+      <iframe
+        title={"The Garden · " + (titles[page] ?? page)}
+        className="fo-garden-frame"
+        src={`../garden/${page}.html${search}${hash}`}
+      />
+    </FamilyOfficeShell>
+  );
+}

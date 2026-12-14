@@ -101,12 +101,12 @@ export function linkedWorkflowObligations(data:OperationsData,store:Pick<Storage
   const g=s.governance.value;
   for(const d of g.decisions.filter(d=>d.status==="submitted")){
    const rule=g.rules.find(r=>r.id===d.ruleId);const person=g.people.find(p=>p.id===rule?.accountable);
-   candidates.push({...base,id:`decision:${d.id}`,workflowId:d.id,title:`Decision review: ${d.title}`,owner:person?.name??"Unassigned",entity:g.business,source:`Governance decision ${d.id}; rule ${d.ruleId}; ${rule?.source??"Missing rule"}`,sourceRoute:"/office/governance"});
+   candidates.push({...base,id:`decision:${d.id}`,workflowId:d.id,title:`Decision review: ${d.title}`,owner:person?.name??"Unassigned",entity:g.business,source:`Governance decision ${d.id}; rule ${d.ruleId}; ${rule?.source??"Missing rule"}`,sourceRoute:"/office/business"});
   }
-  for(const e of g.successionEvents)candidates.push({...base,id:`succession:${e.id}`,workflowId:e.id,title:`Post-transfer review: ${e.description}`,owner:g.people.find(p=>p.id===e.to)?.name??e.to,entity:g.business,source:`Succession event ${e.id}, ${e.at}; ${e.source}`,sourceRoute:"/office/governance",scenario:true});
+  for(const e of g.successionEvents)candidates.push({...base,id:`succession:${e.id}`,workflowId:e.id,title:`Post-transfer review: ${e.description}`,owner:g.people.find(p=>p.id===e.to)?.name??e.to,entity:g.business,source:`Succession event ${e.id}, ${e.at}; ${e.source}`,sourceRoute:"/office/business",scenario:true});
  }
- if(s.estate.status==="saved")candidates.push({...base,id:"estate:liquidity-review",workflowId:"estate",title:"Estate structure and liquidity review",owner:s.estate.value.ownerId,entity:"Family estate",source:s.estate.value.source,sourceRoute:"/office/estate",scenario:true});
- if(s.statutoryEstate.status==="saved")candidates.push({...base,id:"estate:statutory-liquidity-review",workflowId:"statutory-estate",title:"Statutory estate and liquidity review",owner:s.statutoryEstate.value.owner,entity:"Family estate",source:s.statutoryEstate.value.source,sourceRoute:"/office/estate",scenario:true});
+ if(s.estate.status==="saved")candidates.push({...base,id:"estate:liquidity-review",workflowId:"estate",title:"Estate structure and liquidity review",owner:s.estate.value.ownerId,entity:"Family estate",source:s.estate.value.source,sourceRoute:"/office/business",scenario:true});
+ if(s.statutoryEstate.status==="saved")candidates.push({...base,id:"estate:statutory-liquidity-review",workflowId:"statutory-estate",title:"Statutory estate and liquidity review",owner:s.statutoryEstate.value.owner,entity:"Family estate",source:s.statutoryEstate.value.source,sourceRoute:"/office/business",scenario:true});
  if(s.services.status==="saved")for(const service of s.services.value.services.filter(s=>s.status!=="Retired"))candidates.push({...base,id:`service:${service.id}`,workflowId:service.id,title:`Service review: ${service.name}`,owner:service.owner,entity:service.provider,source:service.source,sourceRoute:"/office",due:service.reviewDue});
  const ids=new Set(data.obligations.map(r=>r.id));return decodeOperations(JSON.stringify({version:1,obligations:[...data.obligations,...candidates.filter(c=>!ids.has(c.id))]}));
 }

@@ -1,11 +1,86 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Platform report — Smith Family Office</title><meta name="description" content="Platform design and evaluation report for FamilyBizness, an open-source single-family office platform."><link rel="canonical" href="https://kartavya.tech/FamilyBizness/report.html"><meta property="og:type" content="article"><meta property="og:site_name" content="FamilyBizness"><meta property="og:title" content="FamilyBizness - Platform report"><meta property="og:description" content="How the open-source family office platform was designed, built and evaluated."><meta property="og:url" content="https://kartavya.tech/FamilyBizness/report.html"><meta property="og:image" content="https://kartavya.tech/FamilyBizness/assets/seo/open-graph.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kartavya.tech/FamilyBizness/assets/seo/open-graph.png"><link rel="icon" href="/assets/seo/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/tokens/tokens.css"><link rel="stylesheet" href="/styles.css"></head>
-<body class="journey-page"><header class="site-header"><a class="brand-mark" href="/">Smith Family Office</a><nav class="header-nav"><a href="/portfolio/#/office/case">Family workspace</a><a href="/portfolio/#/office">Office operations</a></nav></header>
-<main class="journey arrival"><p class="eyebrow">FUNCTIONAL PLATFORM / METHODS AND SCOPE</p><h1>Family decisions, connected.</h1><p>Governance, estate planning, investment construction, financial records and daily stewardship share one planning application.</p><p><a class="btn btn-ink" href="/portfolio/#/office/case">Open the family workspace</a></p>
-<section><h2>Governance and constitutional control</h2><p>Participants, entity ownership chains, voting interests, RACI decision rights and continuity actions can be edited and saved. Decisions retain distinct approvers and evidence. Selected constitutional excerpts retain assignment identity, interpretation and review. Typed rules require explicit activation; changing a source invalidates its active revision.</p><p><a href="/portfolio/#/office/governance">Governance and succession</a> · <a href="/portfolio/#/office/sources">Source register</a> · <a href="/portfolio/#/office/policy">Executable policy</a></p></section>
-<section><h2>Estate and wealth structures</h2><p>The estate workbench calculates supported English-law inheritance-tax scenarios using dated rule packs, gifts, exemptions, residence taper and business-relief eligibility inputs. A separate simple relevant-property trust model calculates entry, anniversary and exit charges. Transfer timing and monthly liquidity can be compared; unsupported cases withhold totals. Entity ownership and legal-access assumptions remain explicit.</p><p><a href="/portfolio/#/office/estate">Estate workbench and official rule sources</a></p></section>
-<section><h2>Financial records and family wealth</h2><p>Entity statements reconcile balances, income, cash movements and equity. Matched intercompany records are eliminated, currencies translated using entered rates, and exceptions reported. A separate family wealth perimeter replaces the business carrying investment with DCF equity rather than adding it twice. Dated wealth snapshots track AUM, flows and drawdown. Monthly entity forecasts allocate distributions, reinvestment, philanthropy, ventures and succession reserves.</p><p><a href="/portfolio/#/office/finance">Financial statements, valuation and capital uses</a></p></section>
-<section><h2>Investment selection and analytics</h2><p>The investment workspace solves continuous constrained allocations for two to six securities or funds, validates the full correlation matrix and reports infeasibility and numerical diagnostics. Sector screens, cash floors and exposure limits consume activated policy. Observed monthly records produce gross/net time-weighted returns, real returns, benchmark comparison, Sharpe, drawdown, historical VaR and linked attribution. Seeded correlated projections include fees, gains-tax assumptions, spending, illiquidity and dated generation transfers.</p><p><a href="/portfolio/#/office/simulation">Portfolio construction and scenarios</a></p></section>
-<section><h2>Running the office</h2><p>Obligations have owners, dates, independent recurring occurrences and completion evidence. Provider quotes produce SFO/MFO cost comparisons. Grant and venture requests move through diligence, linked governance approval, budget commitment and externally evidenced payment/refund records. The board pack reads saved module inputs and flags missing or invalid data.</p><p><a href="/portfolio/#/office">Operations and board reporting</a> · <a href="/portfolio/#/office/philanthropy">Philanthropy and next-generation capital</a></p></section>
-<section><h2>Data and evidence</h2><p>Example inputs are fictional until populated and reviewed. A source register entry is not a claim that a team assignment has been selected. The case workspace validates saved records and supports portable case packs. Reports preserve assumptions and input snapshots. The platform runs locally in the browser; it does not execute payments, trades, legal transfers or authenticated approvals. AI implementation notes and acceptance documentation accompany the source project.</p><p><a href="/portfolio/#/office/case">Case readiness and exports</a> · <a href="/portfolio/#/open-source">Open-source attribution</a></p></section></main><script src="/family-name.js"></script>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Platform methods — ProjectGoldenBird</title>
+  <meta name="description" content="Methods and architecture across the ProjectGoldenBird Counting House, governance engine and financial models.">
+  <link rel="canonical" href="https://kartavya.tech/ProjectGoldenBird/report.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ProjectGoldenBird">
+  <meta property="og:title" content="ProjectGoldenBird — Platform methods">
+  <meta property="og:description" content="How the ProjectGoldenBird single-family office platform connects governance, estate planning, financial records and scenarios.">
+  <meta property="og:url" content="https://kartavya.tech/ProjectGoldenBird/report.html">
+  <meta property="og:image" content="https://kartavya.tech/ProjectGoldenBird/assets/seo/open-graph.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kartavya.tech/ProjectGoldenBird/assets/seo/open-graph.png">
+  <link rel="icon" href="/assets/seo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/tokens/tokens.css">
+  <link rel="stylesheet" href="/tokens/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="journey-page family-landing">
+  <header class="site-header">
+    <a class="brand-mark" href="/" aria-label="ProjectGoldenBird"><img class="brand-seal" src="/assets/brand/logo.svg" width="28" height="28" alt="" aria-hidden="true"><span class="brand-text">ProjectGoldenBird</span></a>
+    <nav class="header-nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/login.html">Login</a>
+      <a href="/portfolio/?perspective=counting-house#/office/finance">Counting House</a>
+      <a href="/portfolio/?perspective=birdhouse#/office/relationships">Birdhouse</a>
+    </nav>
+  </header>
+  <main class="journey arrival" id="main" tabindex="-1">
+    <p class="eyebrow">FUNCTIONAL PLATFORM / METHODS AND SCOPE</p>
+    <h1>Family decisions, connected.</h1>
+    <p>Governance, estate planning, investment construction, financial records and daily stewardship share one planning application.</p>
+    <p><a class="btn btn-ink" href="/login.html">Login to the office</a> <a class="btn" href="/">Back to the landing</a></p>
+
+    <section>
+      <h2>Governance and constitutional control</h2>
+      <p>Participants, entity ownership chains, voting interests, RACI decision rights and continuity actions can be edited and saved. Decisions retain distinct approvers and evidence. Selected constitutional excerpts retain assignment identity, interpretation and review. Typed rules require explicit activation; changing a source invalidates its active revision.</p>
+      <p><a href="/portfolio/?perspective=garden#/office/business">Governance and succession</a> · <a href="/portfolio/?perspective=garden#/office/sources">Source register</a> · <a href="/portfolio/?perspective=garden#/office/policy">Executable policy</a> · <a href="/portfolio/?perspective=garden#/office/constitution">Family constitution</a></p>
+    </section>
+    <section>
+      <h2>Estate and wealth structures</h2>
+      <p>The estate workbench calculates supported English-law inheritance-tax scenarios using dated rule packs, gifts, exemptions, residence taper and business-relief eligibility inputs. A separate simple relevant-property trust model calculates entry, anniversary and exit charges. Transfer timing and monthly liquidity can be compared; unsupported cases withhold totals. Entity ownership and legal-access assumptions remain explicit.</p>
+      <p><a href="/portfolio/?perspective=garden#/office/business?tab=estate">Estate workbench and official rule sources</a></p>
+    </section>
+    <section>
+      <h2>Financial records and family wealth</h2>
+      <p>Entity statements reconcile balances, income, cash movements and equity. Matched intercompany records are eliminated, currencies translated using entered rates, and exceptions reported. A separate family wealth perimeter replaces the business carrying investment with DCF equity rather than adding it twice. Dated wealth snapshots track AUM, flows and drawdown. Monthly entity forecasts allocate distributions, reinvestment, philanthropy, ventures and succession reserves.</p>
+      <p><a href="/portfolio/?perspective=counting-house#/office/finance">Financial statements, valuation and capital uses</a></p>
+    </section>
+    <section>
+      <h2>Investment selection and analytics</h2>
+      <p>The investment workspace solves continuous constrained allocations for two to six securities or funds, validates the full correlation matrix and reports infeasibility and numerical diagnostics. Sector screens, cash floors and exposure limits consume activated policy. Observed monthly records produce gross/net time-weighted returns, real returns, benchmark comparison, Sharpe, drawdown, historical VaR and linked attribution. Seeded correlated projections include fees, gains-tax assumptions, spending, illiquidity and dated generation transfers.</p>
+      <p><a href="/portfolio/?perspective=counting-house#/office/simulation">Portfolio construction and scenarios</a> · <a href="/portfolio/?perspective=counting-house#/office/stochastic">Stochastic process lab</a></p>
+    </section>
+    <section>
+      <h2>Running the office</h2>
+      <p>Obligations have owners, dates, independent recurring occurrences and completion evidence. Provider quotes produce SFO/MFO cost comparisons. Grant and venture requests move through diligence, linked governance approval, budget commitment and externally evidenced payment/refund records. The board pack reads saved module inputs and flags missing or invalid data.</p>
+      <p><a href="/portfolio/?perspective=birdhouse#/office/relationships">Birdhouse relationships</a> · <a href="/portfolio/?perspective=birdhouse#/office">Operations and board reporting</a> · <a href="/portfolio/?perspective=birdhouse#/office/philanthropy">Philanthropy and next-generation capital</a></p>
+    </section>
+    <section>
+      <h2>Data and evidence</h2>
+      <p>Example inputs are fictional until populated and reviewed. A source register entry is not a claim that a team assignment has been selected. The case workspace validates saved records and supports portable case packs. Reports preserve assumptions and input snapshots. The platform runs locally in the browser; it does not execute payments, trades, legal transfers or authenticated approvals.</p>
+      <p><a href="/portfolio/?choose-profile=1#/office/home">Account and role entry</a> · <a href="/portfolio/#/open-source">Open-source attribution</a></p>
+    </section>
+  </main>
+  <footer class="site-footer narrative-footer">
+    <div class="footer-story">
+      <a class="footer-brand" href="/"><img class="brand-seal" src="/assets/brand/logo.svg" width="28" height="28" alt="" aria-hidden="true"> ProjectGoldenBird</a>
+      <p>Platform methods for the three houses and the shared record set.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/explain/lore.html">Lore</a>
+      <a href="/#doors">Enter</a>
+      <a href="/login.html">Login</a>
+      <a href="/garden/">The Garden archive</a>
+      <a href="/portfolio/#/open-source">Open-source credits</a>
+      <a href="https://github.com/Kartavya-Jharwal/ProjectGoldenBird">Source on GitHub</a>
+    </nav>
+    <p class="footer-disclosure">ProjectGoldenBird · Forked from FamilyBizness, retaining all upstream AGPL, GPL and MIT donor licences and provenance records. Analysis is structured for adviser review and does not constitute regulated investment, tax or legal advice. <a href="/portfolio/#/open-source">Donor licences &amp; manifest</a>.</p>
+  </footer>
+</body>
+</html>

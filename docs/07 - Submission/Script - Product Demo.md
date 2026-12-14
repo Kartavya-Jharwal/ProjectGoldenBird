@@ -4,7 +4,7 @@ Presenter-ready walkthrough: **5 minutes 20 seconds**. Facts follow [Identity](.
 
 ## 1–3. Landing, login and Stewardship — 1 minute 5 seconds
 
-**On screen:** Landing `/` → **Let's log in** → choose **Family Patriarch** → `#/office/case`. Keep the landing to one line, briefly show the roles, then scroll through Stewardship.
+**On screen:** Landing `/` → **Login** (`/login.html`) → choose **Family Patriarch** → `#/office/home`. Keep the landing to one line, briefly show the roles, then open Stewardship (`#/office/overview`) from the Counting House rail.
 
 **Say:**
 

@@ -1,0 +1,14 @@
+/**
+ * ProjectGoldenBird type loading — pairs with tokens.css.
+ * Display / Garden: Linden Hill (Adobe Fonts kit + Fontsource CDN fallback).
+ * Body UI: Atkinson Hyperlegible Next (Google Fonts variable).
+ * Brand seal: Golden Bird SVG (`assets/brand/logo.svg`); wordmark uses Linden Hill.
+ *
+ * Load via <link rel="stylesheet"> (apps/web serves this file; Counting House
+ * inlines the same three URLs in index.html). Do not @import this file into a
+ * Vite/PostCSS CSS bundle after other rules — remote @import must come first.
+ */
+
+@import url("https://use.typekit.net/men5csl.css");
+@import url("https://cdn.jsdelivr.net/fontsource/css/linden-hill@5.3.0/index.css");
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap");

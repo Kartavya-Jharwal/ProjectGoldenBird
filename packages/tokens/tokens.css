@@ -32,13 +32,17 @@
   --design-dark-success: 72 46% 41%;
   --design-dark-warning: 45 82% 45%;
   --design-dark-info: 210 47% 50%;
-  --design-font-sans: "Inter Variable", "Inter", "Rubik Arabic", ui-sans-serif, system-ui, sans-serif;
-  --design-font-serif: "Merriweather", "Rubik Arabic", ui-serif, Georgia, serif;
+  /* Body UI: Atkinson Hyperlegible Next (variable). Display / Garden: Linden Hill. Brand mark: local Inter. */
+  --design-font-sans: "Atkinson Hyperlegible Next", "Rubik Arabic", ui-sans-serif, system-ui, sans-serif;
+  --design-font-serif: "linden-hill", "Linden Hill", "Rubik Arabic", ui-serif, Georgia, serif;
+  --design-font-display: "linden-hill", "Linden Hill", "Rubik Arabic", ui-serif, Georgia, serif;
+  --design-font-brand: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --design-font-garden: "linden-hill", "Linden Hill", "Rubik Arabic", ui-serif, Georgia, serif;
   --design-font-mono: "JetBrains Mono", "Rubik Arabic", ui-monospace, monospace;
   /* Financial workspace composition. Surfaces still read the active host theme. */
   --design-metric-size: clamp(1.375rem, 2.1vw, 1.875rem);
   --design-metric-tracking: -0.035em;
-  --design-chart-tick-gap: 112; /* Minimum labelled interval in CSS pixels. */
+  --design-chart-tick-gap: 120; /* Minimum labelled interval in CSS pixels — keeps axis labels from colliding. */
   --design-overview-fill-strong: 0.52;
   --design-overview-fill-mid: 0.32;
   --design-overview-fill-floor: 0.12;
@@ -177,8 +181,10 @@
   --gradient-earth-input: linear-gradient(90deg, var(--design-chart-dark-4), var(--design-chart-dark-3) 55%, var(--design-chart-light-2));
 
   /* Typography */
-  --font-display: var(--design-font-sans);
+  --font-display: var(--design-font-display);
   --font-body: var(--design-font-sans);
+  --font-brand: var(--design-font-brand);
+  --font-garden: var(--design-font-garden);
   --font-size-hero: clamp(2.75rem, 6vw, 4.5rem);
   --font-size-h1: clamp(1.75rem, 3vw, 2.25rem);
   --font-size-h2: clamp(1.25rem, 2vw, 1.5rem);
@@ -283,4 +289,19 @@
   --garden-link: var(--design-chart-dark-5);
   --garden-rule: var(--design-chart-dark-3);
   --garden-entry: var(--design-chart-dark-8);
+}
+
+/* Angan's drafting surface uses the dark chart palette in both office themes. */
+[data-angan] #thread-stage {
+  --garden-network: hsl(var(--design-dark-bg));
+  --garden-text: var(--color-foam);
+  --garden-wire: var(--design-series-dark-8);
+  --garden-gold: var(--color-brass-soft);
+  --garden-gold-bright: var(--color-foam);
+  --garden-entry: var(--design-chart-dark-8);
+  --garden-link: var(--design-chart-dark-1);
+  --garden-study: var(--design-chart-dark-5);
+  --garden-rule: var(--design-chart-dark-3);
+  --garden-paper: var(--design-chart-dark-6);
+  --garden-case: var(--design-chart-dark-7);
 }

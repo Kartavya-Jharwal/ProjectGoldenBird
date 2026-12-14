@@ -1,3 +1,4 @@
+import { confirmAction } from "@/components/confirm-action";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   getAccounts,
@@ -731,16 +732,16 @@ export function MappingStepUnified() {
     saveTemplateMutation.mutate(buildTemplatePayload(generateId()));
   }, [buildTemplatePayload, saveTemplateMutation, templateName, t]);
 
-  const handleDeleteTemplate = useCallback(() => {
+  const handleDeleteTemplate = useCallback(async () => {
     if (!state.selectedTemplateId || state.selectedTemplateScope !== "USER") {
       return;
     }
     if (
-      // A native dialog draws its own text: no bidi isolation marks.
-      !window.confirm(
+      !await confirmAction(
         stripBidiControls(
           t("activity:import.template.deleteConfirm", { name: templateName || localMapping.name }),
         ),
+        t("common:delete"),
       )
     ) {
       return;

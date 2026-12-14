@@ -4,19 +4,22 @@ Product facts: [Identity](../00%20-%20Canonical/Identity.md). Requirement contra
 
 ## Application ownership
 
-The existing React host in `apps/portfolio` owns the planning application. `apps/web` supplies the public entry and static packaging. The application starts at `/office/case`; all six pillar workspaces are reachable from that case. No donor server is needed at runtime. The studio remains an optional presentation surface, not evidence that a requirement is complete.
+The existing React host in `apps/portfolio` owns the planning application. `apps/web` supplies the public entry and static packaging. Role entry lands at `/office/home` via `/login.html` → `/portfolio/?choose-profile=1#/office/home`. Pillar workspaces are reachable from home and the three house rails. No donor server is needed at runtime. The studio remains an optional presentation surface, not evidence that a requirement is complete.
 
 | Route | Working capability and principal owner |
 |---|---|
-| `/office/case` | Case identity, saved-data readiness and validated multi-module case-pack export/restore; `case-model.ts` |
-| `/office/governance` | Participants, RACI, distinct approval records, entity ownership/control, continuity dependencies and dated readiness actions; `governance-model.ts`, `governance-structures.ts` |
+| `/office/home` | Bird's-eye financial overview after role selection |
+| `/office/case` | Case identity, saved-data readiness and validated multi-module case-pack export/restore (leaders); `case-model.ts` |
+| `/office/business` (legacy `/office/governance` redirects here) | Participants, RACI, distinct approval records, entity ownership/control, continuity dependencies and dated readiness actions; `governance-model.ts`, `governance-structures.ts` |
 | `/office/sources` | Exact selected excerpts, source identity, interpretation, assumption basis and named review |
 | `/office/policy` | Typed executable constraints, explicit activation revision and frozen source snapshots; source changes invalidate active policy |
 | `/office/business?tab=estate` (legacy `/office/estate` redirects) | Scoped English-law IHT rule packs, cash-gift chronology, exemptions/reliefs, residence taper, trust lifecycle and timed liquidity; `estate-iht-model.ts` |
-| `/office/business?tab=financials` (legacy `/office/finance` redirects) | Entity statements, matched eliminations, FX bridges, reconciliations, DCF/multiple sensitivity, family wealth perimeter, dated AUM history and cash forecasts; `finance-book-model.ts` |
+| `/office/finance` (legacy financials tab redirects here) | Entity statements, matched eliminations, FX bridges, reconciliations, DCF/multiple sensitivity, family wealth perimeter, dated AUM history and cash forecasts; `finance-book-model.ts` |
 | `/office/simulation` | Security/correlation inputs, constrained continuous allocation, screens, explicit stress, observed-period performance/attribution, correlated projections and dated generation transfers |
 | `/office` | Family calendar: agenda/week views, timed council/member meetings, participants, location, agenda, obligations and recurrence |
-| `/office/business` | Family business: day-to-day task list/detail, provider costs and board reports; Estate planning and Financial reports are sub-tabs |
+| `/office/business` | Governance by default, constitution, estate and operational work |
+| `/office/tasks` | Delegated tasks, dependencies and project progress |
+| `/office/relationships` | Birdhouse relationship book |
 | `/office/philanthropy` | Grant/venture diligence, linked governance approval, budget commitment and evidenced payment/refund ledger |
 
 ## Shared data and enforcement
@@ -76,7 +79,7 @@ Calendar retains the Cal.diy-derived week/agenda structure and adds timed counci
 - Ten focused operations/meeting tests passed, including backward-compatible register decoding, chronological week selection, meeting time/zone/participant validation and recurrence retaining meeting details.
 - Frontend TypeScript and production build passed. Existing upstream sourcemap/annotation and bundle-size warnings remain.
 - `ci/verify-profile-integration.cjs` passed: add a business task and see it in Calendar; save/reload/reopen a timed family meeting; filter participants; navigate mobile Estate/Financial tabs; check viewport overflow and page errors.
-- Desktop light/dark and mobile calendar/estate screens were inspected. The estate holding list opens its existing editor. A long valuation-load button was made to wrap within the mobile card. Legacy estate/financial routes redirect to the corresponding Family business tab.
+- Desktop light/dark and mobile calendar/estate screens were inspected. The estate holding list opens its existing editor. A long valuation-load button was made to wrap within the mobile card. The legacy estate route opens the estate tab. The financials tab opens Finance.
 - This pass changes the local frontend. It does not claim a public deployment.
 
 
@@ -86,7 +89,7 @@ The supplied Assignment 1 material has been selected and ported into the fiction
 
 Choose **Project Golden Bird** in the existing profile chooser, or **Open Golden Bird case** from the family workspace. The dedicated profile seeds adopted clauses, ownership/group structure, governance workflows and continuity tasks, reconciled GBP accounts/forecasts, estate and trust scenarios, investment/performance assumptions, provider-cost comparisons, constitutional checks and an office calendar. Initialization fills missing modules once; it does not overwrite saved edits or change other profiles.
 
-Family business now has Governance & succession, Constitution linkage, Estate planning, Day-to-day operations and Financial reports tabs. Existing workspaces are embedded without nested shells. Constitution linkage opens direct operating checks, then the source register and optional generic rule drafts. The adopted cash waterfall is not encoded as an AUM withdrawal cap, and weighted owner approval is not reduced to a number of approvers.
+Family business now has Governance & succession, Constitution linkage, Estate planning, Day-to-day operations and a link to Financial reports. Existing workspaces are embedded without nested shells. Constitution linkage opens direct operating checks, then the source register and optional generic rule drafts. The adopted cash waterfall is not encoded as an AUM withdrawal cap, and weighted owner approval is not reduced to a number of approvers.
 
 `golden-bird-rules.ts` evaluates the adopted cash safeguards and reserved-decision rules. The English-law dividend-profit capacity gate accompanies the constitutional funding tests. Applying a dividend budget atomically updates the existing holding-company forecast rows and the saved multi-generation spending assumption through the case-import boundary. A recorded decision review becomes evidence in the same operations log and board report. Changed source wording disables the adopted binding until reconciled. Both check inputs are included in portable case packs and board-input snapshots.
 
@@ -98,3 +101,9 @@ The calendar shares those operations records, including Council, Board, Assembly
 Thirteen focused tests passed across population, model/restore and profile files. They cover reconciled accounts, estate calculation, portable export/restore, preserved edits, transactional rollback, currency conversion, cash allocation/profit capacity, conflict-aware voting and source-binding invalidation. The integration compiler and production build passed with the existing upstream sourcemap/annotation and bundle-size warnings.
 
 `ci/verify-golden-bird.cjs` passed the populated-profile journey: governance defaults; profit-capacity blocking; cash waterfall into the financial forecast; conflict recusal; decision-review logging; estate ownership/valuation refresh; board export; Council calendar; mobile layout; and persistence after reload. Desktop and mobile screenshots were inspected for readable controls and labels. This is local verification, not a public deployment.
+
+## Relationship book and spending
+
+The `view` query selects People, Companies, Pipeline, Inbox, Work or Contracts. The `record` and `deal` parameters open details. The CRM stores relationship metadata, activity, views and opportunities alongside the shared office records. Meetings use the office calendar. Garden references identify the underlying mandate or evidence. The case pack carries CRM and employee data. Linked writes check for stale data and attempt rollback on failure.
+
+The pipeline includes existing grant and venture requests. Diligence and a recorded governance decision precede a capital commitment. Finance shows committed and paid amounts separately. Purchasing checks supplier eligibility and the selected company's monthly operating forecast, requires another role to decide and matches invoices against the outstanding order. These checks assume the forecast amount is available for allocation. An invoice does not move cash.

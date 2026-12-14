@@ -21,6 +21,8 @@ The prepared office uses the [Smith Family Constitution](../00%20-%20Canonical/S
 
 ## Source lifecycle
 
+The [Garden design](../04%20-%20Design/Design.md#angan-and-curriculum) maps shared resource IDs in `resources.js` to archive entries, graph nodes, syllabus weeks, references and reading room records. Practitioner publications and academic sources share IDs across the syllabus, bibliography and resource index. Family records for the same episode link directly to each other. Annotations of its source form a separate group of cross-references. Each event links its collection entries to source annotations, related subjects and previous events. The reading room appends dated review, archive and restoration reasons to each record. The supplied Project Golden Bird Family Constitution provides the article headings. Article 5 maps to reserved decisions and Article 7 to distributions in `golden-bird-rules.ts`. The charter node opens the existing constitution workspace. In `arbor.js`, collection and article IDs determine branch membership. Routing junctions have no archive identity and stay out of the resource count. The section IDs in `volumes.js` connect the supplied manuscripts to course weeks and related readings in `resources.js`. These links express editorial relationships. The Family Business Field volumes II and IV guide the weekly exercises. `readings.js` holds the external sources, linked by week and jurisdiction.
+
 The source register records document identity, section, selected text, interpretation, target, units/basis and local review. Constitution packs hold adopted parameters and select the active pack per profile. A missing, changed or unreviewed source cannot silently pass as the current binding. The generic typed-rule workflow separately freezes its own activated source revision.
 
 The cash waterfall applies to remaining distributable cash after its safeguards; it is not an AUM withdrawal cap. Reserved owner approval uses eligible disinterested voting rights, while quorum uses eligible voter headcount and branch representation. Those scopes remain separate from generic number-of-approver rules and applicable company instruments.
@@ -82,7 +84,13 @@ The current navigation and role contract supersedes older tab/dropdown descripti
 
 ## Current content and provenance
 
-Calendar samples and the prepared case now include the same labelled annual SFO review diary, including December and January. Cash-gift examples live in the Estate Planning ledger. Financial Statements has a dedicated route over the shared saved financial book; accounting connections remain planned. IPS art/culture classifications distinguish operating expenses, investments and grants. Source and license details remain in the distributed donor manifest: [content and provenance register](../design/content-and-provenance.md).
+Calendar samples and the prepared case now include the same labelled annual SFO review diary, including December and January. Cash-gift examples live in the Estate Planning ledger. The consolidated statements sit on Capital with the umbrella holding company, over the shared saved financial book. Accounting connections remain a step an admin configures. IPS art/culture classifications distinguish operating expenses, investments and grants. Source and license details remain in the distributed donor manifest: [content and provenance register](../design/content-and-provenance.md).
 
 
 Navigation/profile glyphs: Reicon direct SVG factories → shared navigation config and navigation controls. Source and retained MIT notice are linked on About. Main history fill density is controlled solely by the canonical opacity tokens. [Navigation glyphs](../design/navigation-and-settings.md#navigation-glyphs).
+
+Display currency and interaction controls → frontend `features/family-office/display-money.ts`, `currency-picker.tsx`, `metric-grid.tsx`, `pages/layouts/navigation/nav-tip.tsx` and `components/confirm-action.tsx`. See [Architecture](Architecture.md) and [Design](../04%20-%20Design/Design.md).
+
+## Birdhouse
+
+[Relationship and spending flows](Integration%20-%20Family%20Office%20Workspaces.md#relationship-book-and-spending) run through `relationship-crm-page.tsx`, `birdhouse-finance.ts` and `birdhouse-purchasing.ts`. The screen and model checks live in `birdhouse-screen.test.tsx` and `birdhouse.test.ts`.

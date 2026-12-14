@@ -4,10 +4,10 @@
 @import "./themes/generated/themes.css";
 @plugin "@tailwindcss/typography";
 @source "../../../packages/ui/src";
-/* Fonts - using variable fonts where available for best performance */
-/* Inter (sans) - variable font: single file for all weights */
+/* Linden Hill + Atkinson load via <link> in index.html (not mid-bundle @import).
+   Local Inter kept for theme fallbacks; brand seal is SVG (brand-mark.svg) */
 @import "@fontsource-variable/inter";
-/* Merriweather (serif) - selective weights for body/heading use */
+/* Merriweather kept as a counting-house theme fallback */
 @import "@fontsource/merriweather/400.css";
 @import "@fontsource/merriweather/400-italic.css";
 @import "@fontsource/merriweather/700.css";
@@ -617,6 +617,26 @@ body.qr-scan-active > :not(.qr-overlay) * {
 body.qr-scan-active > .qr-overlay {
   visibility: visible;
   pointer-events: auto;
+}
+
+.office-skip-link {
+  position: absolute;
+  z-index: 80;
+  inset: var(--space-3, 0.75rem) auto auto var(--space-3, 0.75rem);
+  transform: translateY(calc(-1 * var(--space-9, 4rem)));
+  padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 0.35rem);
+  text-decoration: none;
+  font-size: var(--font-size-small, 0.875rem);
+}
+.office-skip-link:focus,
+.office-skip-link:focus-visible {
+  transform: none;
+  outline: 3px solid var(--ring, var(--foreground));
+  outline-offset: 2px;
 }
 
 /* Match the desktop floating bar's compact height on mobile in landscape.

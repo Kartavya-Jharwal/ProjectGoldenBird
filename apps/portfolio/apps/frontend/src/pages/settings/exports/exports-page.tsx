@@ -14,7 +14,7 @@ export default function ExportSettingsPage() {
     );
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "FamilyBizness - Sample Snapshot.json";
+    anchor.download = "Golden Bird - Sample Snapshot.json";
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }

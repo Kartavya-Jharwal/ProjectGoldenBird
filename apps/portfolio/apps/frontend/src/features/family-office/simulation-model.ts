@@ -12,7 +12,7 @@ export const simulationSchema = z.object({
   transferYear: z.number().int().min(1).max(90), transferCost: z.number().min(0).max(1e12), stress: z.number().min(-90).max(0),
 }).refine(p => p.currentEquity + p.currentBonds <= 100, "Current equity and bonds must total at most 100%.");
 export type SimulationInput = z.infer<typeof simulationSchema>;
-export const simulationDefaults: SimulationInput = { currency:"GBP", sourceRef:"Fictional planning assumptions; replace with source clause and input provenance", seed: "familybizness-plan-01", years: 30, paths: 500, initial: 9500000, spending: 300000, reserve: 1000000, inflation: 2.5, fees: 0.6, taxDrag: 0.8, equityReturn: 7, bondReturn: 4, cashReturn: 2, equityVol: 18, bondVol: 6, correlation: 0.2, cashMin: 10, equityMax: 70, riskMax: 12, target: 5, currentEquity: 50, currentBonds: 35, excludeEquity: false, transferYear: 20, transferCost: 1000000, stress: -30 };
+export const simulationDefaults: SimulationInput = { currency:"GBP", sourceRef:"Fictional planning assumptions; replace with source clause and input provenance", seed: "familybizness-plan-01", years: 35, paths: 600, initial: 9_500_000, spending: 285_000, reserve: 1_100_000, inflation: 2.6, fees: 0.55, taxDrag: 0.75, equityReturn: 7.2, bondReturn: 3.8, cashReturn: 2.1, equityVol: 22, bondVol: 7, correlation: 0.18, cashMin: 10, equityMax: 70, riskMax: 14, target: 5.5, currentEquity: 52, currentBonds: 33, excludeEquity: false, transferYear: 18, transferCost: 1_400_000, stress: -35 };
 export function allocation(p: SimulationInput, equity: number, bonds: number) {
   const cash = 100 - equity - bonds;
   const expected = (equity * p.equityReturn + bonds * p.bondReturn + cash * p.cashReturn) / 100;

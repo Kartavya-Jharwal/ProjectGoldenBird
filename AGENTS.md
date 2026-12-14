@@ -1,6 +1,8 @@
 # Project GoldenBird — agent rules
 
-Read [`docs/00 - Canonical/Identity.md`](docs/00%20-%20Canonical/Identity.md) before inventing product facts. Lineage: [`docs/00 - Canonical/Lineage - FamilyBizness Fork.md`](docs/00%20-%20Canonical/Lineage%20-%20FamilyBizness%20Fork.md).
+Read [`docs/00 - Canonical/Identity.md`](docs/00%20-%20Canonical/Identity.md) before inventing product facts. Lineage: [`docs/00 - Canonical/Lineage - FamilyBizness Fork.md`](docs/00%20-%20Canonical/Lineage%20-%20FamilyBizness%20Fork.md). Vision: [`docs/00 - Canonical/Vision - ProjectGoldenBird.md`](docs/00%20-%20Canonical/Vision%20-%20ProjectGoldenBird.md).
+
+The vision's status note is the only place that separates what runs from what is pretotype. Write all other product prose in the present tense of the vision; don't scatter "preview", "planned" or "not implemented" hedges through it.
 
 ## What this is
 
@@ -35,15 +37,20 @@ Plain Markdown under `docs/` only. MkDocs and other documentation site generator
 
 ## Web preview and deploy
 
-- `apps/web` → Bun static site → `dist/` → GitHub Pages at <https://kartavya.tech/FamilyBizness/>.
-- Pages serves the **`gh-pages` branch** (built `dist/` only). Pushing `main` does not deploy. Build with `GITHUB_PAGES=1`, then force-push `dist/` to `gh-pages` (steps in `README.md`).
-- Brand-first hero; pillars after first viewport; cold-visit stubs only.
-- First visit asks once for the family surname (welcome dialog, `familybizness:family-name`); Settings → Data → "Wipe and restart demo" clears local and session storage.
+- `apps/web` → Bun static site → `dist/` → GitHub Pages (and secondary Cloudflare Pages pipeline).
+- Entry: lazy splash → Pehchaan hero slot → project context → closed model write-ups → four doors (Account, the Garden, the Counting House, Birdhouse).
+- Primary office is **Golden Bird Family Office** (`Golden Bird Holdings Ltd`). No landing surname chooser or custom-fork prompt; Settings → Data → "Wipe and restart office" clears local and session storage.
 
 ## Search, sharing and agent files
 
-- `apps/web/public/robots.txt`, `sitemap.xml`, `llms.txt` and `Fork - Setup Plan.md` ship at the site root. Keep URLs absolute to `https://kartavya.tech/FamilyBizness/`.
-- Sharing cards (Open Graph and Twitter) and JSON-LD live in `apps/web/src/index.html`; the portfolio has its own in `apps/portfolio/apps/frontend/index.html`. Card image: `assets/seo/open-graph.png` (1200×630), absolute URL.
+- `apps/web/public/robots.txt`, `sitemap.xml` and `llms.txt` ship at the site root.
+- Sharing cards (Open Graph and Twitter) and JSON-LD live in `apps/web/src/index.html`; the Counting House has its own in `apps/portfolio/apps/frontend/index.html`. Card image: `assets/seo/open-graph.png` (1200×630).
 - Redirect stubs (`login`, `splash`, `verify`, `legacy`) carry `noindex`.
+
+## Agent skills (optional toolchain)
+
+- **Repo:** [Matt Pocock skills](https://github.com/mattpocock/skills) under `.agents/skills/`; pin in `skills-lock.json`. Issue tracker, triage labels and domain docs: [`docs/agents/`](docs/agents/).
+- **This machine (Cursor):** **tstack** and **gstack** Core-10 live under the user skills folder; gstack checkout at `C:\Users\KJ\gstack` (re-run its `setup --host cursor` after upgrades).
+- **pstack:** marketplace plugin registered; local fallback under `%USERPROFILE%\.cursor\plugins\local\pstack`.
 
 Aligned with `CLAUDE.md` and `.cursor/rules/`.

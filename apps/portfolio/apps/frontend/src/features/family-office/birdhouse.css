@@ -1,0 +1,586 @@
+.bh-main {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--space-5);
+  padding-bottom: calc(var(--touch-target) * 3);
+}
+.bh {
+  color: var(--foreground);
+  font-size: var(--font-size-small);
+  min-width: 0;
+  max-width: 100%;
+}
+.bh :where(button, summary) {
+  cursor: pointer;
+}
+.bh button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.bh :where(button, summary, input, select, textarea, a):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+.bh :where(svg) {
+  width: 1.08em;
+  height: 1.08em;
+  flex-shrink: 0;
+  stroke-width: 1.8;
+}
+.bh-row,
+.bh-button,
+.bh-badge,
+.bh-icon,
+.bh-avatar,
+.bh-tabs button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.bh-row {
+  flex-wrap: wrap;
+}
+.bh h1,
+.bh h2 {
+  font-size: var(--font-size-h2);
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+  overflow-wrap: anywhere;
+}
+.bh h3 {
+  font-weight: 600;
+  margin-top: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+.bh p,
+.bh small {
+  /* Muted-only body copy fails the contrast gate on wash / card surfaces. */
+  color: color-mix(in srgb, var(--foreground) 76%, var(--muted-foreground));
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.bh small {
+  display: block;
+  font-size: 0.9em;
+}
+.bh-card p,
+.bh-card small,
+.bh-map-node small,
+.bh-inset p,
+.bh-inset small {
+  color: color-mix(in srgb, var(--foreground) 80%, var(--muted-foreground));
+}
+.bh .bh-late,
+.bh [role="alert"] {
+  color: var(--destructive);
+}
+.bh [role="alert"],
+.bh > [role="status"] {
+  padding: var(--space-2) var(--space-3);
+  background: var(--muted);
+  border-radius: var(--control-radius);
+}
+.bh-heading {
+  margin-bottom: var(--space-4);
+}
+.bh-divider {
+  width: 1px;
+  height: 1em;
+  background: var(--border);
+  margin-inline: var(--space-1);
+}
+.bh-button,
+.bh-icon,
+.bh select,
+.bh-search,
+.bh-form :is(input:not([type="checkbox"]), textarea) {
+  border: 1px solid var(--border);
+  border-radius: var(--control-radius);
+  min-height: calc(var(--space-4) * 2.25);
+  background: var(--card);
+  color: var(--card-foreground);
+  padding: var(--space-1) var(--space-3);
+  max-width: 100%;
+  min-width: 0;
+}
+.bh .bh-button,
+.bh-icon {
+  justify-content: center;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+.bh .bh-icon {
+  padding: var(--space-2);
+  border-color: transparent;
+  background: transparent;
+}
+.bh :is(.bh-icon, .bh-button, .bh-card, tbody tr, button.bh-item, .bh-tabs button):hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.bh .bh-primary,
+.bh .bh-primary:hover {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+.bh .bh-primary:hover {
+  opacity: 0.86;
+}
+.bh-tabs {
+  display: flex;
+  overflow: auto;
+  border-bottom: 1px solid var(--border);
+}
+.bh-tabs button {
+  padding: var(--space-3);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  color: var(--muted-foreground);
+}
+.bh-tabs button[aria-pressed="true"] {
+  border-color: var(--foreground);
+  color: var(--foreground);
+  font-weight: 600;
+}
+.bh-count,
+.bh-badge {
+  font-size: 0.92em;
+  background: color-mix(in srgb, var(--muted) 55%, var(--card));
+  color: color-mix(in srgb, var(--foreground) 88%, var(--muted-foreground));
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--control-radius);
+  width: max-content;
+}
+.bh-count {
+  padding-block: 0;
+  border-radius: var(--design-radius-pill);
+}
+.bh-toolbar {
+  padding-block: var(--space-3);
+}
+.bh-search {
+  flex-wrap: nowrap;
+  flex: 1 1 12rem;
+  max-width: 22rem;
+}
+.bh-search input {
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+}
+.bh-search:focus-within {
+  outline: 1px solid var(--ring);
+}
+.bh-fields {
+  position: relative;
+}
+.bh-fields > div {
+  position: absolute;
+  top: 100%;
+  inset-inline-end: 0;
+  padding: var(--space-3);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  width: 12rem;
+  box-shadow: var(--popup-shadow);
+  border: 1px solid var(--border);
+  border-radius: var(--popup-radius);
+  z-index: 3;
+}
+.bh-fields label,
+.bh-form fieldset label {
+  padding-block: var(--space-1);
+}
+.bh-mobile-list {
+  display: none;
+}
+.bh-scroll {
+  overflow: auto;
+  max-height: calc(100dvh - 15rem);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+}
+.bh table {
+  min-width: 100%;
+  text-align: start;
+  white-space: nowrap;
+  border-spacing: 0;
+}
+.bh :is(th, td) {
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  padding: var(--space-2) var(--space-3);
+  height: var(--touch-target);
+}
+.bh th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  color: color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground));
+  font-weight: 500;
+  background: var(--card);
+}
+.bh th + th,
+.bh td + td {
+  border-inline-start: 1px solid var(--border);
+}
+.bh :is(td, th) .bh-row {
+  flex-wrap: nowrap;
+}
+.bh td:nth-child(4) {
+  max-width: 13rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.bh-name {
+  font-weight: 550;
+  flex: 1;
+}
+.bh-star {
+  opacity: 0.5;
+}
+.bh-star[aria-pressed="true"],
+.bh-star:hover {
+  opacity: 1;
+}
+.bh-avatar {
+  justify-content: center;
+  width: 2.15em;
+  height: 2.15em;
+  font-weight: 600;
+  font-size: 0.88em;
+  border-radius: var(--design-radius-pill);
+  flex: none;
+}
+.bh [data-tone] {
+  background: color-mix(in srgb, var(--bh-hue) 17%, var(--card));
+  color: var(--card-foreground);
+}
+.bh [data-tone="0"] {
+  --bh-hue: var(--chart-1);
+}
+.bh [data-tone="1"] {
+  --bh-hue: var(--chart-2);
+}
+.bh [data-tone="2"] {
+  --bh-hue: var(--chart-3);
+}
+.bh [data-tone="3"] {
+  --bh-hue: var(--chart-4);
+}
+.bh-link {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+  color: var(--foreground);
+}
+.bh-content,
+.bh-detail,
+.bh-form {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.bh-bulk {
+  padding: var(--space-2);
+  background: var(--muted);
+}
+.bh-board {
+  display: flex;
+  align-items: stretch;
+  overflow: auto;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  scroll-snap-type: x proximity;
+}
+.bh-board section {
+  flex: 1 0 min(14rem, 85%);
+  min-height: 45vh;
+  background: color-mix(in srgb, var(--muted) 42%, var(--card));
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3);
+  gap: var(--space-3);
+  scroll-snap-align: start;
+  color: var(--foreground);
+}
+.bh-board section > header,
+.bh-board section > h3 {
+  color: var(--foreground);
+}
+.bh-card,
+.bh-inset {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: var(--space-3);
+  border-radius: var(--card-radius);
+  display: grid;
+  gap: var(--space-2);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.bh-card[draggable="true"] {
+  cursor: grab;
+}
+.bh-card {
+  box-shadow: var(--card-shadow);
+}
+.bh-item {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-2) 0;
+  overflow-wrap: anywhere;
+}
+.bh-item > div:first-child {
+  flex: 1 1 13rem;
+  min-width: 0;
+}
+.bh-drawer {
+  position: fixed;
+  margin: 0 0 0 auto;
+  inset: 0;
+  max-height: none;
+  height: 100dvh;
+  width: min(100vw, 34rem);
+  max-width: 100%;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: var(--popup-shadow);
+  border-inline-start: 1px solid var(--border);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.bh-drawer::backdrop {
+  background: color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+.bh-inner {
+  min-height: 100%;
+  padding: var(--space-4) var(--space-5) var(--space-6);
+}
+.bh-inner > header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.bh-form > label,
+.bh-form > .bh-row > label {
+  display: grid;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: 0;
+}
+.bh-form footer {
+  justify-content: flex-end;
+  position: sticky;
+  bottom: 0;
+  padding-block: var(--space-3);
+  background: var(--background);
+}
+.bh-detail h3,
+.bh-form legend {
+  font-weight: 600;
+}
+.bh-event {
+  border-inline-start: 2px solid var(--border);
+  padding-inline-start: var(--space-3);
+}
+.bh-empty {
+  text-align: center;
+  padding: var(--space-6);
+  max-width: 28rem;
+  margin-inline: auto;
+  /* Muted-only text on a muted wash fails the contrast release gate. */
+  color: color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground));
+  line-height: 1.55;
+  border: 1px dashed var(--border);
+  border-radius: var(--card-radius);
+  background: color-mix(in srgb, var(--muted) 22%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bh-drawer[open] {
+    animation: bh-slide 0.22s ease-out;
+  }
+}
+@keyframes bh-slide {
+  from {
+    opacity: 0;
+    transform: translateX(8%);
+  }
+}
+@media (max-width: 640px) {
+  .bh-main {
+    padding: var(--space-3);
+    padding-bottom: calc(var(--touch-target) * 3);
+  }
+  .bh-toolbar .bh-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .bh-scroll {
+    display: none;
+  }
+  .bh-mobile-list {
+    display: grid;
+  }
+  .bh-mobile-list button {
+    width: 100%;
+    text-align: left;
+  }
+  .bh-mobile-list button > span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+  .bh-fields {
+    display: none;
+  }
+  .bh-tabs {
+    flex-wrap: wrap;
+  }
+  .bh-tabs button {
+    padding: var(--space-2);
+  }
+  .bh-form .bh-row > label {
+    flex-basis: 8rem;
+  }
+  .bh .bh-button,
+  .bh select {
+    min-height: var(--touch-target);
+  }
+}
+
+.bh-switch {
+  margin-block: var(--space-2) var(--space-4);
+}
+.bh-switch button {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--design-radius-pill);
+  color: var(--muted-foreground);
+}
+.bh-switch button[aria-pressed="true"] {
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: 600;
+}
+.bh-detail button {
+  text-align: start;
+}
+.bh-board section {
+  min-width: 0;
+}
+
+.bh-detail .bh-row {
+  overflow-wrap: anywhere;
+}
+.bh select {
+  text-overflow: ellipsis;
+}
+.bh-board .bh-card .bh-row {
+  flex-wrap: nowrap;
+}
+.bh-toolbar select {
+  max-width: 100%;
+}
+
+.bh-role,
+.bh-lede {
+  color: color-mix(in srgb, var(--foreground) 76%, var(--muted-foreground));
+  margin: 0 0 var(--space-3);
+  max-width: 48rem;
+  line-height: 1.55;
+}
+.bh-houses {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.bh-house {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  border: 1px solid var(--border);
+  border-radius: var(--control-radius);
+  padding: var(--space-1) var(--space-3);
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--foreground);
+}
+.bh-house:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.bh-kind {
+  display: block;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground));
+}
+.bh-map {
+  display: grid;
+  gap: var(--space-5);
+}
+.bh-map-group h3 {
+  margin-top: 0;
+  color: var(--foreground);
+  font-size: var(--font-size-body);
+}
+.bh-map-nodes,
+.bh-member-grid,
+.bh-goal-grid {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+.bh-map-node {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: start;
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  background: var(--card);
+  color: var(--card-foreground);
+  padding: var(--space-3);
+  min-width: 0;
+}
+.bh-map-node > span:nth-child(2) {
+  flex: 1;
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.bh-map-node small {
+  color: color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground));
+}
+.bh-map-node .bh-badge {
+  flex-shrink: 0;
+  max-width: 8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+.bh-map-edges .bh-item {
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: var(--space-3);
+  margin: 0;
+  gap: var(--space-3);
+}
+.bh-map-edges .bh-item small {
+  color: color-mix(in srgb, var(--foreground) 76%, var(--muted-foreground));
+}

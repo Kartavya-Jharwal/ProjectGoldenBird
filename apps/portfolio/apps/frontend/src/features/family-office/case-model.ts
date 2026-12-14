@@ -1,3 +1,6 @@
+import { crmSchema, crmKey } from "./birdhouse";
+import { relationshipKey, decodeRelationshipBook } from "./relationship-crm-model";
+import { stewardshipKey, decodeStewardship } from "./office-stewardship-model";
 import { officeReviewKey, officeReviewSchema } from "./office-review-model";
 import { constitutionRegistryKey, constitutionRegistrySchema } from "./constitution-pack-model";
 import { z } from "zod";
@@ -21,6 +24,9 @@ export type FamilyCase=z.infer<typeof caseSchema>;
 export const caseKey=(profile:string)=>`profile:${profile}:family-case:v1`;
 export const caseDefaults:FamilyCase={schema:1,family:"Illustrative family",business:"Illustrative operating company",description:"Hypothetical planning case. Replace with the team's selected family context and reviewed source excerpts.",basis:"hypothetical",sourceAssignments:"Not yet selected",currency:"GBP",asOf:"2026-11-02",preparedBy:"Project team"};
 export const caseModules=[
+  {id:"birdhouse",name:"Pipeline, interactions and contracts",route:"/office/relationships",key:crmKey,schema:crmSchema},
+  {id:"relationships",name:"Relationship book",route:"/office/relationships",key:relationshipKey,schema:z.unknown().transform(v=>decodeRelationshipBook(JSON.stringify(v)))},
+  {id:"stewardship",name:"Staff, milestones and evidence",route:"/office/tasks",key:stewardshipKey,schema:z.unknown().transform(v=>decodeStewardship(JSON.stringify(v)))},
   {id:"office-review",name:"Stewardship findings & source links",route:"/office/review",key:officeReviewKey,schema:officeReviewSchema},
   {id:"constitutions",name:"Constitution library & active rule parameters",route:"/office/business?tab=constitution",key:constitutionRegistryKey,schema:constitutionRegistrySchema},
   {id:"constitution-distribution",name:"Constitution cash waterfall",route:"/office/business?tab=constitution",key:(p:string)=>`profile:${p}:constitution-distribution:v1`,schema:distributionInputSchema},

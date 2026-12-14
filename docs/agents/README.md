@@ -1,0 +1,1 @@
+Agent-facing configuration for the Matt Pocock skill pack: issue tracker, triage labels, and domain-doc consumer rules.

@@ -14,10 +14,10 @@ import "./family-office.css";
 import "./navigation-settings.css";
 
 const blurbs: Record<string, string> = {
-  "The Garden": "Charter, investment policy, review, and the Nest.",
-  "The Counting House": "Capital, portfolio, and scenarios.",
-  Birdhouse: "Calendar, goals, relationships, and the office's work.",
-  "Golden Bird config": "Identity, appearance, records, and access.",
+  "The Garden": "Angan tree, curriculum, charter, IPS, review, and the Nest.",
+  "The Counting House": "Capital, liquidity, portfolio, statements, and scenarios.",
+  Birdhouse: "Relationships, goals, calendar, and day-to-day work.",
+  "Golden Bird config": "Office identity, appearance, records wipe/restart, and access.",
 };
 
 export default function OfficeHomePage() {
@@ -37,7 +37,7 @@ export default function OfficeHomePage() {
   try { reading=financialPicture(readFinanceBook(),market,pace); }
   catch(e) { problem=String(e); }
   const { shortMoney: money, money: exact } = useDisplayMoney(reading?.currency??"GBP");
-  if (!reading) return <main className="office-home"><p role="alert">Capital needs reconciliation. {problem}</p><Link to="/office/finance">Review financial statements</Link>{apps.map(app=><Link key={app.title} to={app.href}>{app.title}</Link>)}</main>;
+  if (!reading) return <main className="office-home"><p role="alert">The Counting House needs a clean book before the bird&apos;s-eye view can open.{problem ? ` ${problem}` : ""}</p><Link to="/office/finance">Open financial statements</Link>{apps.map(app=><Link key={app.title} to={app.href}>{app.title}</Link>)}</main>;
   const picture=reading;
   const shockLabel = `${market > 0 ? "+" : ""}${market}%`;
   return (

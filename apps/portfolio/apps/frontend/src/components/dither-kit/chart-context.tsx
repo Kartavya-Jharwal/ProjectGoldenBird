@@ -18,7 +18,7 @@ import type { Dimensions } from "./use-chart-dimensions"
 /** Which chart root a part is composed under — drives the boundary guards. */
 export type ChartType = "area" | "bar" | "line" | "pie" | "radar"
 
-export type ChartConfig = Record<string, { label?: string; color: DitherColor }>
+export type ChartConfig = Record<string, { label?: string; color: DitherColor; hideTooltip?: boolean; hideLegend?: boolean }>
 
 export type Margins = {
   top: number
@@ -380,20 +380,22 @@ export function useChartController({
     heading: (i, labelKey) =>
       labelKey ? String(data[i]?.[labelKey] ?? "") : null,
     itemsAt: (i) =>
-      configKeys.map((name) => {
-        const raw = data[i]?.[name]
-        return {
-          name,
-          label: config[name]?.label ?? name,
-          value: typeof raw === "number" ? raw : Array.isArray(raw) ? Number(raw[1]) : 0,
+      configKeys
+        .filter((name) => !config[name]?.hideTooltip)
+        .map((name) => {
+          const raw = data[i]?.[name]
+          return {
+            name,
+            label: config[name]?.label ?? name,
+            value: typeof raw === "number" ? raw : Array.isArray(raw) ? Number(raw[1]) : 0,
             range: Array.isArray(raw) ? [Number(raw[0]), Number(raw[1])] as [number, number] : undefined,
-          seed: seedOf(name),
-          dimmed: (() => {
-            const emphasis = selectedDataKey ?? focusDataKey
-            return emphasis !== null && emphasis !== name
-          })(),
-        }
-      }),
+            seed: seedOf(name),
+            dimmed: (() => {
+              const emphasis = selectedDataKey ?? focusDataKey
+              return emphasis !== null && emphasis !== name
+            })(),
+          }
+        }),
   }), [
     configKeys,
     config,

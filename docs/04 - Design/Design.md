@@ -29,11 +29,11 @@ They share one record set. One navigation tree feeds sidebar, search and role gu
 
 The Garden ranks second in development priority, immediately after the relationship CRM.
 
-Angan inherits the office theme. A patriarch can choose a family question, follow the numbered evidence trail and take a review question into the next meeting. Angan opens with a tree mark and a network of internal documents, external references and office shortcuts. Every strand joins two records. The data lake opens as a spreading network. Labels appear on zoom. The settings dropdown and selected resource open on the left. Focus funnels the same links through the family constitution, with the family's working records above and their evidence, course material and references below. Selecting a node highlights its direct relationships. Search and category filters update the visible record and relationship counts. The 16-week reader and searchable bibliography share their records with the graph.
+The office sidebar opens the archive, both volumes, curriculum and bibliography. Network, Threads and Tree retain the same resources and selection. Each point opens a summary with an expandable note and links to the original resource and adjacent notes. The index collapses to give the network the full width of the workspace. Angan inherits the office theme. The courtyard is where generations learn from each other. The resource index lets each reader enter through a family account, a course week, a primary source or a charter article. Angan opens with a tree mark and a network of internal documents, external references and office shortcuts. Every strand joins two records. The data lake opens as a spreading network. Labels appear on zoom. The settings dropdown and selected resource open on the left. Focus groups connections along repeatedly divided limbs and descending roots. A thicker limb carries more visible relationships. The same links flow through the family constitution, with the family's working records above and their evidence, course material and references below. Selecting a node highlights its direct relationships. Search and category filters update the visible record and relationship counts. The 16-week reader and searchable bibliography share their records with the graph.
 
 ## Tokens and components
 
-The shared source for colours, typography, spacing, geometry and chart roles is [tokens.css](../../packages/tokens/tokens.css). Portfolio's semantic UI components and theme take precedence when donor frontend code is adapted. Do not import a donor's global palette or another font pipeline. Labels, statuses and uncertainty must remain readable without depending on colour.
+The shared source for colours, typography, spacing, geometry and chart roles is [tokens.css](../../packages/tokens/tokens.css). Type loading is [fonts.css](../../packages/tokens/fonts.css): Linden Hill for headers, the ProjectGoldenBird wordmark and the whole Garden; Atkinson Hyperlegible Next for body UI; local Inter for the GB/FB roundel. Detail: [Typography note](../01%20-%20Notes/Typography%20-%20Linden%20Hill%20And%20Atkinson.md). Portfolio's semantic UI components and theme take precedence when donor frontend code is adapted. Do not import a donor's global palette or a third display face. Labels, statuses and uncertainty must remain readable without depending on colour.
 
 ## Working interactions
 
@@ -47,7 +47,7 @@ Use **AUM** for gross assets overseen by the office, **consolidated family capit
 
 ## Navigation and settings
 
-Primary navigation groups by perspective: Garden (charter tree), Counting House (capital and portfolio), Birdhouse (calendar, goals, ERP). After login, Home offers those offices. The rail lists the open office only. Golden Bird config holds the host settings pages. Detail: [navigation and settings](../design/navigation-and-settings.md).
+Primary navigation groups by perspective: Garden (charter tree), Counting House (capital and portfolio), Birdhouse (calendar, goals, ERP). After login, Home offers those offices. The sidebar shows the full nested tree. Golden Bird config holds the host settings pages. Detail: [navigation and settings](../design/navigation-and-settings.md).
 
 ## Release gates
 

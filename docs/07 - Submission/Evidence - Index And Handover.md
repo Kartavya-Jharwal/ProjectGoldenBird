@@ -23,4 +23,4 @@ Selected case and Assignment 1 excerpts; source-based interpretation of the fina
 
 ## Running the packaged platform
 
-`dist/` is the static build. In the source workspace, `bun run preview` serves it. A static web host can serve the same directory. The platform uses browser-local saved inputs and has no server database. The public entry is `index.html`; the main planning application is `/portfolio/#/office/case`. Use the release record and deployed `release.json` to identify the published build.
+`dist/` is the static build. In the source workspace, `bun run preview` serves it. A static web host can serve the same directory. The platform uses browser-local saved inputs and has no server database. The public entry is `index.html`; role login is `/login.html` → `/portfolio/?choose-profile=1#/office/home`. Use the release record and deployed `release.json` to identify the published build.

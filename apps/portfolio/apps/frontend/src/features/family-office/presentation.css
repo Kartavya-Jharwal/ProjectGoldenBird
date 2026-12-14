@@ -7,7 +7,7 @@
 .studio-topbar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding-bottom:var(--space-5);border-bottom:1px solid var(--studio-line)}
 .studio-wordmark{display:flex;align-items:center;gap:var(--space-3);font-weight:600;font-size:1.125rem;color:var(--studio-text);text-decoration:none}
 .studio-wordmark small{display:block;font-size:.58rem;font-weight:400;letter-spacing:.18em;color:var(--studio-muted);margin-top:var(--space-1)}
-.studio-monogram{display:grid;place-items:center;width:2.8rem;height:2.8rem;border:1px solid var(--studio-gold);color:var(--studio-gold);border-radius:var(--design-radius-control);font-family:var(--design-font-serif);font-size:1rem}
+.studio-monogram{display:block;width:2.8rem;height:2.8rem;border-radius:var(--design-radius-control);object-fit:contain}
 .studio-top-actions{display:flex;align-items:center;gap:var(--space-5)}
 .studio-live{display:flex;align-items:center;gap:var(--space-2);color:var(--studio-muted);font-size:.72rem;white-space:nowrap}
 .studio-live i{width:.4rem;height:.4rem;border-radius:50%;background:var(--studio-teal);box-shadow:0 0 0 .25rem color-mix(in srgb,var(--studio-teal) 12%,transparent)}

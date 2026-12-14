@@ -28,7 +28,7 @@ it("exports and restores a reconciled GBP composite without adding donor busines
   importCase(JSON.stringify(pack), next, "restored");
   const modules = familyOfficeModules();
   expect(consolidateBook(modules.book).errors).toEqual([]);
-  expect(modules.book.entities).toHaveLength(2);
+  expect(modules.book.entities.map(entity => entity.id)).toEqual(["holding", "business", "huf", "solutions", "property"]);
   expect(modules.case.basis).toBe("composite-assignment");
   expect(modules.governance.people.reduce((n, p) => n + p.voting, 0)).toBe(100);
   expect(constitutionTraceCurrent(next, "restored", "FO-CASH")).toBe(true);
@@ -40,7 +40,7 @@ it("keeps the cash basis and selected voting rule instead of stacking incompatib
   expect(result.blockers).toEqual([]);
   expect(result.allocations.permittedDividends).toBeCloseTo(result.distributableCash * .3);
   expect(familyOfficeConstitution.parameters.reservedOwnerPercent).toBe(75);
-  expect(familyOfficeSources.find(s => s.id === "FO-CASH")!.interpretation).toContain("not additional cash percentages");
+  expect(familyOfficeSources.find(s => s.id === "FO-CASH")!.interpretation).toContain("not total wealth");
 });
 it("routes the three added constitutions into actual operations, continuity and grant records", () => {
   const modules = familyOfficeModules(); const ids = new Set(familyOfficeSources.map(s => s.id));

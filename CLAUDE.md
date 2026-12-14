@@ -1,12 +1,12 @@
-# FamilyBizness — Claude / coding-agent rules
+# ProjectGoldenBird — Claude / coding-agent rules
 
 Mirror of project rules for Claude Code and similar agents. Keep aligned with `AGENTS.md` and `.cursor/rules/`.
 
 ## Product (canonical)
 
-See `docs/00 - Canonical/Identity.md` — do not redefine name, audience, form, or pillars elsewhere.
+See `docs/00 - Canonical/Identity.md` and `docs/00 - Canonical/Vision - ProjectGoldenBird.md` — do not redefine name, audience, form, or pillars elsewhere. The vision's status note is the only place that separates what runs from what is pretotype; write all other product prose in the present tense of the vision.
 
-FamilyBizness is a wealth platform for an SFO: estate + family-business financial affairs, multi-generational returns. MVP / live URL. Audience: patriarchs, family board, CEO/MDs. English law baseline for estate structuring.
+ProjectGoldenBird is a bespoke single-family office platform and modern family heirloom forked from FamilyBizness: **The Gift** (with **Pehchaan**), **the Garden (Angaan)**, **the Counting House**, **Birdhouse**, **the Nest**, **the Seal** and **the Commons** (AGPLv3). Primary office: **Golden Bird Family Office** (`Golden Bird Holdings Ltd`). Primary jurisdiction: India, with the UK and Singapore as rule packs.
 
 ## Build posture
 
@@ -33,7 +33,7 @@ Poor contrast and overlapping chart labels block release. Render and verify visu
 
 ## Cold visit (document / stubs)
 
-Legacy → login → splash → verification. See `docs/05 - Requirements/Auth Flow.md`.
+Lazy splash → Pehchaan hero → context → models → four doors. Legacy login/splash/verify stubs remain. See `docs/05 - Requirements/Auth Flow.md`.
 
 ## Commands
 
@@ -43,3 +43,19 @@ bun run dev      # apps/web
 bun run build    # → dist/
 bun run preview  # serve dist/
 ```
+
+## Agent skills
+
+### Issue tracker
+
+Issues live as markdown files under `.scratch/`. No pull requests. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Five default roles, each label equal to its name. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one glossary and `docs/adr/` when those files exist. Until then, product language comes from `docs/00 - Canonical/Identity.md` and the vision. See `docs/agents/domain.md`.
+
+Repo skills live under `.agents/skills/` (pin in `skills-lock.json`). Machine-local stacks: tstack, gstack Core-10, and Cursor `/add-plugin pstack`.

@@ -81,7 +81,7 @@ export function LoginPage() {
               />
             </div>
             <div className="space-y-2">
-              <CardTitle>FamilyBizness</CardTitle>
+              <CardTitle>Golden Bird Family Office</CardTitle>
               <CardDescription>{t("auth:login.description")}</CardDescription>
             </div>
           </CardHeader>

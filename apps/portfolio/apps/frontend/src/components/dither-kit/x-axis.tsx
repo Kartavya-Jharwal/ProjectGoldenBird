@@ -14,25 +14,29 @@ export function XAxis({
   const ctx = useChartPart("XAxis")
   if (!ctx.ready) return null
 
-  const gap = Number(getComputedStyle(document.documentElement).getPropertyValue("--design-chart-tick-gap"))
-  const visibleTicks = Math.max(1, Math.min(maxTicks, Math.floor(ctx.plot.width / gap)))
+  const gap = Number(getComputedStyle(document.documentElement).getPropertyValue("--design-chart-tick-gap")) || 112
+  const visibleTicks = Math.max(1, Math.min(maxTicks, Math.floor(ctx.plot.width / Math.max(gap, 96))))
   const step = Math.max(1, Math.ceil(ctx.dataLength / visibleTicks))
   const y = ctx.plot.height + tickMargin
+  // Keep labelled ticks from colliding when a long first/last label forces edge anchors.
+  const maxChars = ctx.plot.width < 360 ? 10 : 12
 
   return (
-    <g className="fill-current text-(length:--design-chart-label-size) text-muted-foreground">
+    <g className="office-chart-tick fill-current text-(length:--design-chart-label-size)">
       {ctx.data.map((row, i) => {
         if (i % step !== 0) return null
         const raw = dataKey ? row[dataKey] : i
         const fullLabel = tickFormatter ? tickFormatter(raw, i) : String(raw ?? "")
-        const label = fullLabel.length > 14 ? `${fullLabel.slice(0, 13)}…` : fullLabel
+        const label = fullLabel.length > maxChars ? `${fullLabel.slice(0, maxChars - 1)}…` : fullLabel
+        const isFirst = i === 0
+        const isLast = i === ctx.dataLength - 1
         return (
           <text
             // biome-ignore lint/suspicious/noArrayIndexKey: index is the stable x position
             key={i}
             x={ctx.xCenter(i) ?? 0}
             y={y}
-            textAnchor={i === 0 ? "start" : i === ctx.dataLength - 1 ? "end" : "middle"}
+            textAnchor={isFirst ? "start" : isLast ? "end" : "middle"}
             dominantBaseline="hanging"
             fill="currentColor"
           >
