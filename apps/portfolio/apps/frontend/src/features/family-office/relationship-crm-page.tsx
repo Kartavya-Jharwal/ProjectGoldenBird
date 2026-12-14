@@ -87,6 +87,7 @@ import {
   roleRelationshipBrief,
   type BirdhouseSection,
 } from "./relationship-crm-model";
+import { goalRouteLabel } from "./office-stewardship-model";
 import "./family-office.css";
 import "./birdhouse.css";
 
@@ -267,8 +268,14 @@ export function RelationshipWorkspace() {
   const section =
     labels.find((s) => s === requested) ??
     (labels.includes(defaultBirdhouseSection(role)) ? defaultBirdhouseSection(role) : labels[0]);
-  const [saved, setSaved] = useState<View>(baseView);
-  const view = saved.section === section ? saved : { ...baseView, section };
+  const workDefault = (to: Section): View => ({
+    ...baseView,
+    section: to,
+    // Year diary stays available under its own filter; first paint stays focused.
+    filter: to === "Work" ? "Open" : "All",
+  });
+  const [saved, setSaved] = useState<View>(() => workDefault(section));
+  const view = saved.section === section ? saved : workDefault(section);
   const [form, setForm] = useState<Action | null>(null);
   const [closed, setClosed] = useState(false);
   const [drag, setDrag] = useState("");
@@ -327,7 +334,7 @@ export function RelationshipWorkspace() {
     setForm(null);
     setError("");
     setSelected([]);
-    if (to !== section) setSaved({ ...baseView, section: to });
+    if (to !== section) setSaved(workDefault(to));
   }
   const show = (p: Party) => go(isCompany(p) ? "Companies" : "People", p.id);
   const openDeal = (d: Deal) => go("Pipeline", undefined, d.id);
@@ -1812,15 +1819,19 @@ export function RelationshipWorkspace() {
               ? ["task", "New task"]
               : ["person", "New person"];
   const activeWork = work
-    .filter(
-      (t) =>
-        !t.scenario &&
-        matches(t.title, t.owner, t.entity, t.task?.project, t.due) &&
-        (view.filter === "All" ||
-          (view.filter === "Mine" && t.owner === role) ||
-          view.filter === t.status ||
-          (view.filter === "Overdue" && t.status === "Open" && overdue(t.due))),
-    )
+    .filter((t) => {
+      if (t.scenario || !matches(t.title, t.owner, t.entity, t.task?.project, t.due)) return false;
+      const diary = t.id.startsWith("office-diary-");
+      if (view.filter === "Year diary") return diary;
+      // Keep the long illustrative diary off Open/Mine/etc.; All still shows everything.
+      if (diary && view.filter !== "All") return false;
+      return (
+        view.filter === "All" ||
+        (view.filter === "Mine" && t.owner === role) ||
+        view.filter === t.status ||
+        (view.filter === "Overdue" && t.status === "Open" && overdue(t.due))
+      );
+    })
     .sort((a, b) => a.due.localeCompare(b.due));
   const contracts = o.crm.agreements.filter((a) => matches(a.title, a.owner, a.reference, find(a.partyId)?.name));
   const listViews = o.crm.views.filter((v) => v.section === section);
@@ -1974,7 +1985,7 @@ export function RelationshipWorkspace() {
           >
             {(isDirectory
               ? ["All", "Mine", "Starred", "Overdue", "Quiet 90 days", "Archived"]
-              : ["All", "Mine", "Open", "Overdue", "Complete", "Cancelled"]
+              : ["Open", "Mine", "Overdue", "Complete", "Cancelled", "Year diary", "All"]
             ).map((k) => (
               <option key={k}>{k}</option>
             ))}
@@ -2016,7 +2027,7 @@ export function RelationshipWorkspace() {
             aria-label="Saved views"
             value={view.name}
             onChange={(e) => {
-              setSaved(listViews.find((v) => v.name === e.target.value) ?? { ...baseView, section });
+              setSaved(listViews.find((v) => v.name === e.target.value) ?? workDefault(section));
               setSelected([]);
             }}
           >
@@ -2091,10 +2102,12 @@ export function RelationshipWorkspace() {
                       </p>
                       {routeAllowed(goal.sourceRoute) ? (
                         <Link className="bh-link" to={goal.sourceRoute}>
-                          Open source workspace ↗
+                          Open {goalRouteLabel(goal.sourceRoute)} ↗
                         </Link>
                       ) : (
-                        <small>{goal.sourceRoute}</small>
+                        <small>
+                          {goalRouteLabel(goal.sourceRoute)} is not open for this role — switch in Account, or stay with Birdhouse work.
+                        </small>
                       )}
                     </article>
                   );

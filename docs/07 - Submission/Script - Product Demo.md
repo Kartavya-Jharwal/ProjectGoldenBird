@@ -22,13 +22,13 @@ Presenter-ready walkthrough: **5 minutes 20 seconds**. Facts follow [Identity](.
 
 > The Investment Policy Statement turns objectives, allocation ranges, liquidity and concentration limits into checkable rules. Each rule traces back to an article in the family constitution and its supporting source. The document workspace preserves revisions and review evidence. An obligation can then become a ticket with an owner, due date, status and approval evidence—creating an auditable chain from constitution, to policy, to document review, to accountable action.
 
-## 5. Calendar, tasks and goals — 40 seconds
+## 5. Birdhouse — calendar, tasks and goals — 40 seconds
 
-**On screen:** `#/office`: week → agenda → open a task. Finish at `#/goals`.
+**On screen:** Birdhouse (`?perspective=birdhouse`) → `#/office/relationships` or `#/office`: week → agenda → open a task. Finish at goals under Birdhouse.
 
 **Say (74 words):**
 
-> A calendar belongs in wealth management because investment reviews, board meetings, estate deadlines and liquidity events all require accountable decisions. Here meetings and responsibilities share one schedule, filterable by person, owner or entity. A task is editable: change its owner, date, priority, project, status or evidence. It can link a policy review to a meeting and a family-business project. Goals and milestones then show whether those daily actions advance the family's intergenerational objectives.
+> Birdhouse is the CRM and ERP perspective: people, relationships, calendar and delegated work on the same records as the Garden and the Counting House. A calendar belongs in wealth management because investment reviews, board meetings, estate deadlines and liquidity events all require accountable decisions. Meetings and responsibilities share one schedule. A task can link a policy review to a meeting and a family-business project. Goals and milestones show whether daily actions advance the family's intergenerational objectives.
 
 ## 6A. Capital, liquidity and connectors — 1 minute 5 seconds
 

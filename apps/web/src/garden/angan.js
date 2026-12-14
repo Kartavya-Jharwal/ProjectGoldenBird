@@ -38,8 +38,9 @@ function checkSession() {
 }
 window.addEventListener("storage", checkSession);
 window.addEventListener("pageshow", checkSession);
+const seal = '<img class="brand-seal" src="/assets/brand/logo.svg" width="40" height="40" alt="" aria-hidden="true">';
 if (!allowed) {
-  main.innerHTML = `<section class="gate"><h1>Angan · The Garden</h1>
+  main.innerHTML = `<section class="gate">${seal}<h1>Angan · The Garden</h1>
     <p>Choose a Family Patriarch, Family Board or Managing Director profile to enter the knowledge tree.</p>
     <a target="_top" href="${office}garden">Open the family office →</a></section>`;
 } else {
@@ -49,7 +50,6 @@ if (!allowed) {
 async function render() {
   const {nodes, weeks, articles, citation, noteKey, sourceLink} = await import("./resources.js");
   const params = new URLSearchParams(location.search);
-  const mark = '<span class="tree" aria-hidden="true">&#127795;</span>';
   main.innerHTML = '<section id="view"></section>';
   if (embedded) {
     main.addEventListener("click", event => {
@@ -65,10 +65,10 @@ async function render() {
     main.insertAdjacentHTML("beforeend", '<a data-standalone target="_blank" rel="noopener" aria-label="Open in new tab" class="detach" href="">↗</a>');
     main.querySelector(".detach").href = location.href;
   } else {
-    main.insertAdjacentHTML("afterbegin", `<details class="directory"><summary>Angan</summary>
+    main.insertAdjacentHTML("afterbegin", `<details class="directory"><summary>${seal} Angan</summary>
       <nav><a href="index.html">Graph</a><a href="archive.html">Archive</a><a href="volumes.html">Volumes</a>
       <a href="curriculum.html">Curriculum</a><a href="bibliography.html">Bibliography</a>
-      <a href="${office}home">Family office ↗</a></nav></details>`);
+      <a href="${office}home">Golden Bird Family Office ↗</a></nav></details>`);
   }
   const view = document.querySelector("#view");
   if (page === "index") {
@@ -78,7 +78,7 @@ async function render() {
     if (!params.has("node")) {
       const splash = document.createElement("button");
       splash.className = "splash";
-      splash.innerHTML = `<span>${mark}<b>Angan</b>The Garden · knowledge tree to the charter</span>`;
+      splash.innerHTML = `<span>${seal}<b>Angan</b>The Garden · knowledge tree to the charter</span>`;
       main.append(splash);
       function enter() {
         if (!splash.isConnected) return;

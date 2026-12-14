@@ -103,6 +103,7 @@ export function graph(view, nodes, office) {
     $("#settings").setAttribute("aria-expanded","false");
     panel.hidden = true;
     selected = null;
+    nodes.forEach(n => n.dot.classList.remove("outside-local"));
   }
   function inspect(node) {
     if (node.dot.hidden) {
@@ -125,6 +126,8 @@ export function graph(view, nodes, office) {
       <h3>Connected resources</h3><div class="related"></div>`);
     $(".excerpt").textContent = localStorage.getItem(noteKey(node)) || "";
     const related = [...node.neighbors].sort((a,b) => Number(Boolean(b.url))-Number(Boolean(a.url)));
+    const local = new Set([node, ...related]);
+    nodes.forEach(n => { n.dot.classList.toggle("outside-local", !local.has(n)); });
     related.forEach(other => {
       const link = document.createElement("button");
       link.textContent = other.url ? other.region + " / " + other.title : other.title;
@@ -191,6 +194,7 @@ export function graph(view, nodes, office) {
   $("#settings").onclick = () => {
     if ($("#settings").getAttribute("aria-expanded") === "true") return close();
     selected = null;
+    nodes.forEach(n => n.dot.classList.remove("outside-local"));
     $("#settings").setAttribute("aria-expanded","true");
     show("<h2>Graph settings</h2>" + kinds.map(k =>
       `<label class="${k}"><input type="checkbox" value="${k}" ${enabled.has(k) ? "checked" : ""}> ${k}</label>`).join("") +
@@ -354,8 +358,8 @@ export function graph(view, nodes, office) {
     const progress = reduced.matches ? 1 : smooth((time-start)/1600);
     const intro = reduced.matches ? 1 : Math.min(1,(time-opened)/3100);
     const hover = selected || byId.get(stage.querySelector(".dot:hover, .dot:focus-visible")?.dataset.id);
-    if (!focus && !reduced.matches && !hover && !drag) simulate();
-    if (!hover && !reduced.matches) angle += elapsed*.000088;
+    if (!focus && !reduced.matches && !hover && !drag && time - start < 2400) simulate();
+    if (focus && !hover && !reduced.matches) angle += elapsed*.000088;
     const aspect = height/width;
     const blend = initialBlend + (Number(mode === "focus")-initialBlend)*progress;
     currentBlend = blend;

@@ -142,6 +142,13 @@
   --color-sea-deep: #1a4f8c;
   --color-brass: hsl(var(--design-light-warning));
   --color-brass-soft: var(--design-chart-dark-3);
+  /* Cinematic opening + name-hero plane (ingested splash/hero v5) */
+  --color-opening-ink: #191b16;
+  --color-opening-paper: #f0ede4;
+  --color-opening-gold: #c4ad76;
+  --color-opening-muted: #a29e8e;
+  --color-opening-note: #eae5d7;
+  --color-opening-note-ink: #25271f;
   --garden-background: hsl(var(--design-dark-bg));
   --garden-surface: hsl(var(--design-dark-bg-raised));
   --garden-text: hsl(var(--design-light-bg));

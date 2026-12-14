@@ -297,14 +297,14 @@
     "calculation_note": "Calculation note",
     "calculation_notes": "Calculation notes ({{count}})",
     "backend_unavailable": "Backend unavailable",
-    "backend_load_error": "FamilyBizness could not load settings from the backend.",
+    "backend_load_error": "Golden Bird could not load settings from the backend.",
     "new_update_available": "New Update Available",
     "close_dialog": "Close dialog",
     "screenshot_alt": "Screenshot {{number}}",
     "downloading_update": "Downloading update...",
     "installing_update": "Installing update...",
-    "update_external_flatpak": "This copy of FamilyBizness was installed with Flatpak. Update it with Flatpak or your software center.",
-    "update_external_package_manager": "This installation can't be updated from within FamilyBizness. Update it the same way you installed it.",
+    "update_external_flatpak": "This copy of Golden Bird was installed with Flatpak. Update it with Flatpak or your software center.",
+    "update_external_package_manager": "This installation can't be updated from within Golden Bird. Update it the same way you installed it.",
     "update_failed": "Update failed. Please try again.",
     "remind_me_later": "Remind me later",
     "view_changelog": "View Changelog",
@@ -503,8 +503,8 @@
       "deleteLocked": "Unlock this profile again before deleting it.",
       "duplicateAccount": "This Connect account is already linked to another profile. Switch to that profile.",
       "accountMismatch": "Sign in with the Connect account originally linked to this profile.",
-      "teamChanged": "Your household has changed. Reconnect FamilyBizness Connect to continue.",
-      "rebind": "Reconnect FamilyBizness Connect to confirm this profile’s account and household."
+      "teamChanged": "Your household has changed. Reconnect Golden Bird Connect to continue.",
+      "rebind": "Reconnect Golden Bird Connect to confirm this profile’s account and household."
     }
   },
   "remove": "Remove",

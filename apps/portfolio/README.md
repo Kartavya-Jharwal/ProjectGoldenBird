@@ -1,6 +1,6 @@
 # Portfolio Prototype
 
-Combined static UI used by the parent preview shell. Product facts remain in the parent's [Identity](../../docs/00%20-%20Canonical/Identity.md).
+Combined static UI used by the parent preview shell — the Garden, the Counting House and Birdhouse on one record set. Product facts remain in the parent's [Identity](../../docs/00%20-%20Canonical/Identity.md).
 
 ```powershell
 bun install --linker hoisted

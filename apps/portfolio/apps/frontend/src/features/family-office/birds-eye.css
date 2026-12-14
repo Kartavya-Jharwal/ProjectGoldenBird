@@ -1,0 +1,233 @@
+/* Bird's-eye overview: KPI tiles, stewardship lights, and seed/history chart. */
+.office-eye {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.birds-eye-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.birds-eye-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-4);
+  color: var(--foreground);
+}
+
+.birds-eye-kpi-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-tight);
+  color: color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground));
+}
+
+.birds-eye-spark {
+  flex: 0 0 5.5rem;
+  width: 5.5rem;
+  height: 1.75rem;
+  color: var(--chart-1);
+}
+
+.birds-eye-spark--empty {
+  display: inline-block;
+  background: var(--muted);
+  border-radius: var(--design-radius-pill);
+}
+
+.birds-eye-kpi-value {
+  font-size: var(--design-metric-size);
+  font-weight: 600;
+  letter-spacing: var(--design-metric-tracking);
+  line-height: var(--line-height-tight);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.birds-eye-kpi-delta {
+  font-size: var(--design-chart-label-size);
+  color: color-mix(in srgb, var(--foreground) 82%, var(--muted-foreground));
+}
+
+.birds-eye-kpi-detail {
+  font-size: var(--design-chart-label-size);
+  line-height: var(--line-height-body);
+  color: color-mix(in srgb, var(--foreground) 72%, var(--muted-foreground));
+}
+
+.office-eye-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.birds-eye-trend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+.birds-eye-trend-head {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.birds-eye-trend-head h2 {
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+}
+
+.birds-eye-trend-head p,
+.birds-eye-seed-note {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-body);
+  color: color-mix(in srgb, var(--foreground) 72%, var(--muted-foreground));
+}
+
+.birds-eye-trend-chart {
+  height: var(--design-overview-chart-height);
+  min-height: 14rem;
+  min-width: 0;
+}
+
+.birds-eye-trend .recharts-cartesian-axis-tick-value,
+.birds-eye-trend .recharts-text {
+  fill: color-mix(in srgb, var(--foreground) 92%, var(--muted-foreground));
+}
+
+.birds-eye-lights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--design-radius-card);
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.birds-eye-lights-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.birds-eye-lights-head h2 {
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  letter-spacing: var(--letter-brand);
+}
+
+.birds-eye-lights-head a {
+  font-size: var(--design-chart-label-size);
+  color: color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground));
+  text-underline-offset: var(--space-1);
+}
+
+.birds-eye-lights ul {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.birds-eye-lights li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  background: color-mix(in srgb, var(--card) 88%, var(--background));
+}
+
+.birds-eye-lights li > div {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.birds-eye-light {
+  flex-shrink: 0;
+  width: var(--space-3);
+  height: var(--space-3);
+  margin-top: var(--space-1);
+  border-radius: var(--design-radius-pill);
+  background: var(--success);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 18%, transparent);
+}
+
+.birds-eye-lights [data-birds-eye-light="amber"] .birds-eye-light {
+  background: var(--warning);
+}
+
+.birds-eye-lights [data-birds-eye-light="red"] .birds-eye-light {
+  background: var(--destructive);
+}
+
+.birds-eye-light-label,
+.birds-eye-light-state,
+.birds-eye-light-limit {
+  font-size: var(--design-chart-label-size);
+  line-height: var(--line-height-tight);
+  color: color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground));
+  overflow-wrap: anywhere;
+}
+
+.birds-eye-lights strong {
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.birds-eye-light-limit {
+  display: none;
+}
+
+.birds-eye-lights li:hover .birds-eye-light-limit,
+.birds-eye-lights li:focus-within .birds-eye-light-limit {
+  display: block;
+}
+
+.office-eye .policy-dashboard {
+  border: 1px solid var(--border);
+  border-radius: var(--design-radius-card);
+  background: var(--card);
+}
+
+@media (max-width: 64rem) {
+  .office-eye-board {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 64rem) {
+  .birds-eye-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .birds-eye-kpis {
+    grid-template-columns: 1fr;
+  }
+}

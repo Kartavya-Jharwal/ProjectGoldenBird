@@ -1384,9 +1384,16 @@ hr {
 
 
 .garden-back {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     margin-block-end: var(--space-6);
     color: var(--garden-gold);
     font: 500 var(--font-size-small) var(--font-garden, var(--design-font-garden));
     text-underline-offset: var(--space-1);
+}
+.garden-back .brand-seal {
+    width: var(--space-5);
+    height: var(--space-5);
+    flex-shrink: 0;
 }

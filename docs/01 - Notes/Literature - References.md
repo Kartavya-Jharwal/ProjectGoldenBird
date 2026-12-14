@@ -1,6 +1,18 @@
 # Literature - References
 
-The reading, standards and open-source projects behind FamilyBizness. Product facts live in [Identity](../00%20-%20Canonical/Identity.md); what code came from which project is in the [donor ledger](../03%20-%20Architecture/Donors%20-%20Frontend%20Contribution%20Ledger.md). These references are background only. Nothing in FamilyBizness is legal, tax or investment advice.
+The reading, standards and open-source projects behind ProjectGoldenBird (forked from FamilyBizness). Product facts live in [Identity](../00%20-%20Canonical/Identity.md); what code came from which project is in the [donor ledger](../03%20-%20Architecture/Donors%20-%20Frontend%20Contribution%20Ledger.md). These references are background only. Nothing here is legal, tax or investment advice.
+
+## Office houses (naming)
+
+House names and roles are defined once in [Identity](../00%20-%20Canonical/Identity.md) and [Vision](../00%20-%20Canonical/Vision%20-%20ProjectGoldenBird.md). Review copy should keep the three linked perspectives together:
+
+| House | Role (summary) | Typical literature / donor trail |
+|---|---|---|
+| **The Garden** (Angan) | Knowledge, charter, IPS, review, estate reasoning | Family-governance reading below; Nirmana in the Garden (ledger) |
+| **The Counting House** | Finance and wealth | IPS / portfolio models below; Wealthfolio, Ghostfolio |
+| **Birdhouse** | CRM and ERP — people, organisations, calendar, goals, relationships, delegated office work | ERPNext, Cal.diy, Twenty (ledger) |
+
+Doors on the public page: Account, the Garden, the Counting House, Birdhouse. The Nest, the Seal and the Commons are layers, not the three office perspectives.
 
 ## Family business and family governance
 
@@ -33,13 +45,14 @@ These are named only as the legal baseline the demo assumes. Real structuring mu
 
 ## Open-source software
 
-| Project | Role in FamilyBizness | Licence |
-|---|---|---|
-| Wealthfolio | Application shell, portfolio, accounts, holdings, insights | AGPL |
-| Ghostfolio | X-ray look-through and analysis views | AGPL |
-| ERPNext | Task and shareholder field masks, project workspace | GPL |
-| Cal.diy | Calendar composition and overlap handling | MIT |
-| Dither Kit | Dithered chart paint and chart components | See [Dither Kit integration](../03%20-%20Architecture/Dither%20Kit%20-%20Source%20Integration.md) |
-| React, React Router, Recharts, Vite, Bun | Runtime, routing, charts and build | MIT |
+| Project | Role in ProjectGoldenBird | House | Licence |
+|---|---|---|---|
+| Wealthfolio | Application shell, portfolio, accounts, holdings, insights | Counting House | AGPL |
+| Ghostfolio | X-ray look-through and analysis views | Counting House | AGPL |
+| ERPNext | Task and shareholder field masks, project workspace | Birdhouse (ERP); estate masks also surface in the Garden | GPL |
+| Cal.diy | Calendar composition and overlap handling | Birdhouse | MIT |
+| Twenty | CRM record positioning, range selection, relationship shell | Birdhouse | AGPL |
+| Dither Kit | Dithered chart paint and chart components | Counting House visuals | See [Dither Kit integration](../03%20-%20Architecture/Dither%20Kit%20-%20Source%20Integration.md) |
+| React, React Router, Recharts, Vite, Bun | Runtime, routing, charts and build | Shared | MIT |
 
 Exact revisions, file fingerprints and licence identifiers are in the in-app donor manifest linked from the donor ledger.

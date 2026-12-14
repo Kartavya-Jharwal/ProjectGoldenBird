@@ -24,6 +24,21 @@ export const goalRoutes = [
 ] as const;
 export type GoalRoute = (typeof goalRoutes)[number];
 
+/** Human house label for a milestone source route (nav / denied ACL copy). */
+export function goalRouteLabel(route: string): string {
+  return (
+    (
+      {
+        "/office/finance": "The Counting House · Finance",
+        "/office/estate": "The Garden · Estate",
+        "/office/governance": "The Garden · Governance",
+        "/office/review": "The Garden · Review",
+        "/office/relationships": "Birdhouse · Relationships",
+      } as Record<string, string>
+    )[route] ?? route
+  );
+}
+
 export interface StewardshipGoal {
   id: string;
   title: string;

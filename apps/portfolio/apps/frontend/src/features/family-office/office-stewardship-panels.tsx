@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button, Card, CardContent, CardHeader, CardTitle } from "@fb/ui";
+import { routeAllowed } from "@/pages/layouts/navigation/app-navigation";
 import type { Obligation } from "./operations-model";
-import { officeCategories, personCategory, type HrEmployee, type OfficeDocument, type StewardshipGoal, type StewardshipLinks } from "./office-stewardship-model";
+import { goalRouteLabel, officeCategories, personCategory, type HrEmployee, type OfficeDocument, type StewardshipGoal, type StewardshipLinks } from "./office-stewardship-model";
 
 const field = "fo-field w-full px-3 py-2 text-foreground";
 
@@ -18,7 +19,7 @@ export function CalOfficeDirectory({ people, rows, onBook }: {
       const meetings = rows.filter(row => row.meeting && row.status !== "Cancelled" && row.meeting.attendees.includes(person.id));
       return <li key={person.id} className="flex flex-wrap items-center justify-between gap-3 rounded-md border p-3"><div><p className="font-medium">{person.name}</p><p className="text-sm text-muted-foreground">{person.role}</p><p className="text-xs text-muted-foreground">{meetings.length ? `Next: ${meetings.slice().sort((a, b) => a.due.localeCompare(b.due))[0].title} · ${meetings.slice().sort((a, b) => a.due.localeCompare(b.due))[0].due}` : "No open meeting"}</p></div><Button type="button" variant="outline" onClick={() => onBook(person.id)}>Book a meeting</Button></li>;
     })}</ul></section>)}
-    {!people.length && <p className="text-sm">The family register has no people yet. Add them in Governance, then book from here.</p>}
+    {!people.length && <p className="text-sm">The family register has no people yet. Add them in The Garden · Governance, then book from here.</p>}
   </CardContent></Card>;
 }
 
@@ -54,7 +55,7 @@ export function ErpStewardshipPanels({ links, obligations, people = [], onChange
       <p className="text-sm text-muted-foreground">Link a task to a milestone from the task editor. The milestone closes when every linked task is complete. Amounts stay in Finance or Estate.</p>
       <ul className="space-y-2">{links.goals.map(item => {
         const linked = obligations.filter(row => row.goalId === item.id);
-        return <li key={item.id} className="rounded-md border p-3"><p className="font-medium">{item.title}</p><p className="text-sm text-muted-foreground">{item.entity} · {item.targetDate} · {item.status} · {linked.filter(row => row.status === "Complete").length}/{linked.length} linked records complete</p><Link className="text-sm underline" to={item.sourceRoute}>Open the workspace that holds the figures</Link></li>;
+        return <li key={item.id} className="rounded-md border p-3"><p className="font-medium">{item.title}</p><p className="text-sm text-muted-foreground">{item.entity} · {item.targetDate} · {item.status} · {linked.filter(row => row.status === "Complete").length}/{linked.length} linked records complete</p>{routeAllowed(item.sourceRoute) ? <Link className="text-sm underline" to={item.sourceRoute}>Open {goalRouteLabel(item.sourceRoute)}</Link> : <p className="text-sm text-muted-foreground">{goalRouteLabel(item.sourceRoute)} is not open for this role.</p>}</li>;
       })}</ul>
       <div className="grid gap-3 sm:grid-cols-2"><label className="text-sm">Milestone title<input className={field} value={goal.title} onChange={e => setGoal({ ...goal, title: e.target.value })} /></label><label className="text-sm">Entity<input className={field} value={goal.entity} onChange={e => setGoal({ ...goal, entity: e.target.value })} /></label><label className="text-sm">Target date<input className={field} type="date" value={goal.targetDate} onChange={e => setGoal({ ...goal, targetDate: e.target.value })} /></label><label className="text-sm">Figures live in<select className={field} value={goal.sourceRoute} onChange={e => setGoal({ ...goal, sourceRoute: e.target.value as StewardshipGoal["sourceRoute"] })}><option value="/office/finance">The Counting House · Finance</option><option value="/office/estate">The Garden · Estate</option><option value="/office/governance">The Garden · Governance</option><option value="/office/review">The Garden · Review</option><option value="/office/relationships">Birdhouse · Relationships</option></select></label></div>
       <Button type="button" variant="outline" onClick={addGoal}>Add milestone</Button>

@@ -1,14 +1,14 @@
 /* Opening splash + new identity hero (from golden-bird-new splash and new hero-v5.html). */
 .opening-root {
-  --opening-ink: #191b16;
-  --opening-paper: #f0ede4;
-  --opening-gold: #c4ad76;
-  --opening-muted: #a29e8e;
-  --opening-note: #eae5d7;
-  --opening-note-ink: #25271f;
-  --opening-serif: "linden-hill", Georgia, serif;
-  --opening-sans: "Atkinson Hyperlegible Next", Arial, sans-serif;
-  --opening-line: rgba(240, 237, 228, 0.17);
+  --opening-ink: var(--color-opening-ink, #191b16);
+  --opening-paper: var(--color-opening-paper, #f0ede4);
+  --opening-gold: var(--color-opening-gold, #c4ad76);
+  --opening-muted: var(--color-opening-muted, #a29e8e);
+  --opening-note: var(--color-opening-note, #eae5d7);
+  --opening-note-ink: var(--color-opening-note-ink, #25271f);
+  --opening-serif: var(--design-font-serif, "linden-hill", Georgia, serif);
+  --opening-sans: var(--design-font-sans, "Atkinson Hyperlegible Next", Arial, sans-serif);
+  --opening-line: color-mix(in srgb, var(--opening-paper) 17%, transparent);
 }
 
 body.intro-active {
@@ -490,7 +490,7 @@ body.opening-ready .site-footer {
 }
 
 .opening-hero .btn:not(.btn-ink) {
-  border-color: rgba(25, 27, 22, 0.55);
+  border-color: color-mix(in srgb, var(--opening-ink, #191b16) 82%, transparent);
   color: var(--opening-ink, #191b16);
   background: transparent;
 }
@@ -650,8 +650,70 @@ body.opening-ready .site-footer {
   }
 }
 
+/* Lenis + GSAP landing stage motion (additive; see landing-transitions.js) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html.landing-motion .landing-stage {
+  content-visibility: auto;
+}
+
+html.landing-motion #landing-hero .opening-seal,
+html.landing-motion #landing-hero h1,
+html.landing-motion #landing-hero .name-hero-tagline,
+html.landing-motion #landing-hero .hero-cta,
+html.landing-motion #pehchaan-identity .identity-kicker,
+html.landing-motion #pehchaan-identity h2,
+html.landing-motion #pehchaan-identity .identity-copy,
+html.landing-motion #pehchaan-identity .hero-cta,
+html.landing-motion #pehchaan .hero-inner > *,
+html.landing-motion #pehchaan .family-hero-portrait,
+html.landing-motion #pehchaan .hero-footnote,
+html.landing-motion #context .section-label,
+html.landing-motion #context .section-heading-grid {
+  will-change: transform, opacity;
+}
+
+html.landing-motion #pehchaan .family-hero-portrait img {
+  will-change: transform;
+  transform-origin: center center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   #intro * {
     scroll-behavior: auto !important;
+  }
+
+  html.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  html.landing-motion #landing-hero .opening-seal,
+  html.landing-motion #landing-hero h1,
+  html.landing-motion #landing-hero .name-hero-tagline,
+  html.landing-motion #landing-hero .hero-cta,
+  html.landing-motion #pehchaan-identity .identity-kicker,
+  html.landing-motion #pehchaan-identity h2,
+  html.landing-motion #pehchaan-identity .identity-copy,
+  html.landing-motion #pehchaan-identity .hero-cta,
+  html.landing-motion #pehchaan .hero-inner > *,
+  html.landing-motion #pehchaan .family-hero-portrait,
+  html.landing-motion #pehchaan .hero-footnote,
+  html.landing-motion #context .section-label,
+  html.landing-motion #context .section-heading-grid,
+  html.landing-motion #pehchaan .family-hero-portrait img {
+    will-change: auto;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

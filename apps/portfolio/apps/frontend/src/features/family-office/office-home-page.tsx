@@ -1,4 +1,3 @@
-import { MetricGrid } from "./metric-grid";
 import { CurrencyPicker } from "./currency-picker";
 import { useDisplayMoney } from "./display-money";
 import { useEffect } from "react";
@@ -7,11 +6,13 @@ import { cardSurfaceClassName } from "@fb/ui";
 import { familyTitle, useFamilyName } from "./family-name";
 import { readFinanceBook } from "./finance-book-model";
 import { financialPicture } from "./birdhouse-finance";
+import { BirdsEyeOverview } from "./birds-eye-overview";
 import { OfficeCommitments } from "./birdhouse-commitments";
 import { useOfficeShell } from "./office-shell-store";
 import { currentRole, officeApps } from "@/pages/layouts/navigation/app-navigation";
 import "./family-office.css";
 import "./navigation-settings.css";
+import "./birds-eye.css";
 
 const blurbs: Record<string, string> = {
   "The Garden": "Angan tree, curriculum, charter, IPS, review, and the Nest.",
@@ -36,7 +37,7 @@ export default function OfficeHomePage() {
   let problem="";
   try { reading=financialPicture(readFinanceBook(),market,pace); }
   catch(e) { problem=String(e); }
-  const { shortMoney: money, money: exact } = useDisplayMoney(reading?.currency??"GBP");
+  const { shortMoney: money } = useDisplayMoney(reading?.currency??"GBP");
   if (!reading) return <main className="office-home"><p role="alert">The Counting House needs a clean book before the bird&apos;s-eye view can open.{problem ? ` ${problem}` : ""}</p><Link to="/office/finance">Open financial statements</Link>{apps.map(app=><Link key={app.title} to={app.href}>{app.title}</Link>)}</main>;
   const picture=reading;
   const shockLabel = `${market > 0 ? "+" : ""}${market}%`;
@@ -63,12 +64,7 @@ export default function OfficeHomePage() {
             );
           })}
         </ul>
-        <MetricGrid items={[
-          { label: "Family capital", value: money(reading.capital), detail: exact(reading.capital) + " · " + (reading.change === 0 ? "Baseline" : "Change from baseline " + exact(reading.change)) },
-          { label: "Operating business", value: reading.concentration.toFixed(1) + "%", detail: "Operating business · " + exact(reading.capital * reading.concentration / 100) + " of family capital" },
-          { label: reading.months===12?"Annual family use":reading.months+" months of family use", value: money(reading.spending), detail: exact(reading.spending) + " in distributions, giving and ventures · " + pace.toFixed(1) + "× saved spending" },
-          { label: "Liquid cover", value: reading.liquidYears === null ? "—" : reading.liquidYears.toFixed(1) + " years", detail: "Listed investments and cash cover family use at " + exact(reading.spending) + " a year." },
-        ]}/>
+        <BirdsEyeOverview picture={reading} />
         <details className="office-callout">
           <summary>Try a change</summary>
           <form onSubmit={event => event.preventDefault()}>
