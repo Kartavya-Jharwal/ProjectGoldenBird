@@ -1,0 +1,18 @@
+$ bun ./ci/dev-web.ts
+[dev-web 2026-12-14T02:39:15.290Z] Reusing existing Vite at http://127.0.0.1:1420/portfolio/ (skip spawn)
+304 |   })
+305 |   .catch((err) => {
+306 |     console.error("Portfolio ready check failed:", err);
+307 |   });
+308 | 
+309 | server = Bun.serve<PortfolioWsData>({
+                   ^
+error: Failed to start server. Is port 3000 in use?
+ syscall: "listen",
+   errno: 0,
+    code: "EADDRINUSE"
+
+      at D:\KJ\Personal_projects\Startups\ProjectGoldenBird\ci\dev-web.ts:309:14
+
+Bun v1.3.14 (Windows x64)
+error: script "dev" exited with code 1

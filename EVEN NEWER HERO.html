@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Project Golden Bird — Opening experience</title>
+<link rel="stylesheet" href="https://use.typekit.net/men5csl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari&family=Noto+Serif+Gujarati&family=Noto+Serif+Gurmukhi&family=Noto+Serif+Tamil&family=Noto+Serif+SC&family=Noto+Serif+TC&family=Noto+Serif+JP&family=Noto+Serif+KR&family=Noto+Naskh+Arabic&family=Noto+Nastaliq+Urdu&family=Noto+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#191b16;--paper:#f0ede4;--gold:#c4ad76;--muted:#a29e8e;--serif:"linden-hill",Georgia,serif;--sans:Arial,sans-serif;--line:rgba(240,237,228,.17)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}body{font-family:var(--serif)}button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}.intro-active{overflow:hidden}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#landing{min-height:100svh;display:flex;flex-direction:column;padding:clamp(24px,4.2vw,70px);overflow:hidden;position:relative;background:var(--paper)}.nav,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;font:10px var(--sans);letter-spacing:.15em;text-transform:uppercase}.nav{border-bottom:1px solid #24261b26;padding-bottom:20px}.foot{border-top:1px solid #24261b26;padding-top:18px}.landing-hero{flex:1;min-height:70svh;display:grid;place-content:center;text-align:center;position:relative;transform-origin:center}.landing-hero h1{font-weight:400;font-size:clamp(64px,12vw,178px);letter-spacing:-.055em;line-height:.84;margin:0}.landing-hero h1 i{font-weight:400}.landing-hero p{font:10px var(--sans);letter-spacing:.22em;text-transform:uppercase;margin:30px 0 0}.seal{width:56px;height:56px;margin:0 auto 30px;color:#8b7543}
+#intro{position:fixed;inset:0;z-index:100;isolation:isolate;color:var(--paper);display:grid;place-items:center;overflow:hidden;overflow:clip;touch-action:manipulation}.diamond{width:7px;height:7px;border:1px solid var(--gold);transform:rotate(45deg)}
+.center{position:relative;width:min(91vw,1100px);height:min(74svh,650px);display:grid;place-items:center;z-index:2;pointer-events:none;transform-origin:center}.scene{grid-area:1/1;width:100%;text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column;visibility:hidden}.scene.active{visibility:visible}.family{font-size:clamp(53px,10vw,145px);font-weight:400;line-height:1.4;letter-spacing:-.04em;margin:0;min-height:1.5em;display:grid;place-items:center;white-space:nowrap;max-width:100%;transform-origin:center}.family[lang=hi],.family[lang=mrw],.family[lang=bho],.family[lang=awa],.family[lang=bgc],.family[lang=bra]{font-family:'Noto Serif Devanagari',serif;letter-spacing:0;font-size:clamp(46px,9vw,122px)}.family[lang=gu]{font-family:'Noto Serif Gujarati',serif;letter-spacing:0}.family[lang=pa]{font-family:'Noto Serif Gurmukhi',serif;letter-spacing:0}.family[lang=ta]{font-family:'Noto Serif Tamil',serif;letter-spacing:0;font-size:clamp(40px,8vw,108px)}.family[lang=zh-Hans]{font-family:'Noto Serif SC',serif;letter-spacing:.01em}.family[lang=yue]{font-family:'Noto Serif TC',serif;letter-spacing:0}.family[lang=ja]{font-family:'Noto Serif JP',serif;letter-spacing:0}.family[lang=ko]{font-family:'Noto Serif KR',serif;letter-spacing:0}.family[lang=ar]{font-family:'Noto Naskh Arabic',serif;letter-spacing:0}.family[lang=ur]{font-family:'Noto Nastaliq Urdu',serif;letter-spacing:0;font-size:clamp(38px,7vw,95px);line-height:2}.family[lang=ru]{font-family:'Noto Serif',serif}.locale{color:var(--muted);font:10px var(--sans);letter-spacing:.24em;text-transform:uppercase;height:20px;margin-top:9px}.philosophy{font-size:clamp(32px,6vw,91px);line-height:1.08;letter-spacing:-.035em;font-weight:400;margin:0}.philosophy .line+.line{font-style:italic;color:var(--gold);margin-top:8px}.line{display:block}.word{display:inline-block;position:relative;overflow:hidden;vertical-align:bottom;padding:.14em .035em .16em;margin:-.14em -.035em -.16em;isolation:isolate;white-space:nowrap}.word-ink{display:inline-block;clip-path:inset(0 100% 0 0);will-change:clip-path,transform,opacity}.word-wipe{position:absolute;inset:10% 0 10%;background:var(--gold);opacity:.7;clip-path:inset(0 100% 0 0);pointer-events:none;will-change:clip-path;z-index:2}.title-stack{width:100%;display:flex;align-items:center;flex-direction:column;gap:10px}.introducing{font-size:clamp(24px,3.3vw,43px);font-style:italic;color:var(--gold);line-height:1.2}.project-name{font-size:clamp(39px,6.8vw,105px);font-weight:400;letter-spacing:-.045em;line-height:1.05;margin:0}.loader{width:max-content;max-width:95%;margin-top:clamp(22px,4.5vh,52px);opacity:0;display:grid;gap:13px}.square-row{display:flex;gap:4px;justify-content:center}.square{width:clamp(7px,1.2vw,15px);aspect-ratio:1;border:1px solid #c4ad7650;position:relative;overflow:hidden}.square i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}.pillars{position:absolute;inset:0;z-index:3;pointer-events:none}.pillar{position:absolute;width:clamp(148px,17vw,238px);min-height:104px;padding:15px 17px 16px;border:1px solid #c4ad7648;background:#22251dcc;opacity:0;visibility:hidden;transform-origin:center;will-change:transform,opacity,clip-path}.pillar:before{content:'';position:absolute;top:-1px;left:-1px;width:15px;height:15px;border-top:1px solid var(--gold);border-left:1px solid var(--gold)}.pillar:after{content:'';position:absolute;bottom:-1px;right:-1px;width:15px;height:15px;border-bottom:1px solid var(--gold);border-right:1px solid var(--gold)}.pillar-kicker{display:flex;justify-content:space-between;align-items:center;font:9px var(--sans);letter-spacing:.14em;color:var(--gold)}.pillar h3{font-size:clamp(22px,2.3vw,32px);font-weight:400;line-height:1;margin:15px 0 0}.pillar p{font:10px/1.45 var(--sans);color:#b9b7aa;margin:7px 0 0}.pillar[data-side=left]{left:clamp(40px,5.5vw,95px)}.pillar[data-side=right]{right:clamp(40px,5.5vw,95px)}.pillar:nth-child(1){top:18%}.pillar:nth-child(2){top:25%}.pillar:nth-child(3){top:44%}.pillar:nth-child(4){top:57%}.pillar:nth-child(5){top:70%}.intro-complete{display:none!important}.landing-ready{visibility:visible}
+@media(min-width:850px){#scene-title .title-stack{max-width:62%;margin:auto}.project-name{font-size:clamp(44px,5.8vw,92px)}}
+@media(max-width:849px){.center{height:72svh}.scene#scene-title{align-self:start;margin-top:clamp(5px,4svh,45px)}.pillars{inset:auto 9% 14%;display:grid;grid-template-columns:1fr 1fr;gap:7px}.pillar{position:relative!important;inset:auto!important;width:auto;min-height:56px;padding:7px 10px}.pillar h3{font-size:clamp(17px,3.7vw,25px);margin:5px 0 0}.pillar p{display:none}.pillar:nth-child(5){grid-column:1/-1;width:calc(50% - 3px);justify-self:center}.pillar-kicker{font-size:8px}.loader{margin-top:19px;gap:8px}.square-row{gap:3px}.square{width:clamp(7px,2.2vw,13px)}.project-name{font-size:clamp(38px,8.5vw,70px)}}
+@media(max-height:540px) and (max-width:849px){.pillars{inset:auto 7% 10%;grid-template-columns:repeat(5,1fr)}.pillar:nth-child(5){grid-column:auto;width:auto}.pillar h3{font-size:15px}.pillar-kicker{font-size:7px}.center{height:65svh}.scene#scene-title{margin-top:0}.project-name{font-size:36px}.introducing{font-size:22px}.loader{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* V3: no frame, no chrome, no panel grid; content only. */
+#intro{background:transparent;isolation:isolate;outline:none}
+#curtain{position:absolute;inset:0;background:var(--ink);z-index:-2;will-change:clip-path;clip-path:inset(0)}
+.center{height:100%;width:min(94vw,1250px)}
+.locale{font-size:10px;letter-spacing:.19em;margin-top:0;opacity:.64}
+.word-wipe{inset:16% 0 13%;background:var(--gold);opacity:.33}
+.word-ink{transform-origin:left center}
+.loader{margin-top:35px;gap:0}
+.square{border-color:#c4ad7660}.square i{will-change:transform,opacity}
+.pillar{background:#22251d;border-color:#c4ad7648;width:clamp(164px,18vw,258px);min-height:116px;padding:18px 19px;overflow:hidden}
+.pillar h3{font-size:clamp(24px,2.4vw,36px);margin:12px 0 0}.pillar p{font-size:12px;line-height:1.45;color:#d0cdbd;margin:7px 0 0}
+.pillar[data-side=left]{left:clamp(18px,4vw,80px)}.pillar[data-side=right]{right:clamp(18px,4vw,80px)}
+.pillar:nth-child(1){top:13%}.pillar:nth-child(2){top:23%}.pillar:nth-child(3){top:42%}.pillar:nth-child(4){top:54%}.pillar:nth-child(5){top:71%}
+@media(min-width:850px){#scene-title .title-stack{max-width:56%}.project-name{font-size:clamp(37px,5.4vw,90px)}}
+@media(max-width:849px){.center{height:100%}#scene-title.scene{align-self:start;margin-top:clamp(38px,8svh,92px)}.pillars{inset:auto 5% 5%;gap:8px}.pillar{min-height:76px;padding:9px 10px}.pillar h3{font-size:clamp(18px,4vw,25px);margin:5px 0 0}.pillar p{display:block;font-size:10px;line-height:1.25;margin:4px 0 0}.loader{margin-top:22px}.project-name{font-size:clamp(35px,8.5vw,70px)}}
+@media(max-width:849px) and (max-height:580px){#scene-title.scene{margin-top:12px}.pillars{inset:auto 3% 3%;grid-template-columns:repeat(5,1fr);gap:4px}.pillar:nth-child(5){grid-column:auto;width:auto}.pillar{min-height:80px;padding:6px}.pillar h3{font-size:clamp(12px,2.1vw,19px)}.pillar p{font-size:9px}.pillar-kicker{font-size:7px}.loader{margin-top:12px}.introducing{font-size:22px}.project-name{font-size:34px}}
+@media(max-width:450px) and (max-height:700px) and (orientation:portrait){.pillars{inset:auto 4% 3%;gap:5px}.pillar{min-height:70px;padding:6px 8px}.pillar p{font-size:9px}.pillar h3{font-size:19px}#scene-title.scene{margin-top:22px}}
+
+/* V4: paper notes, independent rotation, central square loader. */
+:root{--note:#eae5d7;--note-ink:#25271f;--serif:"linden-hill",Georgia,serif}
+body,.family,.philosophy,.project-name,.introducing,.pillar h3{font-weight:400;font-synthesis:none}
+.introducing,.philosophy .line+.line{font-style:italic}
+.loader{margin-top:32px;padding:12px 15px;background:#282b22;border:1px solid #c4ad7633;border-radius:11px;box-shadow:0 10px 35px #0002;max-width:100%}
+.square-row{gap:5px}.square{width:clamp(14px,1.55vw,23px);border:0;border-radius:4px;background:#f0ede41b}.square i{border-radius:4px;background:var(--gold);transform-origin:center}
+.pillar{color:var(--note-ink);background:var(--note);border:0;border-radius:1px;box-shadow:0 12px 28px #0004,0 2px 4px #0002;width:clamp(158px,16.2vw,236px);min-height:118px;padding:15px 17px 18px;overflow:visible;clip-path:none!important;will-change:transform,opacity}
+.pillar:before,.pillar:after{display:none}.pillar-kicker{color:#716446;border-bottom:1px solid #71644633;padding-bottom:8px;letter-spacing:.13em}.pillar-kicker .diamond{border-color:#9c895b;width:6px;height:6px}.pillar h3{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.5vw,35px);margin:10px 0 0;line-height:1.03}.pillar p{font-family:var(--serif);color:#48493f;font-size:clamp(14px,1.25vw,17px);line-height:1.18;margin:8px 0 0}
+@media(min-width:850px){#scene-title .title-stack{max-width:56%}.project-name{font-size:clamp(37px,5.4vw,90px)}.pillar:nth-child(1){left:7%;top:13%}.pillar:nth-child(2){right:7%;top:10%}.pillar:nth-child(3){left:3.5%;top:41%}.pillar:nth-child(4){right:5%;top:60%}.pillar:nth-child(5){left:14%;top:72%}}
+@media(min-width:850px) and (max-height:650px){.pillar{min-height:85px;width:clamp(140px,15vw,205px);padding:8px 11px}.pillar h3{font-size:24px;margin-top:5px}.pillar p{font-size:13px;margin-top:4px}.pillar-kicker{padding-bottom:4px}.pillar:nth-child(1){top:8%}.pillar:nth-child(3){top:39%}.pillar:nth-child(5){top:70%}}
+@media(max-width:849px){#scene-title.scene{margin-top:clamp(20px,7svh,60px)}.loader{margin-top:20px;padding:9px 11px}.square{width:clamp(12px,3.5vw,20px)}.pillars{inset:auto 6% 6%;gap:15px 11px;align-items:center}.pillar{width:auto;min-height:88px;padding:8px 10px}.pillar h3{font-size:clamp(20px,4.9vw,28px);margin:5px 0 0}.pillar p{font-size:clamp(12px,3.1vw,16px);margin:5px 0 0}.pillar-kicker{font-size:8px;padding-bottom:5px}.pillar:nth-child(5){width:calc(50% - 6px)}}
+@media(max-width:450px) and (max-height:700px) and (orientation:portrait){#scene-title.scene{margin-top:15px}.pillars{inset:auto 5% 4%;gap:10px}.pillar{min-height:73px;padding:6px 8px}.pillar h3{font-size:20px}.pillar p{font-size:12px}.loader{margin-top:12px}}
+@media(max-width:849px) and (max-height:580px) and (orientation:landscape){#scene-title.scene{margin-top:10px}.pillars{inset:auto 3% 8%;gap:10px 7px;grid-template-columns:repeat(5,1fr)}.pillar:nth-child(5){width:auto}.pillar{min-height:88px;padding:7px}.pillar h3{font-size:clamp(15px,2.8vw,23px)}.pillar p{font-size:11px}.loader{margin-top:10px}}
+
+</style>
+</head><body>
+<main id="landing" inert aria-hidden="true">
+ <header class="nav"><span>Project Golden Bird</span></header>
+ <section class="landing-hero" id="landing-hero"><svg class="seal" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M4 13 32 32 60 13 48 37 32 54 16 37Z M32 32V54 M4 13 32 43 60 13" stroke="currentColor" stroke-width="1.2"/></svg><h1>Project<br><i>Golden Bird.</i></h1><p>The family office reimagined.</p></section>
+ <footer class="foot"><span>From First principles.</span></footer>
+</main>
+<section id="intro" role="dialog" aria-modal="true" aria-label="Project Golden Bird introduction" tabindex="-1">
+ <div id="curtain" aria-hidden="true"></div>
+ <div class="center" id="center" aria-hidden="true">
+  <div class="scene active" id="scene-family"><div id="family" class="family" lang="en">Family</div><div class="locale" id="locale">English</div></div>
+  <div class="scene" id="scene-philosophy"><h1 class="philosophy"><span class="line" data-words="The family office reimagined."></span><span class="line" data-words="From First principles."></span></h1></div>
+  <div class="scene" id="scene-title"><div class="title-stack"><div class="introducing" data-words="Introducing"></div><h1 class="project-name" data-words="Project Golden Bird"></h1><div class="loader" id="loader"><div class="square-row" id="squares"></div></div></div></div>
+ </div>
+ <div class="pillars" id="pillars"></div>
+ <span class="sr" id="announce" aria-live="polite">Project Golden Bird introduction.</span>
+</section>
+<script>
+/* All timing in seconds. The timeline is sampled against elapsed time, never accumulated frame steps. */
+const CONFIG = {
+ languages:[
+ ['Family','English','en'],['परिवार','Hindi','hi'],['家庭','Mandarin Chinese','zh-Hans'],['Keluarga','Malay','ms'],['குடும்பம்','Tamil','ta'],['屋企人','Cantonese','yue'],['家族','Japanese','ja'],['Keluarga','Bahasa Indonesia','id'],['가족','Korean','ko'],['પરિવાર','Gujarati','gu'],['परिवार','Marwari','mrw'],['ਪਰਿਵਾਰ','Punjabi','pa'],['कुणबा','Haryanvi','bgc'],['परिवार','Bhojpuri','bho'],['परिवार','Awadhi','awa'],['परिवार','Braj','bra'],['Семья','Russian','ru'],['عائلة','Arabic','ar','rtl'],['خاندان','Urdu','ur','rtl'],['Familie','German','de'],['Famille','French','fr'],['Familia','Spanish','es'],['Familia','Latin','la'],['Familie','Romanian','ro'],['Famiglia','Italian','it'],['Família','Portuguese','pt'],['Familia','Mexican Spanish','es-MX'],['Family','Jamaican English','en-JM'],['Fambily','Jamaican Patois','jam'],['Family','Nigerian English','en-NG'],['Fámíli','Nigerian Pidgin','pcm'],['Family','Ghanaian English','en-GH'],['Family','Kenyan English','en-KE'],['Family','South African English','en-ZA'],['Teaghlach','Irish / Gaeilge','ga'],['Family','English','en']
+ ],
+ // PROVISIONAL — replace with the five approved project pillars.
+ pillars:[['Governance','Clarity in ownership and decision-making.'],['Capital','Stewardship across investment horizons.'],['Enterprise','Continuity of the family business.'],['Succession','Preparing the next generation.'],['Legacy','Purpose that endures across generations.']],
+
+ squares:10,
+ cardAngles:[-8,9,-5,7,-7],
+ cardEntryAngles:[-23,24,-18,20,-19],
+ timing:{familyFirst:0.95,familyLast:1.10,familyFast:0.115,familySlow:0.265,wordDuration:0.88,wordStagger:0.145,lineLag:0.14,philosophyHold:2.0,introHold:0.55,loader:9.0,cardDuration:1.48,readHold:5.0,dive:1.65},
+ cardTriggers:[0.10,0.28,0.46,0.64,0.82],
+ speed:Math.min(20,Math.max(.25,Number(new URLSearchParams(location.search).get('speed'))||1))
+};
+const $=id=>document.getElementById(id), q=(s,p=document)=>[...p.querySelectorAll(s)];
+const clamp=x=>Math.max(0,Math.min(1,x)), mix=(a,b,p)=>a+(b-a)*p;
+// Minimum-jerk position trajectory. Both velocity AND acceleration vanish at either boundary.
+const smooth5=x=>{x=clamp(x);return x*x*x*(10+x*(-15+6*x))};
+// Generalized beta-CDF polynomial (3,4): early peak velocity, extended braking; C2 endpoints.
+const early=x=>{x=clamp(x);return x*x*x*(20+x*(-45+x*(36-10*x)))};
+const late=x=>1-early(1-clamp(x));
+// Normalized logistic (exponential sigmoid) composed with quintic, with C2 endpoints.
+const expS=x=>{const s=smooth5(x),k=3.2;return .5+.5*Math.tanh(k*(s-.5))/Math.tanh(k/2)};
+// Alternative asymmetric curve, solved by Motion's cubicBezier where available.
+function bezier(x1,y1,x2,y2){const b=(t,a,c)=>3*(1-t)*(1-t)*t*a+3*(1-t)*t*t*c+t*t*t;return x=>{if(x<=0||x>=1)return clamp(x);let lo=0,hi=1;for(let i=0;i<22;i++){const m=(lo+hi)/2;if(b(m,x1,x2)<x)lo=m;else hi=m}return b((lo+hi)/2,y1,y2)}}
+let editorial=bezier(.48,0,.22,1);
+const progress=(t,start,duration,ease=smooth5)=>ease(clamp((t-start)/duration));
+// Piecewise interpolation through explicit time/value knots. Each segment has its own ease.
+function keys(t,knots){if(t<=knots[0][0])return knots[0][1];for(let i=1;i<knots.length;i++){const [end,value,ease=smooth5]=knots[i];const [start,prev]=knots[i-1];if(t<=end)return mix(prev,value,ease((t-start)/(end-start)))}return knots.at(-1)[1]}
+const clip=(l,r)=>`inset(0 ${r*100}% 0 ${l*100}%)`;
+const transform=(x=0,y=0,s=1)=>`translate3d(${x}px,${y}px,0) scale(${s})`;
+const noteTransform=(x,y,s,r)=>`translate3d(${x}px,${y}px,0) rotate(${r}deg) scale(${s})`;
+// Lagged rotation: asymmetric trajectory plus exponentially damped follow-through.
+function noteAngle(u,i){const rest=CONFIG.cardAngles[i], entry=CONFIG.cardEntryAngles[i];const p=progress(u,.10,.90,early);const v=clamp((u-.48)/.52);const tail=Math.sin(Math.PI*2*v)*Math.exp(-3.5*v)*Math.sin(Math.PI*v)**2;return mix(entry,rest,p)+Math.sign(rest)*3.2*tail}
+
+const timing=CONFIG.timing;
+let clock=null, finished=false, lastScene='', lastWord=-1, lastCard=-1;
+function build(){
+ q('[data-words]').forEach(line=>{line.replaceChildren();line.dataset.words.split(' ').forEach((w,i)=>{if(i)line.append(' ');const outer=document.createElement('span');outer.className='word';const ink=document.createElement('span');ink.className='word-ink';ink.textContent=w;const wipe=document.createElement('span');wipe.className='word-wipe';outer.append(ink,wipe);line.append(outer)})});
+ for(let i=0;i<CONFIG.squares;i++){const box=document.createElement('span');box.className='square';box.append(document.createElement('i'));$('squares').append(box)}
+ CONFIG.pillars.forEach(([title,detail],i)=>{const box=document.createElement('article');box.className='pillar';box.dataset.side=i%2?'right':'left';const k=document.createElement('div');k.className='pillar-kicker';k.textContent=`PILLAR / 0${i+1}`;const d=document.createElement('span');d.className='diamond';k.append(d);const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=detail;box.append(k,h,p);$('pillars').append(box)});
+}
+build();
+const scenes=q('.scene'), family=$('family'), locale=$('locale'), center=$('center'), curtain=$('curtain'), loader=$('loader'), bars=q('.square i'), cards=q('.pillar'), hero=$('landing-hero');
+function wordTracks(scene){let n=0;return q('[data-words]',scene).flatMap((line,j)=>q('.word',line).map(w=>({ink:w.firstElementChild,wipe:w.lastElementChild,offset:n++*timing.wordStagger+j*timing.lineLag})))}
+const philosophy=wordTracks($('scene-philosophy')), title=wordTracks($('scene-title'));
+const familyStops=[0];CONFIG.languages.forEach((_,i)=>{const x=i/(CONFIG.languages.length-1);const d=i===0?timing.familyFirst:i===CONFIG.languages.length-1?timing.familyLast:mix(timing.familyFast,timing.familySlow,Math.pow(Math.abs(2*x-1),2.25));familyStops.push(familyStops.at(-1)+d)});
+const F=familyStops.at(-1), P=F+.64, Pout=P+philosophy.at(-1).offset+timing.wordDuration+timing.philosophyHold, I=Pout+.78+philosophy.at(-1).offset*.38+.12, L=I+title.at(-1).offset+timing.wordDuration+timing.introHold, D=L+timing.loader+timing.readHold, END=D+timing.dive;
+const milestones={family:0,philosophy:P,introduction:I,loader:L,allCards:L+timing.loader*CONFIG.cardTriggers.at(-1)+timing.cardDuration,dive:D,end:END};
+window.GoldenBird={config:CONFIG,milestones,curves:{smooth5,early,late,expS}};
+function scene(id){if(lastScene===id)return;lastScene=id;scenes.forEach(s=>s.classList.toggle('active',s.id===id));$('announce').textContent=id==='scene-family'?'Family':id==='scene-philosophy'?'The family office reimagined. From First principles.':'Introducing Project Golden Bird.'}
+function wordIn(tracks,t,start){for(const w of tracks){const local=(t-start-w.offset)/timing.wordDuration;const ink=keys(local,[[0,0],[.12,0],[.84,1,early],[1,1]]);const head=keys(local,[[0,0],[.58,1,editorial],[1,1]]);const tail=keys(local,[[0,0],[.31,0],[1,1,early]]);w.ink.style.clipPath=clip(0,1-ink);w.ink.style.transform=transform(-8*(1-ink));w.wipe.style.clipPath=clip(Math.min(tail,head),1-head);w.wipe.style.opacity=String(keys(local,[[0,.0],[.16,.42,early],[.66,.32],[1,0,late]]))}}
+function wordOut(tracks,t,start){for(const w of tracks){const p=progress(t,start+w.offset*.38,.72,late);w.ink.style.clipPath=clip(p,0);w.ink.style.transform=transform(9*p);w.wipe.style.opacity='0'}}
+function render(t){
+ if(finished)return;
+ if(t<P){scene('scene-family');let i=familyStops.findIndex((v,k)=>k>0&&t<v)-1;if(i<0)i=CONFIG.languages.length-1;if(i!==lastWord){lastWord=i;const [text,label,lang,dir]=CONFIG.languages[i];family.textContent=text;family.lang=lang;family.dir=dir||'ltr';locale.textContent=label}const inP=progress(t,0,.62,early), outP=progress(t,F,.64,late);family.style.opacity=String(inP*(1-outP));family.style.transform=transform(0,mix(10,0,inP)-15*outP,mix(.985,1,inP));locale.style.opacity=String(.64*inP*(1-outP));}
+ else if(t<I){scene('scene-philosophy');wordIn(philosophy,t,P);if(t>=Pout)wordOut(philosophy,t,Pout)}
+ else {scene('scene-title');wordIn(title,t,I);const lp=progress(t,L-.25,.65,early);loader.style.opacity=String(lp);loader.style.transform=transform(0,7*(1-lp));
+  // Continuous loader with a mild non-linear velocity envelope. Fill travels through adjacent squares.
+  const z=clamp((t-L)/timing.loader);const fill=(.64*z+.36*smooth5(z))*bars.length;
+  bars.forEach((bar,i)=>{const f=smooth5(clamp(fill-i));bar.style.transform=`scale(${f})`;bar.style.opacity=String(.55+.45*f)});
+  cards.forEach((card,i)=>{const start=L+timing.loader*CONFIG.cardTriggers[i];const u=clamp((t-start)/timing.cardDuration);const side=card.dataset.side==='left'?-1:1;const distance=innerWidth<850?28:86;const x=side*distance*(1-early(u));const y=(i%3===0?32:20)*(1-smooth5(u));const scale=keys(u,[[0,.84],[.63,.995,early],[1,1,smooth5]]);const a=progress(u,.04,.47,smooth5);card.style.visibility=t>=start?'visible':'hidden';card.style.opacity=String(a);card.style.transform=noteTransform(x,y,scale,noteAngle(u,i));if(t>=start&&i>lastCard){lastCard=i;$('announce').textContent=CONFIG.pillars[i].join('. ')}});
+ }
+ if(t>=D){const u=clamp((t-D)/timing.dive);const move=keys(u,[[0,0],[.22,.045,late],[.74,.88,expS],[1,1,early]]);const fade=keys(u,[[0,1],[.2,1],[.66,0,early],[1,0]]);center.style.transform=transform(0,-12*move,1+.31*move);center.style.opacity=String(fade);cards.forEach((card,i)=>{const offset=(i%2)*.035+i*.025;const v=progress(u,offset,.68,late);const side=card.dataset.side==='left'?-1:1;card.style.transform=noteTransform(side*165*v,(-18+i*8)*v,1+.035*v,CONFIG.cardAngles[i]+side*13*progress(u,offset+.06,.70,late));card.style.opacity=String(1-v)});
+ // One uninterrupted curved aperture, not a column or external grid.
+ const aperture=keys(u,[[0,0],[.22,0],[.72,.83,expS],[1,1,early]]);
+ // The dark cover retreats outward as a single iris-shaped opening, revealing the landing behind.
+ curtain.style.clipPath=`polygon(evenodd, 0 0,100% 0,100% 100%,0 100%,0 0,${irisPath(aperture)})`;
+ const h=progress(u,.18,.82,early);hero.style.transform=transform(0,24*(1-h),1.075-.075*h);hero.style.opacity=String(.55+.45*h);
+ }
+ if(t>=END)complete();
+}
+// A rounded, expanding aperture sampled from an ellipse; even-odd polygon cuts a hole in the dark cover.
+function irisPath(p){const r=p*1.46;const ratio=innerWidth/Math.max(1,innerHeight);const rx=r*Math.max(1,1/ratio),ry=r*Math.max(1,ratio);const coords=[];for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;coords.push(`${50+50*rx*Math.cos(a)}% ${50+50*ry*Math.sin(a)}%`)}return coords.join(',')}
+function complete(){if(finished)return;finished=true;if(clock?.kill)clock.kill();$('intro').classList.add('intro-complete');$('landing').inert=false;$('landing').removeAttribute('aria-hidden');hero.removeAttribute('style');document.body.classList.remove('intro-active');document.dispatchEvent(new CustomEvent('goldenbird:ready'))}
+const limit=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+const loadGSAP=()=>new Promise(resolve=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js';s.onload=()=>resolve(window.gsap||null);s.onerror=()=>resolve(null);document.head.append(s)});
+document.body.classList.add('intro-active');$('intro').focus({preventScroll:true});render(0);
+(async()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){complete();return}const [motion,gsap]=await Promise.all([limit(import('https://cdn.jsdelivr.net/npm/motion@12.23.12/+esm').catch(()=>null),1500),limit(loadGSAP(),1500)]);if(motion?.cubicBezier)editorial=motion.cubicBezier(.48,0,.22,1);await limit(Promise.all([document.fonts.ready,document.fonts.load('400 72px "linden-hill"').catch(()=>[]),document.fonts.load('italic 400 72px "linden-hill"').catch(()=>[])]),1600);if(finished)return;
+ // The master clock is linear; ALL visual properties are nonlinear functions of its time.
+ if(gsap){const state={t:0};document.documentElement.dataset.engine='gsap'+(motion?'+motion':'');clock=gsap.to(state,{t:END,duration:END/CONFIG.speed,ease:'none',onUpdate:()=>render(state.t),onComplete:complete})}
+ else if(motion?.animate){document.documentElement.dataset.engine='motion';clock=motion.animate(0,END,{duration:END/CONFIG.speed,ease:'linear',onUpdate:render,onComplete:complete})}
+ else{document.documentElement.dataset.engine='native';let start;function tick(now){if(finished)return;if(start===undefined)start=now;render(Math.min(END,(now-start)/1000*CONFIG.speed));if(!finished)requestAnimationFrame(tick)}requestAnimationFrame(tick)}
+})();
+</script></body></html>
