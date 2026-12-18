@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" class="overflow-x-hidden">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Addon sandboxes use srcdoc. Blocking all frame navigations here prevents
+         addon code from turning its opaque iframe into a network request. -->
+    <meta http-equiv="Content-Security-Policy" content="frame-src 'self'" />
+    <link rel="icon" type="image/svg+xml" href="/ProjectGoldenBird/portfolio/brand-mark.svg" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Golden Bird Family Office — ProjectGoldenBird</title>
+    <meta name="description" content="ProjectGoldenBird office workspace: the Garden, the Counting House and Birdhouse share one record set — stewardship, charter, CRM/ERP, goals, calendar, financials and scenarios." />
+    <link rel="canonical" href="https://kartavya.tech/ProjectGoldenBird/portfolio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ProjectGoldenBird" />
+    <meta property="og:url" content="https://kartavya.tech/ProjectGoldenBird/portfolio/" />
+    <meta property="og:title" content="ProjectGoldenBird — Golden Bird Family Office" />
+    <meta property="og:description" content="Three linked perspectives on one office: the Garden, the Counting House and Birdhouse — stewardship, charter, CRM/ERP, goals, calendar, financials and scenarios." />
+    <meta property="og:image" content="https://kartavya.tech/ProjectGoldenBird/assets/seo/open-graph.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://kartavya.tech/ProjectGoldenBird/assets/seo/open-graph.png" />
+    <!-- Splash styles live in an external file on purpose: an inline <style>
+         here makes Tauri nonce the CSP style-src at runtime, which disables
+         'unsafe-inline' and breaks runtime-injected styles (NumberFlow, sonner,
+         addon CSS) in packaged builds. See public/splash.css. -->
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <!-- Same loaders as packages/tokens/fonts.css — HTML links avoid Vite/PostCSS
+         "@import must precede all other statements" when fonts sit mid-bundle. -->
+    <link rel="stylesheet" href="https://use.typekit.net/men5csl.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/linden-hill@5.3.0/index.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap" />
+    <link rel="stylesheet" href="/ProjectGoldenBird/portfolio/splash.css" />
+    <script type="module" crossorigin src="/ProjectGoldenBird/portfolio/assets/main-BlEeMo7D.js"></script>
+    <link rel="stylesheet" crossorigin href="/ProjectGoldenBird/portfolio/assets/main-CODizWnp.css">
+  </head>
+
+  <body class="overflow-x-hidden font-mono">
+    <script>
+      try { document.title = "Golden Bird Family Office"; } catch {}
+      // Apply cached theme before first paint to prevent flash on login screen
+      (function () {
+        try {
+          var theme = localStorage.getItem("familybizness-theme") || "system";
+          var resolved =
+            theme === "system"
+              ? window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+              : theme === "dark"
+                ? "dark"
+                : "light";
+          document.documentElement.classList.add(resolved);
+          document.documentElement.style.colorScheme = resolved;
+          // The CSS shows Classic for an ID it doesn't know.
+          var themeId = localStorage.getItem("familybizness-theme-id");
+          if (themeId) document.documentElement.setAttribute("data-theme", themeId);
+        } catch (e) {}
+        // Presentation hint only; profile access is still checked by the app.
+        try {
+          var opening = JSON.parse(sessionStorage.getItem("familybizness-profile-opening") || "null");
+          var age = opening && Date.now() - opening.at;
+          if (opening && typeof opening.at === "number" && age >= 0 && age < 300000) {
+            document.documentElement.classList.add("profile-opening");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <div id="root"></div>
+    <div id="profile-splash" class="profile-lock-screen" role="status" aria-label="Opening profile">
+      <span class="profile-lock-avatar profile-opening-placeholder" aria-hidden="true"></span>
+    </div>
+  </body>
+</html>

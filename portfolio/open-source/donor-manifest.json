@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "recordedAt": "2026-11-05",
+  "hostSource": "https://github.com/Kartavya-Jharwal/FamilyBizness",
+  "distributionBoundary": "Static browser frontend only. Donor Git directories, backend services, provider stores and source-specific global themes are excluded. Host routing, records, components and canonical tokens take precedence.",
+  "donors": [
+    {
+      "id": "portfolio",
+      "name": "Wealthfolio",
+      "upstream": "https://github.com/wealthfolio/wealthfolio",
+      "revision": null,
+      "revisionNote": "The intake preserved files but did not record the upstream commit before removing nested Git metadata. Snapshot hashes below identify the retained local frontend.",
+      "license": "AGPL-3.0",
+      "kind": "Adapted frontend fork",
+      "visible": "Portfolio, accounts, holdings, activity, insights, profiles and shared UI shell",
+      "sourceFiles": [
+        {
+          "path": "apps/frontend/src/App.tsx",
+          "sha256": "84634ca44b792630a0c59d34ccb1f5fcc72843420573beeb9eb9cfebda2be779"
+        },
+        {
+          "path": "apps/frontend/src/pages/layouts/app-layout.tsx",
+          "sha256": "686e8ec987b10f75e3dc07d21830ce19f7e3ce85bd3c8cb49731ff193c1f1a5a"
+        },
+        {
+          "path": "apps/frontend/src/themes/definitions/classic.css",
+          "sha256": "eb70348f6587c930d28e6241e6d338108d45b0c47507cfae53d840f618cdeb02"
+        }
+      ],
+      "hostFiles": [
+        "src/App.tsx",
+        "src/pages/layouts/app-layout.tsx",
+        "src/pages/dashboard/portfolio-page.tsx",
+        "src/features/profiles/profile-shell.tsx",
+        "src/themes/definitions/classic.css"
+      ]
+    },
+    {
+      "id": "analysis",
+      "name": "Ghostfolio",
+      "upstream": "https://github.com/ghostfolio/ghostfolio",
+      "revision": "db930bbab938c6a1c4dbbfea6afb9bb1001155db",
+      "license": "AGPL-3.0",
+      "kind": "Selected workflow/layout adaptation",
+      "visible": "Insights X-ray, attribution/history and fund look-through",
+      "sourceFiles": [
+        {
+          "path": "apps/client/src/app/pages/portfolio/x-ray/x-ray-page.component.html",
+          "sha256": "b86497360dc40eb6ea983ddd336634ddeffdc9a15f7580d82bfc3b01e9325db2"
+        },
+        {
+          "path": "apps/client/src/app/pages/portfolio/analysis/analysis-page.html",
+          "sha256": "48d94889cb348e15270e54a5ffcb245f56483d52f734b3f559ec0713ed9d7be5"
+        },
+        {
+          "path": "apps/client/src/app/static/look-through.ts",
+          "sha256": "1903da98a776ca00599c3eef77b1bce4f0228d040868e74b3627bd32986ace9f"
+        }
+      ],
+      "hostFiles": [
+        "src/pages/insights/analysis/analysis-workspace.tsx",
+        "src/pages/insights/analysis/fund-exposure.tsx",
+        "src/pages/insights/analysis/read-model.ts"
+      ]
+    },
+    {
+      "id": "constitution",
+      "name": "User-supplied policy module",
+      "upstream": null,
+      "revision": null,
+      "revisionNote": "User-authorized locally supplied source; no third-party upstream identity or license was supplied. Full snapshot fingerprints are in upstream/policy-module.snapshot.json.",
+      "license": "User-authorized source; dependency notices retained",
+      "kind": "Parser/contract code extraction and inspector layout adaptation",
+      "visible": "Constitution draft/source/inspector, local revision and IPS review",
+      "sourceFiles": [
+        {
+          "path": "src/components/constitution-workspace.tsx",
+          "sha256": "14a74dbfc24056a04e489bf151cd8bb9ada625f2463119e1868d393c611b9887"
+        },
+        {
+          "path": "src/components/policy-inspector.tsx",
+          "sha256": "cc96bbaae0ea795f568af17c2bcab4d31def4b449383d6a5f2c921a09f82f778"
+        },
+        {
+          "path": "src/lib/policy.ts",
+          "sha256": "9b68b5f10929194e93e06ffa46449e81a7ec16ce251b4ab597e20bf73f02f25f"
+        },
+        {
+          "path": "src/lib/nlp-engine.ts",
+          "sha256": "f85dae44b93e5244aa0eb614171bdfa171d256d20ad16d5f6127be8ff088e2fc"
+        },
+        {
+          "path": "src/lib/contract.ts",
+          "sha256": "c7265e232efcfd2a50f529d03ebbc5edc306539d153d4abfb4512048376a09a7"
+        }
+      ],
+      "hostFiles": [
+        "src/features/governance/constitution/constitution-page.tsx",
+        "src/features/governance/constitution/policy.ts",
+        "src/features/governance/constitution/nlp-engine.ts",
+        "src/features/governance/constitution/contract.ts"
+      ]
+    },
+    {
+      "id": "erp",
+      "name": "ERPNext",
+      "upstream": "https://github.com/frappe/erpnext",
+      "revision": "4d8a0664a9e2a0375025ac2685841ed05095f023",
+      "license": "GPL-3.0",
+      "kind": "Selected DocType frontend mask and Task list code adaptation",
+      "visible": "Projects workspace number cards and project reports, Task list/board, DocType task editor and estate holding register",
+      "sourceFiles": [
+        {
+          "path": "erpnext/projects/doctype/task/task.json",
+          "sha256": "92d120001494b7ceed6cfe9c69b77b1ad2663b5e37e6bbca2b4809e592c8da42"
+        },
+        {
+          "path": "erpnext/projects/doctype/task/task_list.js",
+          "sha256": "3ecad924254850709f18ed23a37240e5d00c18c0273072eef20beb3ee85b7ad1"
+        },
+        {
+          "path": "erpnext/accounts/doctype/shareholder/shareholder.json",
+          "sha256": "b89d9a6a07d5d862ee1b7dcc9b24ddb489788aa09e3b6e010fde58cbe25bd69a"
+        },
+        {
+          "path": "erpnext/projects/workspace/projects/projects.json",
+          "sha256": "4912dea2dcb60b182202384373e693064f4a0a436face42f1b904f44b536baac"
+        },
+        {
+          "path": "erpnext/workspace_sidebar/projects.json",
+          "sha256": "2f615f682cf5a8482a111316d6972915eb469fae3013b6717123210cf9ca5ef6"
+        },
+        {
+          "path": "erpnext/projects/doctype/project/project.py",
+          "sha256": "3e31c6c9d7079bfe7ca49dc3ffb54b85beff5618b78b0e76e56c96036732caf0"
+        },
+        {
+          "path": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+          "sha256": "4d7ec2c4805670f9dc601b75e94a5ef4b5a655df16eff570c3e9983f69450753"
+        }
+      ],
+      "hostFiles": [
+        "src/features/family-office/erpnext-frontend.ts",
+        "src/features/family-office/erpnext-task-workspace.tsx",
+        "src/features/family-office/erpnext-ownership-register.tsx",
+        "src/features/family-office/donor-workspaces.css",
+        "src/features/family-office/birdhouse-records.ts",
+        "src/features/family-office/birdhouse-purchasing.ts"
+      ]
+    },
+    {
+      "id": "calendar",
+      "name": "Cal.diy",
+      "upstream": "https://github.com/calcom/cal.diy",
+      "revision": "91eefbf9f460bac7d69327fea4d9560295390e0a",
+      "license": "MIT",
+      "kind": "Selected frontend component and overlap-code adaptation",
+      "visible": "Time-grid scheduler, mini-month navigation, family calendars, half-hour meeting creation, week/agenda and collision lanes",
+      "sourceFiles": [
+        {
+          "path": "apps/web/modules/calendars/weeklyview/components/heading/SchedulerHeading.tsx",
+          "sha256": "4f8930cfbced98bf9ca6f5757168c1590e302a11e6102a33b409b11ec3f1c6af"
+        },
+        {
+          "path": "apps/web/modules/calendars/weeklyview/components/Calendar.tsx",
+          "sha256": "6eb1bc48f30eba0cc0ceb28af2eb2b7f39425d2bc12f88a108aa74fcd8d668b6"
+        },
+        {
+          "path": "apps/web/modules/calendars/weeklyview/components/event/EventList.tsx",
+          "sha256": "883149c2ac08c98053d589a42af23e4ab29b73678137e6a8013b754976a0a226"
+        },
+        {
+          "path": "packages/ui/components/calendar-switch/CalendarSwitch.tsx",
+          "sha256": "c2c85abde7468e6b00baef1714a179afdb9ee2445d676e13e46ad31dd283bec4"
+        },
+        {
+          "path": "packages/features/calendars/weeklyview/utils/overlap.ts",
+          "sha256": "92561c79c976fe156b2e4dbe5fdaaf8f599ee6462349bfb19a16813e28475cd5"
+        },
+        {
+          "path": "apps/web/modules/bookings/components/BookingCalendarView.tsx",
+          "sha256": "c46dad06f2933478891692d65aa30f3e056e99108d473d5f61d82727f2e2cc94"
+        },
+        {
+          "path": "apps/web/modules/calendars/weeklyview/components/DateValues/index.tsx",
+          "sha256": "c3b07263038914812139ea5fe9eaa1a8f283eca7f42c86d62620009f7328ab4c"
+        },
+        {
+          "path": "apps/web/modules/calendars/weeklyview/components/horizontalLines/index.tsx",
+          "sha256": "e2378283e216572bdb35f5928ba6f8b95c8a2a5235f41b72e05b6c5ae42b4beb"
+        },
+        {
+          "path": "apps/web/modules/calendars/weeklyview/components/event/Empty.tsx",
+          "sha256": "61200103efb379d4105dd955cc98a863030fcc639ba09d0bf80bbf914f282f2c"
+        },
+        {
+          "path": "packages/features/calendars/components/DatePicker.tsx",
+          "sha256": "a7b2ad34585498cc433902e44c33e0e6e8858ce8c7d53d81b7e75328e183ee52"
+        }
+      ],
+      "hostFiles": [
+        "src/features/family-office/cal-calendar-frontend.tsx",
+        "src/features/family-office/operations-model.ts",
+        "src/features/family-office/operations-page.tsx",
+        "src/features/family-office/donor-workspaces.css"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "Local simulation lab",
+      "upstream": null,
+      "revision": null,
+      "revisionNote": "Locally agent-authored donor, not a third-party upstream repository.",
+      "license": "Local project code; no third-party library implementation copied",
+      "kind": "Model code and frontend control/results mask extraction",
+      "visible": "Portfolio stochastic process lab: GBM/OU controls, path/percentile charts, histogram and accessible results",
+      "sourceFiles": [
+        {
+          "path": "src/models.ts",
+          "sha256": "9900c47bd065c137582066a620e1b9a260df73628b990d8f61c7f8198925db18"
+        },
+        {
+          "path": "src/main.ts",
+          "sha256": "1014313acc49056079c303c66e76b65949a56b71f66d278842d6511fe69df87a"
+        }
+      ],
+      "hostFiles": [
+        "src/features/family-office/simulation-donor.ts",
+        "src/features/family-office/simulation-lab-workspace.tsx",
+        "src/features/family-office/simulation-page.tsx"
+      ]
+    },
+    {
+      "id": "dither-kit",
+      "name": "Dither Kit",
+      "upstream": "https://github.com/Boring-Software-Inc/dither-kit",
+      "revision": "1e7faee9aa252e499651e6736ed65f7a07d9a6bd",
+      "license": "MIT (upstream package declaration; see notice)",
+      "kind": "Registry source installation and host adaptation",
+      "visible": "Financial charts, donor chart fills, profile avatars and profile-entry controls",
+      "sourceFiles": [
+        {
+          "path": "components/dither-kit/block-legend.tsx",
+          "sha256": "4ddf215c6187ac0ca2640501c0342699bc210b33c1cec1d3e138ee3d38f77433"
+        },
+        {
+          "path": "components/dither-kit/cartesian-root.tsx",
+          "sha256": "6b5297d75de22ae5a0fc1960bef0419a4984b54ff493e7acd527aa0ccb150098"
+        },
+        {
+          "path": "components/dither-kit/chart-context.tsx",
+          "sha256": "955657f21fdbf7e04b80917be52b7c3839eb535b8d07f15053c06d9320683d8f"
+        },
+        {
+          "path": "components/dither-kit/common-context.tsx",
+          "sha256": "aafb26404977148144a3d81da81a678d5956e14024f394ccdc7ae881dd07e52a"
+        },
+        {
+          "path": "components/dither-kit/dither-paint.ts",
+          "sha256": "1bcd3d7de3ae3091caf63ed4c2c862d80d1899c9b55a70078acb12f7b44e51c7"
+        },
+        {
+          "path": "components/dither-kit/dot.tsx",
+          "sha256": "207bf90662237064940d14a4d8411135d75027b97a9582c0e61c8af74ea5d65a"
+        },
+        {
+          "path": "components/dither-kit/grid.tsx",
+          "sha256": "ad09d80b3898a4d3f588ff1f2f4f82984864c3918cb09d31350be6ac18d2446f"
+        },
+        {
+          "path": "components/dither-kit/legend.tsx",
+          "sha256": "2a067ebdc484c7bd9efb2afc4e8a0aa6718a14ec44ccd7bb94c871d192e501e6"
+        },
+        {
+          "path": "components/dither-kit/lib.ts",
+          "sha256": "41493601eb53a70f7629f6e50bad233f7185eaad42ba2397ca56ac1afcf1bb5f"
+        },
+        {
+          "path": "components/dither-kit/palette.ts",
+          "sha256": "fd020c230ad818a5d9d6dfdfcb6ef50b0dba012c77f44f1a61449fc9a65947f7"
+        },
+        {
+          "path": "components/dither-kit/polar-context.tsx",
+          "sha256": "514ac9a4984b036598a14ecd7acc29ee121e9259c8a85309d7ed3c1e22af6831"
+        },
+        {
+          "path": "components/dither-kit/polar-root.tsx",
+          "sha256": "63cecb6193ce3cd296b93b018e2441ccdefcc055cdc31bf131c808f0cf0c0c52"
+        },
+        {
+          "path": "components/dither-kit/polar.ts",
+          "sha256": "3ad3f99bac2ee21e6580abd6903720af11cedcb8d8c69a06c40690be6229672c"
+        },
+        {
+          "path": "components/dither-kit/reference-line.tsx",
+          "sha256": "b0df8cf1144ab56fcce577bac4a39e06d9215a1fdf81bb112a4190a0445b138b"
+        },
+        {
+          "path": "components/dither-kit/scales.ts",
+          "sha256": "62ec74acdd3e335b959423a228b47edd70c14f07a468a385d039f5c6b66ebc2b"
+        },
+        {
+          "path": "components/dither-kit/series-context.tsx",
+          "sha256": "1802f1f488cc46542294f533c55fae03a4b067feca0761df75ce21de8a6a429a"
+        },
+        {
+          "path": "components/dither-kit/tooltip.tsx",
+          "sha256": "d053ac2135c6f29d011cb0a83be29a797f8954ccbb02916402d2d3c2a52b17f2"
+        },
+        {
+          "path": "components/dither-kit/use-chart-dimensions.ts",
+          "sha256": "74b7f2a08cce5b891348eed845fc8c218ed16fce362ef4f35587ec4cc864c834"
+        },
+        {
+          "path": "components/dither-kit/x-axis.tsx",
+          "sha256": "7997bd96c341816a0f1cc6f966ad386fedc78be39e51201fa368dab1fd943d62"
+        },
+        {
+          "path": "components/dither-kit/y-axis.tsx",
+          "sha256": "96d8cad3d7ca87a2a6f092399a60ba2f32612413a190f2885da67854229cdeff"
+        },
+        {
+          "path": "components/dither-kit/area-chart.tsx",
+          "sha256": "307883b537e005386a8090499eaf3ea636767a10235271181cb089c3477eab1e"
+        },
+        {
+          "path": "components/dither-kit/area.tsx",
+          "sha256": "ecfb990f9083dd4c813eb431e3674822b7272076294de4ae038e81552d678532"
+        },
+        {
+          "path": "components/dither-kit/cartesian-canvas.tsx",
+          "sha256": "180a1525cbe10ec35bc79f689bd018cfdf115ebb4e1e6b1ff31d4bd37ecc6f09"
+        },
+        {
+          "path": "components/dither-kit/sparkline.tsx",
+          "sha256": "b5dab0b68af7ebc976ec51a74776761ac26d79f4aacd9c453a6e79c49e8d11ff"
+        },
+        {
+          "path": "components/dither-kit/bar-canvas.tsx",
+          "sha256": "80ed40b87eb3dbf3d9f768cf42b3b55f4f738db8b193c1a616f7abf525d83f87"
+        },
+        {
+          "path": "components/dither-kit/bar-chart.tsx",
+          "sha256": "e19ce3540f15756aba615eb19072aeec81d8ac71e51219691cc1d0be004c18bb"
+        },
+        {
+          "path": "components/dither-kit/bar.tsx",
+          "sha256": "2904ff1b0813ae20b976f5a78d57a314729ea3e890b18ba762bbb46d2f550057"
+        },
+        {
+          "path": "components/dither-kit/pie-canvas.tsx",
+          "sha256": "bcf6f1d8024448b55a3a198afad0ee5db002b2748c5282bb27679422c6a6c2bf"
+        },
+        {
+          "path": "components/dither-kit/pie-chart.tsx",
+          "sha256": "2dae2f8e6193e0bca31164ba7d7b829cc5295533cdb207783d6bdb4e346d2c13"
+        },
+        {
+          "path": "components/dither-kit/pie.tsx",
+          "sha256": "1e44525a3119913b042b660be50c9c2c0e34a265ee8ed0aa32c65ce4ce9fd655"
+        },
+        {
+          "path": "components/dither-kit/radar-canvas.tsx",
+          "sha256": "be08e9d801c1dc866a3d8eb74fe70208c888a1f6857b584e5f9de631863535ae"
+        },
+        {
+          "path": "components/dither-kit/radar-chart.tsx",
+          "sha256": "b62686351465de7d14cf4d919938e005691e8363d45ac8e625cb863a4ad421db"
+        },
+        {
+          "path": "components/dither-kit/radar-frame.tsx",
+          "sha256": "a516ed03eb4f5e864532df1f49f265498f1d2c89a676eb93251fad73a6914a67"
+        },
+        {
+          "path": "components/dither-kit/radar.tsx",
+          "sha256": "f55dae75073cef3eab55ede93a5fa394711a9c5736046236ebd11623d02849e9"
+        },
+        {
+          "path": "components/dither-kit/avatar.tsx",
+          "sha256": "bf9736b474a5e050b19b23fb4d858924758d6df1d0a1006eed95f1fc42b84cb5"
+        },
+        {
+          "path": "components/dither-kit/pixel.ts",
+          "sha256": "eea1493d54a86d164b40d69c95956238777331ded7a556f099230dab161ab5a7"
+        },
+        {
+          "path": "components/dither-kit/button.tsx",
+          "sha256": "fd2e5a37b581ce5d8c8adba291da7ccecce3ed79e331ec7a0dda25687eb170ad"
+        },
+        {
+          "path": "components/dither-kit/gradient.tsx",
+          "sha256": "c5cfeaff9b5cfe88cf963109c679dc8202d2543d277e11c346f8d02c2a67dfcd"
+        },
+        {
+          "path": "components/dither-kit/index.ts",
+          "sha256": "139ea729bb0b21e79e1e85587361fbc178f245fc46ff2b79b7fe0475911546ca"
+        }
+      ],
+      "hostFiles": [
+        "src/components/dither-kit/block-legend.tsx",
+        "src/components/dither-kit/cartesian-root.tsx",
+        "src/components/dither-kit/chart-context.tsx",
+        "src/components/dither-kit/common-context.tsx",
+        "src/components/dither-kit/dither-paint.ts",
+        "src/components/dither-kit/dot.tsx",
+        "src/components/dither-kit/grid.tsx",
+        "src/components/dither-kit/legend.tsx",
+        "src/components/dither-kit/lib.ts",
+        "src/components/dither-kit/palette.ts",
+        "src/components/dither-kit/polar-context.tsx",
+        "src/components/dither-kit/polar-root.tsx",
+        "src/components/dither-kit/polar.ts",
+        "src/components/dither-kit/reference-line.tsx",
+        "src/components/dither-kit/scales.ts",
+        "src/components/dither-kit/series-context.tsx",
+        "src/components/dither-kit/tooltip.tsx",
+        "src/components/dither-kit/use-chart-dimensions.ts",
+        "src/components/dither-kit/x-axis.tsx",
+        "src/components/dither-kit/y-axis.tsx",
+        "src/components/dither-kit/area-chart.tsx",
+        "src/components/dither-kit/area.tsx",
+        "src/components/dither-kit/cartesian-canvas.tsx",
+        "src/components/dither-kit/sparkline.tsx",
+        "src/components/dither-kit/bar-canvas.tsx",
+        "src/components/dither-kit/bar-chart.tsx",
+        "src/components/dither-kit/bar.tsx",
+        "src/components/dither-kit/pie-canvas.tsx",
+        "src/components/dither-kit/pie-chart.tsx",
+        "src/components/dither-kit/pie.tsx",
+        "src/components/dither-kit/radar-canvas.tsx",
+        "src/components/dither-kit/radar-chart.tsx",
+        "src/components/dither-kit/radar-frame.tsx",
+        "src/components/dither-kit/radar.tsx",
+        "src/components/dither-kit/avatar.tsx",
+        "src/components/dither-kit/pixel.ts",
+        "src/components/dither-kit/button.tsx",
+        "src/components/dither-kit/gradient.tsx",
+        "src/components/dither-kit/index.ts",
+        "src/components/office-charts.tsx",
+        "src/components/dither-chart-mask.tsx"
+      ],
+      "notice": "dither-kit/NOTICE.txt"
+    },
+    {
+      "id": "twenty",
+      "name": "Twenty CRM",
+      "upstream": "https://github.com/twentyhq/twenty",
+      "revision": "00e21fb892d3ef7196114067bff77fcf4d26df43",
+      "license": "AGPL-3.0",
+      "kind": "Adapted record ordering",
+      "visible": "Filtered record range selection and opportunity board ordering",
+      "sourceFiles": [
+        {
+          "path": "packages/twenty-front/src/modules/object-record/utils/computeNewPositionOfDraggedRecord.ts",
+          "sha256": "5da3b22cf25de6efca9ad331450c69e9509669b572630e68e3040d41006a38de"
+        },
+        {
+          "path": "packages/twenty-front/src/modules/object-record/record-selection/utils/getRecordIdsBetween.ts",
+          "sha256": "b20cc3283ba6cbf8a0eca2feab54a7e204c3669c71cfc613ad16282d245e29ef"
+        }
+      ],
+      "hostFiles": [
+        "src/features/family-office/twenty-position.ts",
+        "src/features/family-office/relationship-crm-page.tsx"
+      ]
+    }
+  ],
+  "distributedLicenseFingerprints": {
+    "portfolio/LICENSE": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e",
+    "ghostfolio/LICENSE": "93d1cebd66c75ccba84725a118a4a2d9f27e5b26c5a5fb1f469285db4de46231",
+    "calendar/LICENSE": "79129e9260f65a7b1ade5f855c5a07fd1e660c433f010f1c9cd62ee971663ad3",
+    "financial-reporting/LICENSE": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
+    "twenty/LICENSE": "caece25ff05e7058a8fd98c34313757ed48d5e9304e0aeb7875d4b11de77bc01"
+  }
+}

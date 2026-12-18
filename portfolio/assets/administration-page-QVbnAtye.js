@@ -1,0 +1,1 @@
+import{Z as e,J as a,Q as i}from"./main-BlEeMo7D.js";function r(){const[s]=e(),t=s.get("section");return a.jsx(i,{replace:!0,to:t==="policy"?"/office/policy?edit=1":t==="backup"?"/settings/records":t==="data"?"/settings/sources":"/settings/office"})}export{r as default};

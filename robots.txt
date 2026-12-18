@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /ProjectGoldenBird/
+Disallow: /ProjectGoldenBird/login.html
+Disallow: /ProjectGoldenBird/splash.html
+Disallow: /ProjectGoldenBird/verify.html
+Disallow: /ProjectGoldenBird/legacy.html
+
+Sitemap: https://kartavya.tech/ProjectGoldenBird/sitemap.xml

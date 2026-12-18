@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Project Golden Bird</title>
+  <rect width="64" height="64" rx="8" fill="#191b16"/>
+  <path d="M4 13 32 32 60 13 48 37 32 54 16 37Z M32 32V54 M4 13 32 43 60 13" stroke="#c4ad76" stroke-width="1.2"/>
+</svg>

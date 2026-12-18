@@ -1,0 +1,1 @@
+import{J as s,fL as t,dw as l}from"./main-BlEeMo7D.js";function e({className:a,orientation:r="horizontal",...o}){return s.jsx(t,{"data-slot":"separator",orientation:r,className:l("bg-border shrink-0",r==="horizontal"?"h-px w-full":"h-full w-px",a),...o})}export{e as S};

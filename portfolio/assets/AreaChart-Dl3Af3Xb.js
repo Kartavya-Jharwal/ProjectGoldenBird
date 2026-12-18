@@ -1,0 +1,1 @@
+import{I as a,j9 as t}from"./main-BlEeMo7D.js";import{g as o}from"./CartesianChart-gtTplDmz.js";var p=["axis"],s=a.forwardRef((r,e)=>a.createElement(o,{chartName:"AreaChart",defaultTooltipEventType:"axis",validateTooltipEventTypes:p,tooltipPayloadSearcher:t,categoricalChartProps:r,ref:e}));export{s as A};

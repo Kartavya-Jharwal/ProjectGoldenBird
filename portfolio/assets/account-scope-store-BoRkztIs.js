@@ -1,0 +1,1 @@
+import{c as o}from"./react-CfcQlyb5.js";const l=o()(r=>({scope:{type:"all"},setScope:e=>r({scope:e}),bridgedScopeKey:"all",bridgedItemId:null,releaseBridgedItem:e=>r(d=>d.bridgedItemId===e?{bridgedItemId:null}:d),setBridged:(e,d)=>r({bridgedScopeKey:e,bridgedItemId:d})}));export{l as u};

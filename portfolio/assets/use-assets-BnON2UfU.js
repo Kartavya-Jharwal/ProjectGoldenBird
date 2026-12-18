@@ -1,0 +1,1 @@
+import{b1 as n,fn as u,fo as a,b9 as f}from"./main-BlEeMo7D.js";function A(){const{data:e=[],isLoading:r,isError:t,error:i}=n({queryKey:[f.ASSETS],queryFn:a});return{assets:e.filter(s=>!(s.kind==="FX"||u(s.kind))),isLoading:r,isError:t,error:i}}export{A as u};

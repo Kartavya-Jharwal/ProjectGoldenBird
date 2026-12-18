@@ -1,0 +1,18 @@
+# ProjectGoldenBird
+
+> A modern family heirloom and AGPLv3 single-family office platform uniting Pehchaan, Angan (the Garden), the Counting House, Birdhouse, the Nest and the Seal for micro single-family offices. Forked from FamilyBizness, retaining all upstream donor licences (AGPL, GPL, MIT).
+
+Audience: business-owning families transitioning from a family business to a single-family office, patriarchs, family boards, managing directors and trusted caretakers (chartered accountants, family CFOs and boutique advisers). Primary jurisdiction: India, with the UK and Singapore as rule packs on a multi-currency core. Analysis is structured for adviser review and does not constitute regulated legal, tax or investment advice.
+
+## Pages
+
+- [Landing](https://kartavya.tech/ProjectGoldenBird/): lazy splash, Pehchaan hero slot, project context, a short micro-office comparison, closed model write-ups, four doors (Account, the Garden, the Counting House, Birdhouse)
+- [Lore](https://kartavya.tech/ProjectGoldenBird/explain/lore.html): why families inherit assets without context, the caretaker and the milestone
+- [The office](https://kartavya.tech/ProjectGoldenBird/explain/office.html): Golden Bird Holdings Ltd, the operating companies, the HUF as its own business entity, Tally books and the three rooms
+- [Comparisons](https://kartavya.tech/ProjectGoldenBird/explain/compare.html): family business, Golden Bird micro office, standalone SFO, multi-family office, and what each room keeps
+- [The office](https://kartavya.tech/ProjectGoldenBird/portfolio/): shared Golden Bird records through three perspectives — Garden (charter, IPS, please fix), Counting House (finance), Birdhouse (goals, calendar, CRM/ERP)
+- [Platform methods](https://kartavya.tech/ProjectGoldenBird/report.html): architectural summary of governance, estate, finance and modelling workspaces
+
+## For agents
+
+- [Source repository](https://github.com/Kartavya-Jharwal/ProjectGoldenBird): read `AGENTS.md` and `docs/00 - Canonical/Vision - ProjectGoldenBird.md` first

@@ -1,0 +1,1 @@
+import{bP as p,J as d,dw as f}from"./main-BlEeMo7D.js";function l({value:t,currency:e="USD",isHidden:o,displayCurrency:n=!0,colorFormat:c,invertColor:s=!1,className:a}){const{formatAmount:r}=p(),u=r(t,e,n),m=s?"text-destructive":"text-success",i=s?"text-success":"text-destructive",x=c?t>=0?m:i:"";return d.jsx("span",{className:f(x,a),children:o?"••••":u})}export{l as A};
