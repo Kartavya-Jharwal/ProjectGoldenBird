@@ -96,7 +96,7 @@ const AppLayoutContent = () => {
 
   return (
     // Catches errors outside a page. Going home reloads at the root, away from a route that keeps failing.
-    <ErrorBoundary onGoHome={() => window.location.assign("/")}>
+    <ErrorBoundary onGoHome={() => window.location.assign("./")}>
       <ApplicationShell
         className="app-shell h-screen overflow-x-hidden"
         data-mobile-navigation={shouldUseMobileNavigation ? "true" : undefined}

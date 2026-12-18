@@ -41,7 +41,7 @@ import {
 } from "./custom-provider-usage";
 import { useSourceRuntime, type SourceRuntime } from "./use-source-runtime";
 
-const DOCS_URL = "/open-source";
+const DOCS_URL = "#/open-source";
 
 // Base fields use `.default(...)` so zod substitutes sane defaults when the
 // inactive source's inputs aren't mounted (e.g. Dated-series mode only renders

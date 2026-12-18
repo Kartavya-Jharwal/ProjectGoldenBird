@@ -83,7 +83,7 @@ export const OnboardingConnect: React.FC = () => {
       {/* Learn more link */}
       <div className="flex justify-center">
         <ExternalLink
-          href="/open-source"
+          href="#/open-source"
           className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
         >
           {t("onboarding:connect.learnMore")}

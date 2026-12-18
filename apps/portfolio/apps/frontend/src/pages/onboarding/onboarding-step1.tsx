@@ -137,7 +137,7 @@ export const OnboardingStep1: React.FC = () => {
         <p className="text-muted-foreground text-xs">
           {t("onboarding:steps.chooseMode.footnote")}{" "}
           <a
-            href="/open-source"
+            href="#/open-source"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-foreground underline transition-colors"

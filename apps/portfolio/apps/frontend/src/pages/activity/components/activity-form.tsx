@@ -139,7 +139,7 @@ export function ActivityForm({
               ? t("activity:update_transaction_desc")
               : t("activity:record_transaction_desc")}{" "}
             <ExternalLink
-              href="/open-source"
+              href="#/open-source"
               className="underline"
             >
               {t("activity:learn_more")}

@@ -11,7 +11,7 @@ it("coalesces competing reload requests into one navigation", async () => {
   const app = await import("./reload-application");
   app.reloadApplication({ dashboard: true });
   app.reloadApplication();
-  expect(replace).toHaveBeenCalledExactlyOnceWith("/");
+  expect(replace).toHaveBeenCalledExactlyOnceWith("./");
   expect(reload).not.toHaveBeenCalled();
 });
 it("defers all navigation until native OAuth releases its callback", async () => {

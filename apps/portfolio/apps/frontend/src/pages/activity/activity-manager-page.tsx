@@ -186,7 +186,7 @@ const ActivityManagerPage = () => {
         onBack={handleClose}
         actions={
           <ExternalLink
-            href="/open-source"
+            href="#/open-source"
             className={cn(
               buttonVariants({ variant: "ghost", size: "sm" }),
               "flex items-center gap-1.5",

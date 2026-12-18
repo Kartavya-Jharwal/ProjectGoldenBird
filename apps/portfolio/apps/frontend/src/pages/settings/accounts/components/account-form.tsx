@@ -533,7 +533,7 @@ export function AccountForm({ defaultValues, onSuccess = () => undefined }: Acco
                       <AlertDescription className="text-xs">
                         {t("settings:accounts.form_tracking_setup_hint")}{" "}
                         <a
-                          href="/open-source"
+                          href="#/open-source"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="hover:text-foreground underline"
@@ -597,7 +597,7 @@ export function AccountForm({ defaultValues, onSuccess = () => undefined }: Acco
                       <AlertDescription className="text-xs">
                         {t("settings:accounts.form_tracking_holdings_warning")}{" "}
                         <a
-                          href="/open-source"
+                          href="#/open-source"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="hover:text-foreground underline"

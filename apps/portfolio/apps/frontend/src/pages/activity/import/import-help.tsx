@@ -104,7 +104,7 @@ function ActivitiesHelpContent({ transactionImport }: { transactionImport: boole
         <p className="text-xs">
           {t("activity:import.help.activitiesDocsPrefix")}
           <a
-            href="/open-source"
+            href="#/open-source"
             target="_blank"
             rel="noopener noreferrer"
             className="underline"

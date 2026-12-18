@@ -11,7 +11,7 @@ export function reloadApplication(options: { dashboard?: boolean } = {}) {
   if (!deferred) dashboard ||= options.dashboard === true;
   if (deferred) return;
   executed = true;
-  if (dashboard) window.location.replace("/");
+  if (dashboard) window.location.replace("./");
   else window.location.reload();
 }
 
